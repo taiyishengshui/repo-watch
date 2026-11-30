@@ -86,6 +86,7 @@
   ],
   "index-tts/index-tts": {
     "tag": "v2.5.0",
+    "cn_name": "IndexTTS 语音合成",
     "name": "IndexTTS-2.5",
     "url": "https://github.com/index-tts/index-tts/releases/tag/v2.5.0",
     "published_at": "2026-08-13T10:55:37Z"
