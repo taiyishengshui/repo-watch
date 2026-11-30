@@ -112,7 +112,7 @@
   .log-empty { padding: 20px 16px; text-align: center; color: var(--muted); font-size: 13px; }
   /* 更新日志（任务执行记录） */
   .run-section { margin-top: 28px; }
-  .run-title { font-size: 15px; font-weight: 600; margin: 0 0 12px; }
+  .run-title { font-size: 15px; font-weight: 600; margin: 0 0 12px; text-align: center; }
   .run-card {
     background: var(--card); border: 1px solid var(--border); border-radius: 12px;
     box-shadow: var(--shadow); overflow: hidden;
@@ -162,7 +162,7 @@
     <div class="log-card" id="log-card"></div>
   </section>
   <section class="run-section" id="run-section">
-    <h2 class="run-title">更新日志</h2>
+    <h2 class="run-title">更新记录</h2>
     <div class="run-card" id="run-card"></div>
   </section>
 </div>
@@ -248,10 +248,10 @@
   }
 
   function renderRun(log) {
-    // 更新日志只展示检查仓库的日志；自检属于推送通道测试，其渠道结果记在上方推送记录里
+    // 更新记录只展示检查仓库的日志；自检属于推送通道测试，其渠道结果记在上方推送记录里
     var rows = (log || []).filter(function (r) { return r.kind !== '自检'; }).slice(0, 30);
     if (!rows.length) {
-      runCard.innerHTML = '<div class="log-empty">暂无更新日志</div>';
+      runCard.innerHTML = '<div class="log-empty">暂无更新记录</div>';
       return;
     }
     var html = '<div class="run-head"><span>时间</span><span>来源</span><span>类型</span><span>结果</span></div>';
