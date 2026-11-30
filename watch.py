@@ -43,9 +43,17 @@ def current_hour():
 
 
 def trigger_label():
-    """Human-readable trigger source injected from github.event_name."""
+    """Human-readable trigger source injected from TRIGGER env.
+
+    TRIGGER may be github.event_name (schedule/workflow_dispatch) or the
+    workflow_dispatch 'source' input (auto from Cloudflare Cron).
+    """
     event = os.environ.get("TRIGGER", "")
-    return {"schedule": "自动", "workflow_dispatch": "手动"}.get(event, event or "未知")
+    return {
+        "schedule": "自动",
+        "auto": "自动",
+        "workflow_dispatch": "手动",
+    }.get(event, event or "未知")
 
 
 def write_gh_output(name, value):
@@ -154,7 +162,7 @@ def main():
 
     # 本小时去重只作用于自动触发：cron 每 5 分钟触发，同一 UTC 小时内自动检查只跑一次。
     # 手动触发不受去重影响，每次都真正检查。两个来源的时间戳分开记录，互不覆盖。
-    is_auto = os.environ.get("TRIGGER", "") == "schedule"
+    is_auto = os.environ.get("TRIGGER", "") in ("schedule", "auto")
     hour = current_hour()
     state = load_state()
     if is_auto:
