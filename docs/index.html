@@ -40,12 +40,15 @@
   .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
   .name { font-size: 15px; font-weight: 600; color: var(--text); text-decoration: none; word-break: break-word; }
   .name:hover { color: var(--accent); }
+  .cn { font-size: 13px; color: #525a66; margin-top: 2px; }
   .tag {
     flex-shrink: 0; background: var(--tag-bg); color: var(--tag-text);
     font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 6px;
     font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    text-decoration: none; white-space: nowrap;
   }
-  .date { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .tag:hover { background: #dbe7ff; text-decoration: underline; }
+  .date { font-size: 12px; color: var(--muted); margin-top: 6px; }
   .toggle {
     margin-top: 12px; font-size: 13px; color: var(--accent);
     cursor: pointer; user-select: none; display: inline-flex; align-items: center; gap: 5px;
@@ -97,11 +100,16 @@
 
   function card(item) {
     var notes = item.body ? esc(item.body) : '（该版本暂无更新说明）';
+    var cn = item.cn_name ? '<div class="cn">' + esc(item.cn_name) + '</div>' : '';
+    var tag = item.tag
+      ? '<a class="tag" href="' + esc(item.url) + '" target="_blank" rel="noopener" title="查看该版本 Release">' + esc(item.tag) + '</a>'
+      : '';
     return '<div class="card">' +
       '<div class="top">' +
         '<div><a class="name" href="' + esc(item.url) + '" target="_blank" rel="noopener">' + esc(item.name) + '</a>' +
+        cn +
         '<div class="date">发布时间 · ' + fmtTime(item.published_at) + '</div></div>' +
-        (item.tag ? '<span class="tag">' + esc(item.tag) + '</span>' : '') +
+        tag +
       '</div>' +
       '<div class="toggle"><span class="arrow">▶</span> 更新日志</div>' +
       '<div class="notes">' + notes + '</div>' +

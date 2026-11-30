@@ -3,6 +3,7 @@
   "items": [
     {
       "name": "EEEEhex/RevokeHook",
+      "cn_name": "微信4.0防撤回",
       "tag": "v5.2.1",
       "published_at": "2026-10-31T07:36:28Z",
       "url": "https://github.com/EEEEhex/RevokeHook/releases/tag/v5.2.1",
@@ -10,6 +11,7 @@
     },
     {
       "name": "liuchuancong/pure_live_TV",
+      "cn_name": "纯粹直播 TV（Pure Live TV）",
       "tag": "v3.0.7",
       "published_at": "2026-09-27T14:51:35Z",
       "url": "https://github.com/liuchuancong/pure_live_TV/releases/tag/v3.0.7",
@@ -17,6 +19,7 @@
     },
     {
       "name": "xinggaoya/sing-box-windows",
+      "cn_name": "sing-box Windows 客户端",
       "tag": "v2.4.0",
       "published_at": "2026-10-31T05:51:06Z",
       "url": "https://github.com/xinggaoya/sing-box-windows/releases/tag/v2.4.0",
@@ -24,6 +27,7 @@
     },
     {
       "name": "Huanshere/VideoLingo",
+      "cn_name": "VideoLingo 一键视频翻译配音",
       "tag": "v3.2.0",
       "published_at": "2026-11-13T08:57:18Z",
       "url": "https://github.com/Huanshere/VideoLingo/releases/tag/v3.2.0",

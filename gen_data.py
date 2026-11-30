@@ -10,6 +10,14 @@ from datetime import datetime, timezone
 REPOS_FILE = "repos.txt"
 OUT_FILE = os.path.join("docs", "data.json")
 
+# 仓库全名 -> 中文展示名称（集中维护，新增仓库可在此补充）
+CN_NAMES = {
+    "EEEEhex/RevokeHook": "微信4.0防撤回",
+    "liuchuancong/pure_live_TV": "纯粹直播 TV（Pure Live TV）",
+    "xinggaoya/sing-box-windows": "sing-box Windows 客户端",
+    "Huanshere/VideoLingo": "VideoLingo 一键视频翻译配音",
+}
+
 
 def github_get(url):
     headers = {
@@ -40,11 +48,13 @@ def fetch_release(repo):
         rel = github_get(url)
     except urllib.error.HTTPError as exc:
         if exc.code == 404:
-            return {"name": repo, "tag": None, "published_at": None,
+            return {"name": repo, "cn_name": CN_NAMES.get(repo, ""), "tag": None,
+                    "published_at": None,
                     "url": "https://github.com/%s/releases" % repo, "body": None}
         raise
     return {
         "name": repo,
+        "cn_name": CN_NAMES.get(repo, ""),
         "tag": rel.get("tag_name"),
         "published_at": rel.get("published_at"),
         "url": rel.get("html_url"),
