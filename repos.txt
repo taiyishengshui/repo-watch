@@ -5,3 +5,5 @@ xinggaoya/sing-box-windows
 Huanshere/VideoLingo
 SubtitleEdit/subtitleedit
 ggml-org/whisper.cpp
+QwenLM/Qwen3-ASR
+index-tts/index-tts
