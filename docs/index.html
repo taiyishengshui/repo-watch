@@ -47,7 +47,9 @@
   .name:hover { color: var(--accent); }
   .cn { font-size: 13px; color: #525a66; margin-top: 2px; }
   .meta {
-    display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px;
+    /* 两列固定对齐：时间列右缘固定（紧邻版本列左缘），版本列固定宽度右缘贴卡片边 */
+    display: grid; grid-template-columns: max-content 150px; gap: 8px;
+    align-items: center; justify-content: end; margin-top: 8px;
   }
   .date, .tag {
     flex-shrink: 0; font-size: 12px; font-weight: 600; padding: 3px 9px;
@@ -57,14 +59,12 @@
   .date { background: #fff7e6; color: #b45309; border-color: #ffe0a3; }
   .tag {
     background: var(--tag-bg); color: var(--tag-text); border-color: #dbe7ff;
-    text-decoration: none;
+    text-decoration: none; text-align: center;
   }
   .tag:hover { background: #dbe7ff; text-decoration: underline; }
-  .pre {
-    flex-shrink: 0; font-size: 11px; font-weight: 700; padding: 3px 8px;
-    border-radius: 6px; background: #f3e8ff; color: #7e22ce; border: 1px solid #e9d5ff;
-    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  }
+  /* 预发布版：版本号徽章整体变紫，与正式版蓝色区分 */
+  .tag.pre-tag { background: #f3e8ff; color: #7e22ce; border-color: #e9d5ff; }
+  .tag.pre-tag:hover { background: #e9d5ff; }
   .toggle {
     margin-top: 12px; font-size: 13px; color: var(--accent);
     cursor: pointer; user-select: none; display: inline-flex; align-items: center; gap: 5px;
@@ -144,9 +144,9 @@
   @media (max-width: 600px) {
     .run-head, .run-row { grid-template-columns: 1.15fr 0.7fr 0.7fr 1.8fr; gap: 8px; padding: 10px 12px; }
     .run-time, .run-result { font-size: 11px; }
-  }
     .log-head, .log-row { grid-template-columns: 1.15fr 0.8fr 0.8fr 1.7fr; gap: 8px; padding: 10px 12px; }
     .log-time, .log-way { font-size: 11px; }
+    .meta { grid-template-columns: max-content 132px; gap: 6px; }
   }
 </style>
 </head>
@@ -193,19 +193,18 @@
     var notes = item.body ? esc(item.body) : '（该版本暂无更新说明）';
     var cn = item.cn_name ? '<div class="cn">' + esc(item.cn_name) + '</div>' : '';
     var tag = item.tag
-      ? '<a class="tag" href="' + esc(item.url) + '" target="_blank" rel="noopener" title="点击查看该版本 Release">' + esc(item.tag) + ' ↗</a>'
+      ? '<a class="tag' + (item.prerelease ? ' pre-tag' : '') + '" href="' + esc(item.url) + '" target="_blank" rel="noopener" title="' + (item.prerelease ? '预发布版（Pre-release） · ' : '') + '点击查看该版本 Release">' + esc(item.tag) + ' ↗</a>'
       : '';
     var date = item.published_at
       ? '<span class="date">' + fmtTime(item.published_at) + '</span>'
       : '';
-    var pre = item.prerelease ? '<span class="pre">Pre-release</span>' : '';
     // 只显示仓库名不带作者前缀（owner/repo → repo），完整名放悬停提示
     var shortName = (item.name || '').split('/').pop();
     return '<div class="card">' +
       '<div class="top">' +
         '<div><a class="name" href="' + esc(item.repo_url || item.url) + '" target="_blank" rel="noopener" title="' + esc(item.name || '') + '">' + esc(shortName) + '</a>' +
         cn + '</div>' +
-        '<div class="meta">' + date + pre + tag + '</div>' +
+        '<div class="meta">' + date + tag + '</div>' +
       '</div>' +
       '<div class="toggle"><span class="arrow">▶</span> 更新日志</div>' +
       '<div class="notes">' + notes + '</div>' +
