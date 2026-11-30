@@ -6,16 +6,15 @@
 <title>Repo Watch · 监控面板</title>
 <style>
   :root {
-    --bg: #f5f6f8;
+    --bg: #f7f8fa;
     --card: #ffffff;
-    --border: #e4e7ec;
+    --border: #e6e8eb;
     --text: #1f2329;
-    --muted: #667085;
+    --muted: #8a9099;
     --accent: #2563eb;
-    --green: #067647;
-    --tag-bg: #eff4ff;
-    --tag-text: #175cd3;
-    --shadow: 0 1px 3px rgba(16, 24, 40, .06), 0 1px 2px rgba(16, 24, 40, .04);
+    --tag-bg: #eef4ff;
+    --tag-text: #1d4ed8;
+    --shadow: 0 1px 2px rgba(16,24,40,.05);
   }
   * { box-sizing: border-box; }
   body {
@@ -24,98 +23,61 @@
     background: var(--bg);
     color: var(--text);
     line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 32px 20px 60px; }
-  header { margin-bottom: 24px; }
-  h1 { font-size: 24px; margin: 0 0 6px; font-weight: 600; letter-spacing: -.3px; }
-  .sub { color: var(--muted); font-size: 14px; margin: 0; }
-  .toolbar { display: flex; align-items: center; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
-  button {
-    font-family: inherit; font-size: 13px; padding: 8px 14px;
-    border: 1px solid var(--border); background: #fff; border-radius: 8px;
-    cursor: pointer; color: var(--text);
-  }
-  button:hover { border-color: #c8ccd2; }
-  button:disabled { opacity: .5; cursor: not-allowed; }
-  .meta-line { font-size: 12px; color: var(--muted); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 40px 20px 64px; }
+  header { margin-bottom: 28px; }
+  h1 { font-size: 22px; margin: 0 0 6px; font-weight: 600; letter-spacing: -.3px; }
+  .sub { color: var(--muted); font-size: 13px; margin: 0; }
+  .grid { display: flex; flex-direction: column; gap: 12px; }
   .card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-    padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
   }
-  .card-head { display: flex; align-items: flex-start; gap: 10px; }
-  .card-head a { color: var(--text); text-decoration: none; font-size: 15px; font-weight: 600; word-break: break-word; }
-  .card-head a:hover { color: var(--accent); }
-  .desc { font-size: 13px; color: var(--muted); margin: 8px 0 12px; min-height: 20px; }
-  .stats { display: flex; gap: 14px; font-size: 12px; color: var(--muted); margin-bottom: 12px; flex-wrap: wrap; }
-  .stats span { display: inline-flex; align-items: center; gap: 4px; }
-  .release { border-top: 1px solid var(--border); padding-top: 12px; margin-top: auto; }
-  .release-title { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-  .tag { display: inline-block; background: var(--tag-bg); color: var(--tag-text); font-size: 12px;
-         font-weight: 600; padding: 2px 9px; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
-  .pub-time { font-size: 12px; color: var(--muted); margin-left: 8px; }
-  .notes { font-size: 13px; color: var(--text); margin: 10px 0; white-space: pre-wrap; word-break: break-word; max-height: 160px; overflow: auto; }
-  .assets { margin-top: 8px; }
-  .assets-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-  .asset { display: flex; justify-content: space-between; align-items: center; gap: 8px;
-           font-size: 12px; padding: 4px 0; border-bottom: 1px dashed var(--border); }
-  .asset:last-child { border-bottom: none; }
-  .asset a { color: var(--accent); text-decoration: none; word-break: break-all; }
-  .asset a:hover { text-decoration: underline; }
-  .asset-size { color: var(--muted); white-space: nowrap; }
-  .links { margin-top: 12px; display: flex; gap: 14px; font-size: 13px; }
-  .links a { color: var(--accent); text-decoration: none; }
-  .links a:hover { text-decoration: underline; }
-  .status { font-size: 13px; margin: 4px 0 16px; color: var(--muted); }
-  .status.err { color: #b42318; }
-  .skeleton { color: var(--muted); font-size: 14px; padding: 40px 0; text-align: center; }
-  footer { margin-top: 32px; font-size: 12px; color: var(--muted); text-align: center; }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .name { font-size: 15px; font-weight: 600; color: var(--text); text-decoration: none; word-break: break-word; }
+  .name:hover { color: var(--accent); }
+  .tag {
+    flex-shrink: 0; background: var(--tag-bg); color: var(--tag-text);
+    font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 6px;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  }
+  .date { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .toggle {
+    margin-top: 12px; font-size: 13px; color: var(--accent);
+    cursor: pointer; user-select: none; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .toggle:hover { text-decoration: underline; }
+  .arrow { display: inline-block; transition: transform .18s ease; font-size: 11px; }
+  .card.open .arrow { transform: rotate(90deg); }
+  .notes {
+    display: none; margin-top: 10px; padding: 12px 14px;
+    background: #fafbfc; border: 1px solid var(--border); border-radius: 8px;
+    font-size: 13px; color: #444b54; white-space: pre-wrap; word-break: break-word;
+    max-height: 320px; overflow: auto;
+  }
+  .card.open .notes { display: block; }
+  .empty { text-align: center; color: var(--muted); padding: 48px 0; font-size: 14px; }
+  footer { margin-top: 28px; font-size: 12px; color: var(--muted); text-align: center; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>Repo Watch · 监控面板</h1>
-    <p class="sub">正在监控的项目及其最新正式版发布动态</p>
-    <div class="toolbar">
-      <button id="refresh" class="primary">刷新</button>
-      <span class="meta-line" id="meta"></span>
-    </div>
+    <h1>Repo Watch</h1>
+    <p class="sub">监控项目的最新正式版发布</p>
   </header>
-
-  <div class="status" id="status">加载中…</div>
   <div class="grid" id="grid"></div>
-
-  <footer>数据来源：GitHub REST API · 每页缓存 10 分钟以降低请求限流</footer>
+  <footer id="footer"></footer>
 </div>
 
 <script>
 (function () {
-  var WATCHED = [
-    'EEEEhex/RevokeHook',
-    'liuchuancong/pure_live_TV',
-    'xinggaoya/sing-box-windows',
-    'Huanshere/VideoLingo'
-  ];
-  var CACHE_KEY = 'repo-watch-dashboard-cache';
-  var CACHE_TTL = 10 * 60 * 1000;
-
   var grid = document.getElementById('grid');
-  var statusEl = document.getElementById('status');
-  var metaEl = document.getElementById('meta');
-  var refreshBtn = document.getElementById('refresh');
-
-  function api(path) {
-    return fetch('https://api.github.com' + path, {
-      headers: {
-        'Accept': 'application/vnd.github+json',
-        'X-GitHub-Api-Version': '2022-11-28'
-      }
-    }).then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
-    });
-  }
+  var footer = document.getElementById('footer');
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -123,118 +85,52 @@
     });
   }
 
-  function fmtSize(bytes) {
-    if (!bytes && bytes !== 0) return '';
-    if (bytes < 1024) return bytes + ' B';
-    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
-    return (bytes / 1024 / 1024).toFixed(1) + ' MB';
-  }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
 
   function fmtTime(iso) {
-    if (!iso) return '';
+    if (!iso) return '—';
     var d = new Date(iso);
     if (isNaN(d.getTime())) return esc(iso);
     return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) +
       ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
   }
 
-  function pad(n) { return n < 10 ? '0' + n : '' + n; }
-
-  function fetchAll() {
-    return Promise.all(WATCHED.map(function (repo) {
-      return Promise.all([
-        api('/repos/' + repo),
-        api('/repos/' + repo + '/releases/latest').catch(function () { return null; })
-      ]).then(function (arr) {
-        return { full: repo, repo: arr[0], release: arr[1] };
-      }).catch(function (e) {
-        return { full: repo, error: e.message, repo: null, release: null };
-      });
-    }));
-  }
-
   function card(item) {
-    var repo = item.repo || {};
-    var rel = item.release;
-    var full = item.full;
-    var html = '<div class="card">';
-    html += '<div class="card-head"><a href="' + esc(repo.html_url || ('https://github.com/' + full)) +
-      '" target="_blank" rel="noopener">' + esc(full) + '</a></div>';
-
-    if (item.error) {
-      html += '<div class="desc" style="color:#b42318">读取失败：' + esc(item.error) + '</div></div>';
-      return html;
-    }
-
-    html += '<div class="desc">' + esc(repo.description || '（无项目描述）') + '</div>';
-    html += '<div class="stats">';
-    html += '<span>★ ' + (repo.stargazers_count != null ? repo.stargazers_count : '-') + '</span>';
-    if (repo.language) html += '<span>◈ ' + esc(repo.language) + '</span>';
-    html += '</div>';
-
-    html += '<div class="release">';
-    if (rel) {
-      html += '<div class="release-title">最新版本</div>';
-      html += '<span class="tag">' + esc(rel.tag_name) + '</span>';
-      html += '<span class="pub-time">发布于 ' + fmtTime(rel.published_at) + '</span>';
-      if (rel.name && rel.name !== rel.tag_name) {
-        html += '<div class="desc" style="margin:8px 0 4px">' + esc(rel.name) + '</div>';
-      }
-      var body = (rel.body || '').trim();
-      if (body) html += '<div class="notes">' + esc(body.slice(0, 1200)) + '</div>';
-
-      var assets = (rel.assets || []).filter(function (a) { return a.state === 'uploaded'; });
-      if (assets.length) {
-        html += '<div class="assets"><div class="assets-label">下载资源</div>';
-        assets.forEach(function (a) {
-          html += '<div class="asset"><a href="' + esc(a.browser_download_url) + '" target="_blank" rel="noopener">' +
-            esc(a.name) + '</a><span class="asset-size">' + fmtSize(a.size) + '</span></div>';
-        });
-        html += '</div>';
-      }
-      html += '<div class="links"><a href="' + esc(rel.html_url) + '" target="_blank" rel="noopener">查看 Release →</a></div>';
-    } else {
-      html += '<div class="release-title">暂无正式版发布</div>';
-      html += '<div class="links"><a href="' + esc(repo.html_url || ('https://github.com/' + full)) +
-        '/releases" target="_blank" rel="noopener">前往 Releases →</a></div>';
-    }
-    html += '</div></div>';
-    return html;
+    var notes = item.body ? esc(item.body) : '（该版本暂无更新说明）';
+    return '<div class="card">' +
+      '<div class="top">' +
+        '<div><a class="name" href="' + esc(item.url) + '" target="_blank" rel="noopener">' + esc(item.name) + '</a>' +
+        '<div class="date">发布时间 · ' + fmtTime(item.published_at) + '</div></div>' +
+        (item.tag ? '<span class="tag">' + esc(item.tag) + '</span>' : '') +
+      '</div>' +
+      '<div class="toggle"><span class="arrow">▶</span> 更新日志</div>' +
+      '<div class="notes">' + notes + '</div>' +
+      '</div>';
   }
 
-  function render(items) {
-    grid.innerHTML = items.map(card).join('');
-    statusEl.className = 'status';
-    statusEl.textContent = '共 ' + items.length + ' 个监控项目';
-    metaEl.textContent = '更新于 ' + fmtTime(new Date().toISOString());
-  }
-
-  function load(force) {
-    if (!force) {
-      try {
-        var cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-        if (cached && (Date.now() - cached.ts < CACHE_TTL) && cached.items) {
-          render(cached.items);
-          return;
+  fetch('data.json?t=' + Date.now())
+    .then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+    .then(function (data) {
+      var items = data.items || [];
+      if (!items.length) {
+        grid.innerHTML = '<div class="empty">暂无监控项目</div>';
+      } else {
+        grid.innerHTML = items.map(card).join('');
+        var toggles = grid.querySelectorAll('.toggle');
+        for (var i = 0; i < toggles.length; i++) {
+          toggles[i].addEventListener('click', function () {
+            this.parentNode.classList.toggle('open');
+          });
         }
-      } catch (e) {}
-    }
-    statusEl.className = 'status';
-    statusEl.textContent = '正在加载…';
-    refreshBtn.disabled = true;
-    fetchAll().then(function (items) {
-      render(items);
-      try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), items: items })); } catch (e) {}
-    }).catch(function (e) {
-      statusEl.className = 'status err';
-      statusEl.textContent = '加载失败：' + e.message + '（可能触发 GitHub API 限流，请稍后重试）';
-    }).then(function () {
-      refreshBtn.disabled = false;
+      }
+      footer.textContent = data.updated_at ? '数据更新于 ' + fmtTime(data.updated_at) : '';
+    })
+    .catch(function (e) {
+      grid.innerHTML = '<div class="empty">加载失败：' + esc(e.message) + '</div>';
     });
-  }
-
-  refreshBtn.onclick = function () { load(true); };
-  load(false);
 })();
 </script>
 </body>

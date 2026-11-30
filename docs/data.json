@@ -1,0 +1,33 @@
+{
+  "updated_at": "2026-11-30T11:50:00+08:00",
+  "items": [
+    {
+      "name": "EEEEhex/RevokeHook",
+      "tag": "v5.2.1",
+      "published_at": "2026-10-31T07:36:28Z",
+      "url": "https://github.com/EEEEhex/RevokeHook/releases/tag/v5.2.1",
+      "body": "### 更新\n- 聊天窗口的实时撤回提醒也改为'撤回了如上消息'"
+    },
+    {
+      "name": "liuchuancong/pure_live_TV",
+      "tag": "v3.0.7",
+      "published_at": "2026-09-27T14:51:35Z",
+      "url": "https://github.com/liuchuancong/pure_live_TV/releases/tag/v3.0.7",
+      "body": "📦 纯粹直播 v3.0.7\n本次更新内容：\n-Feature:修复斗鱼播放视频卡顿,优化弹幕\n📺 版本说明：\n• Impeller 版：新渲染器，文件名带 -impeller，推荐优先尝试\n• Skia 版：旧渲染器，文件名带 -skia，画面异常/黑屏时改用此版\n• 每个渲染器均按 ABI 拆分：arm64-v8a（绝大多数设备）、armeabi-v7a（老设备）、x86_64（模拟器）\n\n本软件为开源项目,无广告，无病毒，若安装时出现病毒误报，可自行斟酌。"
+    },
+    {
+      "name": "xinggaoya/sing-box-windows",
+      "tag": "v2.4.0",
+      "published_at": "2026-10-31T05:51:06Z",
+      "url": "https://github.com/xinggaoya/sing-box-windows/releases/tag/v2.4.0",
+      "body": "## [v2.4.0] - 2026-10-31\n\n### ✨ 新功能\n- 升级 sing-box 内核到 1.14.4（上游最新稳定版）\n- 高级设置新增「兜底 DNS 策略」\n- 高级设置新增「乐观缓存陈旧窗口上限」\n- 假 DNS 的 IPv6 地址池默认值对齐上游\n- 新增「出站」页面（出站总览）\n- 维护页新增「网络诊断」卡片\n- 规则页新增「自定义规则」面板\n\n### 🛠️ 开发体验\n- 开发态接入 CrabNebula DevTools 调试面板\n- 修复 pnpm format:check 在干净 checkout 上失败\n\n### 🐛 问题修复\n- 修复 TUN 模式「反复要求重启并以管理员权限运行」（Windows）\n- 修复「国内网站误走代理 / 无法自动绕过 / 未按规则分流」\n- 修复「代理一挂，全部域名解析失败」\n- 修复「后台长时间运行后网络异常、必须重启内核才能恢复」\n- 修复 SQLite 并发写风险\n\n完整更新日志请前往 Release 页面查看。"
+    },
+    {
+      "name": "Huanshere/VideoLingo",
+      "tag": "v3.2.0",
+      "published_at": "2026-11-13T08:57:18Z",
+      "url": "https://github.com/Huanshere/VideoLingo/releases/tag/v3.2.0",
+      "body": "# VideoLingo v3.2.0 🎨\n\n每种语言的字幕都排得好看；本地 Qwen3-ASR 新增可选的免 PyTorch 推理引擎；安装器不再改动全局 pip 设置。\n\n### 🚀 这次更新\n- 内置多语言字幕排版：33 种语言各有自己的字体、字号和字距\n- 字体随 VideoLingo 提供：4.4 MB 的 OFL 授权字体\n- 字幕长度改为按宽度计算\n- 本地 Qwen3-ASR 新增可选的 audio.cpp 引擎\n- 安装器不再改你的 pip 配置\n- 能看到模型存在哪里\n\n### ⚠️ 升级前留意\n- 需要安装新依赖 uharfbuzz、budoux、fonttools\n- 第一次烧录中文或日文字幕时需要联网下载字体\n\n### ✅ 发布验证\n- 自动化测试：832 passed，20 skipped\n- 用 FFmpeg 和 libass 实际烧录，前后对比多语言"
+    }
+  ]
+}
