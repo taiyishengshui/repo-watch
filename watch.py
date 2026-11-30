@@ -245,6 +245,28 @@ def notify_all(title, desp, failures, channel="all", results=None):
 
 PUSH_LOG_KEY = "_push_log"
 PUSH_LOG_MAX = 30
+RUN_LOG_KEY = "_run_log"
+RUN_LOG_MAX = 30
+
+
+def record_run(state, source, kind, result, ok=True):
+    """把一次任务执行记入 state 顶层 _run_log（最新在前，最多 30 条）。
+
+    source: 自动 / 手动；kind: 检查 / 自检；result: 结果摘要；ok: 是否成功。
+    与 _push_log 的区别：_run_log 每次真正执行都记（哪怕没推送），_push_log 只在推送时记。
+    """
+    log = state.get(RUN_LOG_KEY)
+    if not isinstance(log, list):
+        log = []
+    entry = {
+        "at": datetime.now(timezone.utc).isoformat(),
+        "source": source,
+        "kind": kind,
+        "result": result,
+        "ok": bool(ok),
+    }
+    log.insert(0, entry)
+    state[RUN_LOG_KEY] = log[:RUN_LOG_MAX]
 
 
 def record_push(state, results, kind, source, detail=""):
@@ -315,7 +337,8 @@ def main():
         )
         results = {}
         notify_all(title, desp, [], channel=channel, results=results)
-        # 自检只记推送结果到 _push_log，不改动任何仓库版本状态/时间戳
+        # 自检只记推送记录（渠道成功/失败），不记更新日志——更新日志专用于检查仓库的日志；
+        # 也不改动任何仓库版本状态/时间戳
         st = load_state()
         record_push(st, results, "自检", source, "channel=%s" % channel)
         save_state(st)
@@ -342,6 +365,8 @@ def main():
 
     changed = False
     failures = []
+    new_count = 0
+    repo_fail = 0
 
     for repo in repos:
         try:
@@ -375,19 +400,27 @@ def main():
             print("[notify] %s: %s -> %s" % (repo, previous, tag))
             state[repo] = snapshot
             changed = True
+            new_count += 1
         except Exception as exc:
             print("[error] %s: %s" % (repo, exc))
             failures.append(repo)
+            repo_fail += 1
 
     if failures:
-        # 部分失败：仍保存已成功的版本，但不写本小时标记，下个 5 分钟触发可重试
-        if changed:
-            save_state(state)
-            print("[state] saved (partial)")
+        # 部分失败：保存已成功版本 + 运行日志，但不写本小时标记，下个 5 分钟触发可重试
+        record_run(state, source, "检查",
+                   "检查 %d 个仓库，%d 个失败" % (len(repos), repo_fail), ok=False)
+        save_state(state)
+        print("[state] saved (partial, run logged)")
         print("[error] failed repos/channels: " + ", ".join(failures))
         return 1
 
-    # 检查成功：按来源落独立时间戳 + 保存版本状态
+    # 检查成功：记录本次运行 + 按来源落独立时间戳 + 保存版本状态
+    record_run(state, source, "检查",
+               "检查 %d 个仓库，%s" % (
+                   len(repos),
+                   "发现 %d 个新版本" % new_count if new_count else "无新版本",
+               ), ok=True)
     now_iso = datetime.now(timezone.utc).isoformat()
     state["_last_auto_at" if is_auto else "_last_manual_at"] = now_iso
     save_state(state)

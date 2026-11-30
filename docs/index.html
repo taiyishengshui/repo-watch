@@ -110,11 +110,44 @@
   .st-fail { color: #dc2626; background: #fee2e2; }
   .st-off { color: #8a9099; background: #f1f3f5; }
   .log-empty { padding: 20px 16px; text-align: center; color: var(--muted); font-size: 13px; }
+  /* 更新日志（任务执行记录） */
+  .run-section { margin-top: 28px; }
+  .run-title { font-size: 15px; font-weight: 600; margin: 0 0 12px; }
+  .run-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    box-shadow: var(--shadow); overflow: hidden;
+  }
+  .run-head, .run-row {
+    display: grid; grid-template-columns: 1.3fr 0.8fr 0.8fr 2.2fr; gap: 10px;
+    padding: 12px 18px; align-items: center;
+  }
+  .run-head {
+    font-size: 12px; color: var(--muted); background: #fafbfc;
+    border-bottom: 1px solid var(--border); font-weight: 600; letter-spacing: .3px;
+  }
+  .run-head span, .run-row > span { text-align: center; }
+  .run-row { font-size: 13px; border-bottom: 1px solid var(--border); }
+  .run-row:last-child { border-bottom: none; }
+  .run-row:hover { background: #fafbfc; }
+  .run-result { color: #4b5563; font-size: 13px; line-height: 1.5; word-break: break-word; }
+  .run-dot {
+    display: inline-block; min-width: 48px; text-align: center;
+    font-weight: 600; font-size: 12px; line-height: 1.6;
+    padding: 2px 9px; border-radius: 999px;
+  }
+  .rd-auto { color: #1d4ed8; background: #eef4ff; }
+  .rd-manual { color: #7e22ce; background: #f3e8ff; }
+  .rk-check { color: #0f766e; background: #ccfbf1; }
+  .rk-selfcheck { color: #b45309; background: #fff7e6; }
+  .ro-ok { color: #15803d; }
+  .ro-fail { color: #dc2626; }
   @media (max-width: 600px) {
+    .run-head, .run-row { grid-template-columns: 1.15fr 0.7fr 0.7fr 1.8fr; gap: 8px; padding: 10px 12px; }
+    .run-time, .run-result { font-size: 11px; }
+  }
     .log-head, .log-row { grid-template-columns: 1.15fr 0.8fr 0.8fr 1.7fr; gap: 8px; padding: 10px 12px; }
     .log-time, .log-way { font-size: 11px; }
   }
-  footer { margin-top: 28px; font-size: 12px; color: var(--muted); text-align: center; }
 </style>
 </head>
 <body>
@@ -128,14 +161,17 @@
     <h2 class="log-title">推送记录</h2>
     <div class="log-card" id="log-card"></div>
   </section>
-  <footer id="footer"></footer>
+  <section class="run-section" id="run-section">
+    <h2 class="run-title">更新日志</h2>
+    <div class="run-card" id="run-card"></div>
+  </section>
 </div>
 
 <script>
 (function () {
   var grid = document.getElementById('grid');
-  var footer = document.getElementById('footer');
   var logCard = document.getElementById('log-card');
+  var runCard = document.getElementById('run-card');
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -211,6 +247,34 @@
     logCard.innerHTML = html;
   }
 
+  function renderRun(log) {
+    // 更新日志只展示检查仓库的日志；自检属于推送通道测试，其渠道结果记在上方推送记录里
+    var rows = (log || []).filter(function (r) { return r.kind !== '自检'; }).slice(0, 30);
+    if (!rows.length) {
+      runCard.innerHTML = '<div class="log-empty">暂无更新日志</div>';
+      return;
+    }
+    var html = '<div class="run-head"><span>时间</span><span>来源</span><span>类型</span><span>结果</span></div>';
+    html += rows.map(function (r) {
+      var src = r.source === '自动'
+        ? '<span class="run-dot rd-auto">自动</span>'
+        : '<span class="run-dot rd-manual">' + esc(r.source || '手动') + '</span>';
+      var kind = r.kind === '自检'
+        ? '<span class="run-dot rk-selfcheck">自检</span>'
+        : '<span class="run-dot rk-check">检查</span>';
+      var result = r.ok === false
+        ? '<span class="ro-fail">' + esc(r.result || '') + '</span>'
+        : '<span class="ro-ok">' + esc(r.result || '') + '</span>';
+      return '<div class="run-row">' +
+        '<span class="log-time">' + fmtTime(r.at) + '</span>' +
+        '<span>' + src + '</span>' +
+        '<span>' + kind + '</span>' +
+        '<span class="run-result">' + result + '</span>' +
+        '</div>';
+    }).join('');
+    runCard.innerHTML = html;
+  }
+
   fetch('data.json?t=' + Date.now())
     .then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -234,7 +298,7 @@
         }
       }
       renderLog(data.push_log);
-      footer.textContent = data.updated_at ? '数据更新于 ' + fmtTime(data.updated_at) : '';
+      renderRun(data.run_log);
     })
     .catch(function (e) {
       grid.innerHTML = '<div class="empty">加载失败：' + esc(e.message) + '</div>';
