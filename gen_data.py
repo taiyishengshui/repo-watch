@@ -70,6 +70,8 @@ def main():
             print("[ok] %s" % repo)
         except Exception as exc:
             print("[error] %s: %s" % (repo, exc))
+    # 按发布时间降序排列，最新更新的排在最上面
+    items.sort(key=lambda x: x.get("published_at") or "", reverse=True)
     os.makedirs(os.path.dirname(OUT_FILE), exist_ok=True)
     updated_at = datetime.now(timezone.utc).isoformat()
     with open(OUT_FILE, "w", encoding="utf-8") as fh:

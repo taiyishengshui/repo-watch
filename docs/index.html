@@ -42,16 +42,19 @@
   .name:hover { color: var(--accent); }
   .cn { font-size: 13px; color: #525a66; margin-top: 2px; }
   .meta {
-    display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px;
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px;
   }
-  .tag {
-    flex-shrink: 0; background: var(--tag-bg); color: var(--tag-text);
-    font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 6px;
+  .date, .tag {
+    flex-shrink: 0; font-size: 12px; font-weight: 600; padding: 3px 9px;
+    border-radius: 6px; border: 1px solid transparent; white-space: nowrap;
     font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-    text-decoration: none; white-space: nowrap;
+  }
+  .date { background: #fff7e6; color: #b45309; border-color: #ffe0a3; }
+  .tag {
+    background: var(--tag-bg); color: var(--tag-text); border-color: #dbe7ff;
+    text-decoration: none;
   }
   .tag:hover { background: #dbe7ff; text-decoration: underline; }
-  .date { font-size: 13px; color: #4b5563; font-weight: 500; }
   .toggle {
     margin-top: 12px; font-size: 13px; color: var(--accent);
     cursor: pointer; user-select: none; display: inline-flex; align-items: center; gap: 5px;
@@ -108,7 +111,7 @@
       ? '<a class="tag" href="' + esc(item.url) + '" target="_blank" rel="noopener" title="点击查看该版本 Release">' + esc(item.tag) + ' ↗</a>'
       : '';
     var date = item.published_at
-      ? '<span class="date">发布于 ' + fmtTime(item.published_at) + '</span>'
+      ? '<span class="date">' + fmtTime(item.published_at) + '</span>'
       : '';
     return '<div class="card">' +
       '<div class="top">' +
@@ -127,7 +130,11 @@
       return res.json();
     })
     .then(function (data) {
-      var items = data.items || [];
+      var items = (data.items || []).slice().sort(function (a, b) {
+        var ta = a.published_at ? new Date(a.published_at).getTime() : 0;
+        var tb = b.published_at ? new Date(b.published_at).getTime() : 0;
+        return tb - ta;
+      });
       if (!items.length) {
         grid.innerHTML = '<div class="empty">暂无监控项目</div>';
       } else {
