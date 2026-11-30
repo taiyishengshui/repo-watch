@@ -1,3 +1,5 @@
 # 每行一个仓库，格式 owner/repo；# 开头的行为注释，会被忽略
 EEEEhex/RevokeHook
 liuchuancong/pure_live_TV
+xinggaoya/sing-box-windows
+Huanshere/VideoLingo
