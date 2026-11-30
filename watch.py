@@ -7,6 +7,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from datetime import datetime, timezone
 
 STATE_FILE = "state.json"
 REPOS_FILE = "repos.txt"
@@ -34,6 +35,20 @@ def save_state(state):
     with open(STATE_FILE, "w", encoding="utf-8") as fh:
         json.dump(state, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
+
+
+def current_hour():
+    """UTC hour bucket, e.g. 2026-11-30T05 (hour boundary aligned with cron)."""
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H")
+
+
+def write_gh_output(name, value):
+    """Emit a step output when running inside GitHub Actions."""
+    path = os.environ.get("GITHUB_OUTPUT")
+    if not path:
+        return
+    with open(path, "a", encoding="utf-8") as fh:
+        fh.write("%s=%s\n" % (name, value))
 
 
 def github_get(url):
@@ -114,12 +129,21 @@ def main():
         print("[test] self-check notification sent, state unchanged")
         return 0
 
+    # 本小时去重：cron 每 5 分钟触发，但同一 UTC 小时内只真正检查一次。
+    # 首次执行把运行时间戳写入 state.json 的 _last_run_at，后续同小时触发直接跳过。
+    hour = current_hour()
+    state = load_state()
+    last = state.get("_last_run_at", "")
+    if last[:13] == hour:
+        print("[skip] already checked this hour (%s), last=%s" % (hour, last))
+        write_gh_output("skipped", "true")
+        return 0
+
     repos = load_repos()
     if not repos:
         print("[error] no repos configured in %s" % REPOS_FILE)
         return 1
 
-    state = load_state()
     changed = False
     failures = []
 
@@ -153,12 +177,19 @@ def main():
             print("[error] %s: %s" % (repo, exc))
             failures.append(repo)
 
-    if changed:
-        save_state(state)
-        print("[state] saved")
     if failures:
+        # 部分失败：仍保存已成功的版本，但不写本小时标记，下个 5 分钟触发可重试
+        if changed:
+            save_state(state)
+            print("[state] saved (partial)")
         print("[error] failed repos: " + ", ".join(failures))
         return 1
+
+    # 本小时检查成功：落运行标记 + 保存版本状态
+    state["_last_run_at"] = datetime.now(timezone.utc).isoformat()
+    save_state(state)
+    print("[state] saved, last_run_at=%s" % state["_last_run_at"])
+    write_gh_output("skipped", "false")
     return 0
 
 

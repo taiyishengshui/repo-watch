@@ -2,7 +2,7 @@ name: Watch GitHub Releases
 
 on:
   schedule:
-    - cron: "0 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       test_mode:
@@ -31,6 +31,7 @@ jobs:
           python-version: "3.11"
 
       - name: Check releases and notify
+        id: check
         env:
           SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -38,7 +39,7 @@ jobs:
         run: python watch.py
 
       - name: Generate dashboard data
-        if: ${{ inputs.test_mode != true }}
+        if: ${{ inputs.test_mode != true && steps.check.outputs.skipped != 'true' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python gen_data.py
