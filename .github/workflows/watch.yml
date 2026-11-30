@@ -56,7 +56,7 @@ jobs:
         run: python watch.py
 
       - name: Generate dashboard data
-        if: ${{ inputs.test_mode != true && steps.check.outputs.skipped != 'true' }}
+        if: ${{ steps.check.outputs.skipped != 'true' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python gen_data.py

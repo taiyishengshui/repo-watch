@@ -30,6 +30,16 @@ def load_cn_names():
     }
 
 
+def load_push_log():
+    """从 state.json 读取推送记录（watch.py 写入的 _push_log）。"""
+    if not os.path.exists(STATE_FILE):
+        return []
+    with open(STATE_FILE, encoding="utf-8") as fh:
+        state = json.load(fh)
+    log = state.get("_push_log", [])
+    return log if isinstance(log, list) else []
+
+
 def github_get(url):
     headers = {
         "Accept": "application/vnd.github+json",
@@ -102,10 +112,11 @@ def main():
     items.sort(key=lambda x: x.get("published_at") or "", reverse=True)
     os.makedirs(os.path.dirname(OUT_FILE), exist_ok=True)
     updated_at = datetime.now(timezone.utc).isoformat()
+    push_log = load_push_log()
     with open(OUT_FILE, "w", encoding="utf-8") as fh:
-        json.dump({"updated_at": updated_at, "items": items}, fh, ensure_ascii=False, indent=2)
+        json.dump({"updated_at": updated_at, "items": items, "push_log": push_log}, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
-    print("[data] wrote %s with %d items" % (OUT_FILE, len(items)))
+    print("[data] wrote %s with %d items, %d push records" % (OUT_FILE, len(items), len(push_log)))
 
 
 if __name__ == "__main__":

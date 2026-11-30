@@ -77,6 +77,30 @@
   }
   .card.open .notes { display: block; }
   .empty { text-align: center; color: var(--muted); padding: 48px 0; font-size: 14px; }
+  /* 推送记录 */
+  .log-section { margin-top: 32px; }
+  .log-title { font-size: 15px; font-weight: 600; margin: 0 0 12px; }
+  .log-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    box-shadow: var(--shadow); overflow: hidden;
+  }
+  .log-head, .log-row {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 8px;
+    padding: 10px 16px; align-items: center;
+  }
+  .log-head {
+    font-size: 12px; color: var(--muted); background: #fafbfc;
+    border-bottom: 1px solid var(--border); font-weight: 600;
+  }
+  .log-row { font-size: 13px; border-bottom: 1px solid var(--border); }
+  .log-row:last-child { border-bottom: none; }
+  .log-time { color: #525a66; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; }
+  .log-detail { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; word-break: break-word; }
+  .st { font-weight: 600; font-size: 12px; }
+  .st-success { color: #16a34a; }
+  .st-fail { color: #dc2626; }
+  .st-off { color: var(--muted); }
+  .log-empty { padding: 20px 16px; text-align: center; color: var(--muted); font-size: 13px; }
   footer { margin-top: 28px; font-size: 12px; color: var(--muted); text-align: center; }
 </style>
 </head>
@@ -87,6 +111,10 @@
     <p class="sub">监控项目的最新版本发布（正式版 / 预发布版）</p>
   </header>
   <div class="grid" id="grid"></div>
+  <section class="log-section" id="log-section">
+    <h2 class="log-title">推送记录</h2>
+    <div class="log-card" id="log-card"></div>
+  </section>
   <footer id="footer"></footer>
 </div>
 
@@ -94,6 +122,7 @@
 (function () {
   var grid = document.getElementById('grid');
   var footer = document.getElementById('footer');
+  var logCard = document.getElementById('log-card');
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -132,6 +161,33 @@
       '</div>';
   }
 
+  function statusLabel(v) {
+    if (v === 'success') return '<span class="st st-success">成功</span>';
+    if (v === 'fail') return '<span class="st st-fail">失败</span>';
+    return '<span class="st st-off">未启用</span>';
+  }
+
+  function renderLog(log) {
+    var rows = (log || []).slice(0, 20);
+    if (!rows.length) {
+      logCard.innerHTML = '<div class="log-empty">暂无推送记录</div>';
+      return;
+    }
+    var html = '<div class="log-head"><span>时间</span><span>微信</span><span>QQ 群</span></div>';
+    html += rows.map(function (r) {
+      var when = fmtTime(r.at) + (r.source ? ' · ' + esc(r.source) : '');
+      var detail = r.detail
+        ? '<span class="log-detail">' + esc(r.kind || '') + (r.kind && r.detail ? ' · ' : '') + esc(r.detail) + '</span>'
+        : (r.kind ? '<span class="log-detail">' + esc(r.kind) + '</span>' : '');
+      return '<div class="log-row">' +
+        '<span class="log-time">' + esc(when) + detail + '</span>' +
+        '<span>' + statusLabel(r.wechat) + '</span>' +
+        '<span>' + statusLabel(r.qq) + '</span>' +
+        '</div>';
+    }).join('');
+    logCard.innerHTML = html;
+  }
+
   fetch('data.json?t=' + Date.now())
     .then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -154,6 +210,7 @@
           });
         }
       }
+      renderLog(data.push_log);
       footer.textContent = data.updated_at ? '数据更新于 ' + fmtTime(data.updated_at) : '';
     })
     .catch(function (e) {

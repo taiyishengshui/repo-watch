@@ -201,11 +201,12 @@ def push_qq(title, desp):
         pass
 
 
-def notify_all(title, desp, failures, channel="all"):
+def notify_all(title, desp, failures, channel="all", results=None):
     """向已配置渠道推送；单渠道失败不影响其它渠道。
 
     channel: all=全部 / wechat=只微信 / qq=只 QQ（自检时用于分开测试，省微信次数）。
     返回成功推送的渠道数。（failures 用于让调用方决定是否记时间戳）
+    results: 可选 dict，写入每个渠道的状态（success/fail/off），供推送记录使用。
     """
     qq_ready = bool(
         os.environ.get("QQ_BOT_APPID")
@@ -213,24 +214,57 @@ def notify_all(title, desp, failures, channel="all"):
         and os.environ.get("QQ_BOT_GROUP_OPENID")
     )
     sent = 0
+    if results is None:
+        results = {}
+    # 未配置或未选中 = off；尝试后改为 success/fail
+    results["wechat"] = "off"
+    results["qq"] = "off"
     if channel in ("all", "wechat") and os.environ.get("SERVERCHAN_KEY"):
         try:
             push_wechat(title, desp)
             sent += 1
+            results["wechat"] = "success"
         except Exception as exc:
             print("[error] wechat push failed: %s" % exc)
             failures.append("wechat")
+            results["wechat"] = "fail"
     if channel in ("all", "qq") and qq_ready:
         try:
             push_qq(title, desp)
             sent += 1
+            results["qq"] = "success"
         except Exception as exc:
             print("[error] qq push failed: %s" % exc)
             failures.append("qq")
+            results["qq"] = "fail"
     if sent == 0 and not failures:
         print("[error] no push channel configured for channel=%s (need SERVERCHAN_KEY or QQ_BOT_*)" % channel)
         failures.append("no-channel")
     return sent
+
+
+PUSH_LOG_KEY = "_push_log"
+PUSH_LOG_MAX = 30
+
+
+def record_push(state, results, kind, source, detail=""):
+    """把一次推送的各渠道结果记入 state 顶层 _push_log（最新在前，最多 30 条）。
+
+    kind: 自检 / 版本；source: 自动 / 手动；detail: 触发对象（仓库名等）。
+    """
+    log = state.get(PUSH_LOG_KEY)
+    if not isinstance(log, list):
+        log = []
+    entry = {
+        "at": datetime.now(timezone.utc).isoformat(),
+        "kind": kind,
+        "source": source,
+        "detail": detail or "",
+        "wechat": results.get("wechat", "off"),
+        "qq": results.get("qq", "off"),
+    }
+    log.insert(0, entry)
+    state[PUSH_LOG_KEY] = log[:PUSH_LOG_MAX]
 
 
 def format_release(repo, release, source):
@@ -279,8 +313,14 @@ def main():
             "（微信 Server 酱 / QQ 官方机器人，取决于已配置的渠道）。\n\n"
             "本次已跳过版本检查，未修改 state.json。"
         )
-        notify_all(title, desp, [], channel=channel)
-        print("[test] self-check notification sent, state unchanged")
+        results = {}
+        notify_all(title, desp, [], channel=channel, results=results)
+        # 自检只记推送结果到 _push_log，不改动任何仓库版本状态/时间戳
+        st = load_state()
+        record_push(st, results, "自检", source, "channel=%s" % channel)
+        save_state(st)
+        print("[test] self-check done, push result recorded (wechat=%s qq=%s)" %
+              (results.get("wechat"), results.get("qq")))
         return 0
 
     # 本小时去重只作用于自动触发：cron 每 5 分钟触发，同一 UTC 小时内自动检查只跑一次。
@@ -329,7 +369,9 @@ def main():
                 print("[ok] %s: no new release (%s)" % (repo, tag))
                 continue
             title, desp = format_release(repo, release, source)
-            notify_all(title, desp, failures)
+            results = {}
+            notify_all(title, desp, failures, results=results)
+            record_push(state, results, "版本", source, "%s %s→%s" % (repo, previous, tag))
             print("[notify] %s: %s -> %s" % (repo, previous, tag))
             state[repo] = snapshot
             changed = True
