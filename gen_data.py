@@ -8,16 +8,26 @@ import urllib.request
 from datetime import datetime, timezone
 
 REPOS_FILE = "repos.txt"
+STATE_FILE = "state.json"
 OUT_FILE = os.path.join("docs", "data.json")
 
-# 仓库全名 -> 中文展示名称（集中维护，新增仓库可在此补充）
-CN_NAMES = {
-    "EEEEhex/RevokeHook": "微信4.0防撤回",
-    "liuchuancong/pure_live_TV": "纯粹直播 TV（Pure Live TV）",
-    "xinggaoya/sing-box-windows": "sing-box Windows 客户端",
-    "Huanshere/VideoLingo": "VideoLingo 一键视频翻译配音",
-    "SubtitleEdit/subtitleedit": "SubtitleEdit 字幕编辑器",
-}
+
+def load_cn_names():
+    """从 state.json 读取仓库全名 -> 中文展示名称的映射。
+
+    中文名由用户在 state.json 的每个仓库条目里以 cn_name 字段维护；
+    新增仓库只需在 repos.txt 加行、在 state.json 加 cn_name，无需改代码。
+    watch.py 更新版本时会保留已有 cn_name 字段。
+    """
+    if not os.path.exists(STATE_FILE):
+        return {}
+    with open(STATE_FILE, encoding="utf-8") as fh:
+        state = json.load(fh)
+    return {
+        repo: info.get("cn_name", "")
+        for repo, info in state.items()
+        if isinstance(info, dict) and info.get("cn_name")
+    }
 
 
 def github_get(url):
@@ -43,7 +53,8 @@ def load_repos():
         ]
 
 
-def fetch_release(repo):
+def fetch_release(repo, cn_names=None):
+    cn_names = cn_names or {}
     """取最新已发布 release：正式版与 pre-release 均纳入，仅排除 draft。
 
     /releases/latest 会自动跳过 prerelease，故改用 /releases 列表，
@@ -54,7 +65,7 @@ def fetch_release(repo):
         releases = github_get(url)
     except urllib.error.HTTPError as exc:
         if exc.code == 404:
-            return {"name": repo, "cn_name": CN_NAMES.get(repo, ""), "tag": None,
+            return {"name": repo, "cn_name": cn_names.get(repo, ""), "tag": None,
                     "published_at": None, "prerelease": False,
                     "url": "https://github.com/%s/releases" % repo, "body": None}
         raise
@@ -64,12 +75,12 @@ def fetch_release(repo):
             rel = candidate
             break
     if rel is None:
-        return {"name": repo, "cn_name": CN_NAMES.get(repo, ""), "tag": None,
+        return {"name": repo, "cn_name": cn_names.get(repo, ""), "tag": None,
                 "published_at": None, "prerelease": False,
                 "url": "https://github.com/%s/releases" % repo, "body": None}
     return {
         "name": repo,
-        "cn_name": CN_NAMES.get(repo, ""),
+        "cn_name": cn_names.get(repo, ""),
         "tag": rel.get("tag_name"),
         "published_at": rel.get("published_at"),
         "prerelease": bool(rel.get("prerelease")),
@@ -79,10 +90,11 @@ def fetch_release(repo):
 
 
 def main():
+    cn_names = load_cn_names()
     items = []
     for repo in load_repos():
         try:
-            items.append(fetch_release(repo))
+            items.append(fetch_release(repo, cn_names))
             print("[ok] %s" % repo)
         except Exception as exc:
             print("[error] %s: %s" % (repo, exc))

@@ -1,33 +1,42 @@
 {
   "EEEEhex/RevokeHook": {
     "tag": "v5.2.1",
+    "cn_name": "微信4.0防撤回",
     "name": "v5.2.1",
     "url": "https://github.com/EEEEhex/RevokeHook/releases/tag/v5.2.1",
     "published_at": "2026-10-31T07:36:28Z"
   },
   "liuchuancong/pure_live_TV": {
     "tag": "v3.0.7",
+    "cn_name": "纯粹直播 TV（Pure Live TV）",
     "name": "v3.0.7",
     "url": "https://github.com/liuchuancong/pure_live_TV/releases/tag/v3.0.7",
     "published_at": "2026-09-27T14:51:35Z"
   },
   "xinggaoya/sing-box-windows": {
     "tag": "v2.4.0",
+    "cn_name": "sing-box Windows 客户端",
     "name": "v2.4.0",
     "url": "https://github.com/xinggaoya/sing-box-windows/releases/tag/v2.4.0",
     "published_at": "2026-10-31T05:51:06Z"
   },
   "Huanshere/VideoLingo": {
     "tag": "v3.2.0",
+    "cn_name": "VideoLingo 一键视频翻译配音",
     "name": "VideoLingo v3.2.0 🎨",
     "url": "https://github.com/Huanshere/VideoLingo/releases/tag/v3.2.0",
     "published_at": "2026-11-13T08:57:18Z"
   },
   "SubtitleEdit/subtitleedit": {
-    "tag": "v5.4.0",
-    "name": "Subtitle Edit v5.4.0",
-    "url": "https://github.com/SubtitleEdit/subtitleedit/releases/tag/v5.4.0",
-    "published_at": "2026-11-06T04:47:56Z"
+    "tag": "v5.5.0-beta17",
+    "cn_name": "SubtitleEdit 字幕编辑器",
+    "name": "Subtitle Edit v5.5.0-beta17",
+    "url": "https://github.com/SubtitleEdit/subtitleedit/releases/tag/v5.5.0-beta17",
+    "published_at": "2026-11-30T05:24:12Z"
   },
-  "_last_manual_at": "2026-11-30T05:14:20.932366+00:00"
+  "ggml-org/whisper.cpp": {
+    "cn_name": "whisper.cpp 语音识别"
+  },
+  "_last_manual_at": "2026-11-30T05:14:20.932366+00:00",
+  "_last_auto_at": "2026-11-30T05:55:19.157275+00:00"
 }

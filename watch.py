@@ -186,13 +186,17 @@ def main():
             if release is None:
                 continue
             tag = release["tag_name"]
-            previous = state.get(repo, {}).get("tag")
+            repo_state = state.get(repo, {})
+            previous = repo_state.get("tag")
             snapshot = {
                 "tag": tag,
                 "name": release.get("name") or "",
                 "url": release["html_url"],
                 "published_at": release.get("published_at", ""),
             }
+            # 保留用户在 state.json 维护的中文名，避免版本更新时抹掉
+            if repo_state.get("cn_name"):
+                snapshot["cn_name"] = repo_state["cn_name"]
             if previous is None:
                 print("[init] %s: first seen %s, record only" % (repo, tag))
                 state[repo] = snapshot
