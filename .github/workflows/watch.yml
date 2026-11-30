@@ -36,6 +36,7 @@ jobs:
           SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TEST_MODE: ${{ inputs.test_mode }}
+          TRIGGER: ${{ github.event_name }}
         run: python watch.py
 
       - name: Generate dashboard data

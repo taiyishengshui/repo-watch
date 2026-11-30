@@ -42,6 +42,12 @@ def current_hour():
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H")
 
 
+def trigger_label():
+    """Human-readable trigger source injected from github.event_name."""
+    event = os.environ.get("TRIGGER", "")
+    return {"schedule": "自动", "workflow_dispatch": "手动"}.get(event, event or "未知")
+
+
 def write_gh_output(name, value):
     """Emit a step output when running inside GitHub Actions."""
     path = os.environ.get("GITHUB_OUTPUT")
@@ -94,12 +100,13 @@ def push_wechat(title, desp):
         pass
 
 
-def format_release(repo, release):
+def format_release(repo, release, source):
     tag = release["tag_name"]
     name = release.get("name") or ""
-    title = "%s 新版本 %s" % (repo, tag)
+    title = "[%s] %s 新版本 %s" % (source, repo, tag)
     version = tag if not name or name == tag else "%s（%s）" % (tag, name)
     lines = [
+        "**触发来源**：%s" % source,
         "**仓库**：%s" % repo,
         "**版本**：%s" % version,
         "**发布时间**：%s" % release.get("published_at", ""),
@@ -116,10 +123,14 @@ def main():
         print("[error] SERVERCHAN_KEY is not set")
         return 1
 
+    source = trigger_label()
+    print("[trigger] source=%s" % source)
+
     if os.environ.get("TEST_MODE", "").strip().lower() == "true":
         print("[test] self-check mode enabled")
-        title = "repo-watch 自检"
+        title = "[%s] repo-watch 自检" % source
         desp = (
+            "**触发来源**：%s\n\n" % source +
             "**状态**：推送通道正常\n\n"
             "这是一条自检消息。收到本消息即表示 SendKey 配置正确、"
             "Server 酱推送链路可用。\n\n"
@@ -129,15 +140,17 @@ def main():
         print("[test] self-check notification sent, state unchanged")
         return 0
 
-    # 本小时去重：cron 每 5 分钟触发，但同一 UTC 小时内只真正检查一次。
-    # 首次执行把运行时间戳写入 state.json 的 _last_run_at，后续同小时触发直接跳过。
+    # 本小时去重只作用于自动触发：cron 每 5 分钟触发，同一 UTC 小时内自动检查只跑一次。
+    # 手动触发不受去重影响，每次都真正检查。两个来源的时间戳分开记录，互不覆盖。
+    is_auto = os.environ.get("TRIGGER", "") == "schedule"
     hour = current_hour()
     state = load_state()
-    last = state.get("_last_run_at", "")
-    if last[:13] == hour:
-        print("[skip] already checked this hour (%s), last=%s" % (hour, last))
-        write_gh_output("skipped", "true")
-        return 0
+    if is_auto:
+        last_auto = state.get("_last_auto_at", "")
+        if last_auto[:13] == hour:
+            print("[skip] auto already checked this hour (%s), last=%s" % (hour, last_auto))
+            write_gh_output("skipped", "true")
+            return 0
 
     repos = load_repos()
     if not repos:
@@ -168,7 +181,7 @@ def main():
             if previous == tag:
                 print("[ok] %s: no new release (%s)" % (repo, tag))
                 continue
-            title, desp = format_release(repo, release)
+            title, desp = format_release(repo, release, source)
             push_wechat(title, desp)
             print("[notify] %s: %s -> %s" % (repo, previous, tag))
             state[repo] = snapshot
@@ -185,10 +198,11 @@ def main():
         print("[error] failed repos: " + ", ".join(failures))
         return 1
 
-    # 本小时检查成功：落运行标记 + 保存版本状态
-    state["_last_run_at"] = datetime.now(timezone.utc).isoformat()
+    # 检查成功：按来源落独立时间戳 + 保存版本状态
+    now_iso = datetime.now(timezone.utc).isoformat()
+    state["_last_auto_at" if is_auto else "_last_manual_at"] = now_iso
     save_state(state)
-    print("[state] saved, last_run_at=%s" % state["_last_run_at"])
+    print("[state] saved, %s=%s" % ("_last_auto_at" if is_auto else "_last_manual_at", now_iso))
     write_gh_output("skipped", "false")
     return 0
 
