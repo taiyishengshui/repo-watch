@@ -199,9 +199,11 @@
       ? '<span class="date">' + fmtTime(item.published_at) + '</span>'
       : '';
     var pre = item.prerelease ? '<span class="pre">Pre-release</span>' : '';
+    // 只显示仓库名不带作者前缀（owner/repo → repo），完整名放悬停提示
+    var shortName = (item.name || '').split('/').pop();
     return '<div class="card">' +
       '<div class="top">' +
-        '<div><a class="name" href="' + esc(item.repo_url || item.url) + '" target="_blank" rel="noopener" title="打开仓库主页">' + esc(item.name) + '</a>' +
+        '<div><a class="name" href="' + esc(item.repo_url || item.url) + '" target="_blank" rel="noopener" title="' + esc(item.name || '') + '">' + esc(shortName) + '</a>' +
         cn + '</div>' +
         '<div class="meta">' + date + pre + tag + '</div>' +
       '</div>' +
