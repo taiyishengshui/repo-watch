@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""Poll GitHub repos for new published releases and push notifications via Serverchan."""
+
+import json
+import os
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+
+STATE_FILE = "state.json"
+REPOS_FILE = "repos.txt"
+SERVERCHAN_ENDPOINT = "https://sctapi.ftqq.com/{key}.send"
+
+
+def load_repos():
+    repos = []
+    with open(REPOS_FILE, encoding="utf-8") as fh:
+        for raw in fh:
+            line = raw.strip()
+            if line and not line.startswith("#"):
+                repos.append(line)
+    return repos
+
+
+def load_state():
+    if not os.path.exists(STATE_FILE):
+        return {}
+    with open(STATE_FILE, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def save_state(state):
+    with open(STATE_FILE, "w", encoding="utf-8") as fh:
+        json.dump(state, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+
+
+def github_get(url):
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "repo-watch/1.0",
+    }
+    token = os.environ.get("GITHUB_TOKEN", "")
+    if token:
+        headers["Authorization"] = "Bearer " + token
+    request = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.load(response)
+
+
+def get_latest_release(repo):
+    url = "https://api.github.com/repos/%s/releases/latest" % repo
+    try:
+        return github_get(url)
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404:
+            print("[skip] %s: no published release" % repo)
+            return None
+        raise
+
+
+def push_wechat(title, desp):
+    key = os.environ.get("SERVERCHAN_KEY", "")
+    endpoint = SERVERCHAN_ENDPOINT.format(key=key)
+    payload = urllib.parse.urlencode({"title": title, "desp": desp}).encode("utf-8")
+    request = urllib.request.Request(
+        endpoint, data=payload, headers={"User-Agent": "repo-watch/1.0"}
+    )
+    with urllib.request.urlopen(request, timeout=30) as response:
+        body = response.read().decode("utf-8", "replace")
+    print("[push] " + body)
+    try:
+        result = json.loads(body)
+        if isinstance(result, dict) and result.get("code") not in (None, 0):
+            raise RuntimeError("Serverchan returned error: " + body)
+    except ValueError:
+        pass
+
+
+def format_release(repo, release):
+    tag = release["tag_name"]
+    name = release.get("name") or ""
+    title = "%s 新版本 %s" % (repo, tag)
+    version = tag if not name or name == tag else "%s（%s）" % (tag, name)
+    lines = [
+        "**仓库**：%s" % repo,
+        "**版本**：%s" % version,
+        "**发布时间**：%s" % release.get("published_at", ""),
+        "**Release 链接**：[%s](%s)" % (tag, release["html_url"]),
+        "",
+        "**更新说明**：",
+        (release.get("body") or "")[:2000] or "（无说明）",
+    ]
+    return title, "\n\n".join(lines)
+
+
+def main():
+    if not os.environ.get("SERVERCHAN_KEY"):
+        print("[error] SERVERCHAN_KEY is not set")
+        return 1
+    repos = load_repos()
+    if not repos:
+        print("[error] no repos configured in %s" % REPOS_FILE)
+        return 1
+
+    state = load_state()
+    changed = False
+    failures = []
+
+    for repo in repos:
+        try:
+            release = get_latest_release(repo)
+            if release is None:
+                continue
+            tag = release["tag_name"]
+            previous = state.get(repo, {}).get("tag")
+            snapshot = {
+                "tag": tag,
+                "name": release.get("name") or "",
+                "url": release["html_url"],
+                "published_at": release.get("published_at", ""),
+            }
+            if previous is None:
+                print("[init] %s: first seen %s, record only" % (repo, tag))
+                state[repo] = snapshot
+                changed = True
+                continue
+            if previous == tag:
+                print("[ok] %s: no new release (%s)" % (repo, tag))
+                continue
+            title, desp = format_release(repo, release)
+            push_wechat(title, desp)
+            print("[notify] %s: %s -> %s" % (repo, previous, tag))
+            state[repo] = snapshot
+            changed = True
+        except Exception as exc:
+            print("[error] %s: %s" % (repo, exc))
+            failures.append(repo)
+
+    if changed:
+        save_state(state)
+        print("[state] saved")
+    if failures:
+        print("[error] failed repos: " + ", ".join(failures))
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
