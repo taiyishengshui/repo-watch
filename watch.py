@@ -39,9 +39,14 @@ def save_state(state):
         fh.write("\n")
 
 
-def current_hour():
-    """UTC hour bucket, e.g. 2026-11-30T05 (hour boundary aligned with cron)."""
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H")
+def seconds_since(ts):
+    """距 ISO 时间字符串 ts 的秒数；空串或解析失败返回 None。"""
+    if not ts:
+        return None
+    try:
+        return (datetime.now(timezone.utc) - datetime.fromisoformat(ts)).total_seconds()
+    except ValueError:
+        return None
 
 
 def trigger_label():
@@ -247,6 +252,8 @@ PUSH_LOG_KEY = "_push_log"
 PUSH_LOG_MAX = 30
 RUN_LOG_KEY = "_run_log"
 RUN_LOG_MAX = 30
+# 自动触发的最小检查间隔（秒）：外部定时器间隔配得比这更密也会被跳过
+MIN_AUTO_INTERVAL_SEC = 300
 
 
 def record_run(state, source, kind, result, ok=True):
@@ -346,15 +353,18 @@ def main():
               (results.get("wechat"), results.get("qq")))
         return 0
 
-    # 本小时去重只作用于自动触发：cron 每 5 分钟触发，同一 UTC 小时内自动检查只跑一次。
-    # 手动触发不受去重影响，每次都真正检查。两个来源的时间戳分开记录，互不覆盖。
+    # 最小间隔去重只作用于自动触发：外部定时器（Cloudflare Worker Cron）按用户在面板
+    # 配置的间隔调用 workflow_dispatch，脚本侧强制两次真正检查之间最少间隔
+    # MIN_AUTO_INTERVAL_SEC 秒——间隔配得再密也会被跳过。手动触发不受限制，每次都真正
+    # 检查。两个来源的时间戳分开记录，互不覆盖。
     is_auto = os.environ.get("TRIGGER", "") in ("schedule", "auto")
-    hour = current_hour()
     state = load_state()
     if is_auto:
         last_auto = state.get("_last_auto_at", "")
-        if last_auto[:13] == hour:
-            print("[skip] auto already checked this hour (%s), last=%s" % (hour, last_auto))
+        elapsed = seconds_since(last_auto)
+        if elapsed is not None and elapsed < MIN_AUTO_INTERVAL_SEC:
+            print("[skip] auto checked %.0fs ago (< %ds min interval), last=%s"
+                  % (elapsed, MIN_AUTO_INTERVAL_SEC, last_auto))
             write_gh_output("skipped", "true")
             return 0
 
@@ -407,7 +417,7 @@ def main():
             repo_fail += 1
 
     if failures:
-        # 部分失败：保存已成功版本 + 运行日志，但不写本小时标记，下个 5 分钟触发可重试
+        # 部分失败：保存已成功版本 + 运行日志，但不写时间标记，下个触发点可重试
         record_run(state, source, "检查",
                    "检查 %d 个仓库，%d 个失败" % (len(repos), repo_fail), ok=False)
         save_state(state)

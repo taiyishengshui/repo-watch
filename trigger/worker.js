@@ -1,8 +1,11 @@
 /**
  * Cloudflare Worker: 定时触发 repo-watch 的 GitHub Actions workflow。
  *
- * 作用：GitHub 免费仓库的 schedule 事件不可靠（可能延迟或丢弃），
- *       改用 Cloudflare Workers Cron 每 5 分钟调用一次 workflow_dispatch API。
+ * 作用：GitHub 侧不再配置 schedule，本 Worker 是唯一的定时触发源，
+ *       按 Cron Triggers 配置的间隔调用 workflow_dispatch API。
+ *       间隔想改（每 5/10/30 分钟、每小时……）只需在 Cloudflare 面板
+ *       Settings → Triggers → Cron Triggers 里改表达式，不用动代码；
+ *       watch.py 侧有下限保护：两次自动检查最少间隔 5 分钟，配得再密也会被跳过。
  *
  * 部署方式（网页控制台，无需命令行）：
  *   1. Cloudflare Dashboard → Workers & Pages → Create → Create Worker
@@ -12,7 +15,8 @@
  *        GH_OWNER   = 仓库所有者（如 yourname）
  *        GH_REPO    = 仓库名（repo-watch）
  *        GH_WORKFLOW = 工作流文件名（watch.yml）
- *   4. Triggers → Cron Triggers → Add → 填入 cron 表达式「星号/5 星号 星号 星号 星号」（每 5 分钟）
+ *   4. Triggers → Cron Triggers → Add → 填入 cron 表达式（默认建议每 5 分钟）：
+ *        「星号/5 星号 星号 星号 星号」；以后改间隔就在这里改表达式
  *
  * PAT 权限：Settings → Developer settings → Personal access tokens → Fine-grained tokens
  *   仅授权 repo-watch 仓库，权限勾选 Actions: Read and write（用于触发 workflow_dispatch）。

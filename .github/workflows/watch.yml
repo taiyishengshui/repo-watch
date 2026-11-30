@@ -1,8 +1,8 @@
 name: Watch GitHub Releases
 
 on:
-  schedule:
-    - cron: "*/5 * * * *"
+  # 定时触发完全依赖外部调用（Cloudflare Workers Cron 调 workflow_dispatch），
+  # GitHub 免费层 schedule 调度不可靠已移除；间隔在 Worker 面板的 Cron Triggers 里改
   workflow_dispatch:
     inputs:
       test_mode:
