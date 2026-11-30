@@ -72,14 +72,24 @@ def github_get(url):
 
 
 def get_latest_release(repo):
-    url = "https://api.github.com/repos/%s/releases/latest" % repo
+    """取最新已发布 release：正式版与 pre-release 均纳入，仅排除 draft。
+
+    /releases/latest 会自动跳过 prerelease，故改用 /releases 列表，
+    按 GitHub 默认排序（created_at 降序）取第一条非 draft 项。
+    """
+    url = "https://api.github.com/repos/%s/releases?per_page=30" % repo
     try:
-        return github_get(url)
+        releases = github_get(url)
     except urllib.error.HTTPError as exc:
         if exc.code == 404:
-            print("[skip] %s: no published release" % repo)
+            print("[skip] %s: no releases" % repo)
             return None
         raise
+    for release in releases:
+        if not release.get("draft"):
+            return release
+    print("[skip] %s: no published release" % repo)
+    return None
 
 
 def push_wechat(title, desp):
@@ -103,11 +113,13 @@ def push_wechat(title, desp):
 def format_release(repo, release, source):
     tag = release["tag_name"]
     name = release.get("name") or ""
-    title = "[%s] %s 新版本 %s" % (source, repo, tag)
+    kind = "预发布版（Pre-release）" if release.get("prerelease") else "正式版"
+    title = "[%s] %s 新版本 %s（%s）" % (source, repo, tag, kind)
     version = tag if not name or name == tag else "%s（%s）" % (tag, name)
     lines = [
         "**触发来源**：%s" % source,
         "**仓库**：%s" % repo,
+        "**版本类型**：%s" % kind,
         "**版本**：%s" % version,
         "**发布时间**：%s" % release.get("published_at", ""),
         "**Release 链接**：[%s](%s)" % (tag, release["html_url"]),

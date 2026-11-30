@@ -16,6 +16,7 @@ CN_NAMES = {
     "liuchuancong/pure_live_TV": "纯粹直播 TV（Pure Live TV）",
     "xinggaoya/sing-box-windows": "sing-box Windows 客户端",
     "Huanshere/VideoLingo": "VideoLingo 一键视频翻译配音",
+    "SubtitleEdit/subtitleedit": "SubtitleEdit 字幕编辑器",
 }
 
 
@@ -43,20 +44,35 @@ def load_repos():
 
 
 def fetch_release(repo):
-    url = "https://api.github.com/repos/%s/releases/latest" % repo
+    """取最新已发布 release：正式版与 pre-release 均纳入，仅排除 draft。
+
+    /releases/latest 会自动跳过 prerelease，故改用 /releases 列表，
+    按 GitHub 默认排序（created_at 降序）取第一条非 draft 项。
+    """
+    url = "https://api.github.com/repos/%s/releases?per_page=30" % repo
     try:
-        rel = github_get(url)
+        releases = github_get(url)
     except urllib.error.HTTPError as exc:
         if exc.code == 404:
             return {"name": repo, "cn_name": CN_NAMES.get(repo, ""), "tag": None,
-                    "published_at": None,
+                    "published_at": None, "prerelease": False,
                     "url": "https://github.com/%s/releases" % repo, "body": None}
         raise
+    rel = None
+    for candidate in releases:
+        if not candidate.get("draft"):
+            rel = candidate
+            break
+    if rel is None:
+        return {"name": repo, "cn_name": CN_NAMES.get(repo, ""), "tag": None,
+                "published_at": None, "prerelease": False,
+                "url": "https://github.com/%s/releases" % repo, "body": None}
     return {
         "name": repo,
         "cn_name": CN_NAMES.get(repo, ""),
         "tag": rel.get("tag_name"),
         "published_at": rel.get("published_at"),
+        "prerelease": bool(rel.get("prerelease")),
         "url": rel.get("html_url"),
         "body": rel.get("body"),
     }

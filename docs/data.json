@@ -4,6 +4,7 @@
     {
       "name": "Huanshere/VideoLingo",
       "cn_name": "VideoLingo 一键视频翻译配音",
+      "prerelease": false,
       "tag": "v3.2.0",
       "published_at": "2026-11-13T08:57:18Z",
       "url": "https://github.com/Huanshere/VideoLingo/releases/tag/v3.2.0",
@@ -11,15 +12,17 @@
     },
     {
       "name": "SubtitleEdit/subtitleedit",
-      "cn_name": "",
-      "tag": "v5.4.0",
-      "published_at": "2026-11-06T04:47:56Z",
-      "url": "https://github.com/SubtitleEdit/subtitleedit/releases/tag/v5.4.0",
-      "body": "**Build Configuration:** Release\r\n**Build Date:** 2026-11-06 04:47:31 UTC\r\n\r\n### Downloads\r\n- **Windows x64 installer (Inno Setup):** [SubtitleEdit-Windows-x64-Setup.exe](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.4.0/SubtitleEdit-Windows-x64-Setup.exe)\r\n- **Windows x64:** [SubtitleEdit-Windows-x64.zip](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.4.0/SubtitleEdit-Windows-x64.zip)\r\n- **Windows ARM64:** [SubtitleEdit-Windows-ARM64.zip](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.4.0/SubtitleEdit-Windows-ARM64.zip)\r\n- **macOS ARM64 (Apple Silicon - M1/M2/M3/M4/M5 architecture):** [SubtitleEdit-macOS-ARM64.dmg](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.4.0/SubtitleEdit-macOS-ARM64.dmg)\r\n- **macOS x64 (Intel 64-bit):** [SubtitleEdit-macOS-x64.dmg](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.4.0/SubtitleEdit-macOS-x64.dmg)\r\n- **Linux x64 (tarball):** [SubtitleEdit-Linux-x64.tar.gz](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.4.0/SubtitleEdit-Linux-x64.tar.gz)\r\n- **Linux ARM64 (tarball, aarch64):** [SubtitleEdit-Linux-ARM64.tar.gz](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.4.0/SubtitleEdit-Linux-ARM64.tar.gz)\r\n- **Linux x64 (Flatpak):** [SubtitleEdit-linux-x64.flatpak](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.4.0/SubtitleEdit-linux-x64.flatpak)\r\n\r\n### Installation\r\n1. Read and fix requirements, please see [System Requirements](https://github.com/SubtitleEdit/subtitleedit#-system-requirements)\r\n2. Download the appropriate package for your platform\r\n3. Extract the archive (or use installer if available)\r\n4. Run the executable (on macOS, the app is signed and notarized by Apple - just drag it to Applications and open it).\r\n\r\n### Change Log\r\nSee the full [Change Log](https://raw.githubusercontent.com/SubtitleEdit/subtitleedit/refs/heads/main/change-log.txt) for details.\r\n\r\n### Discussion of SE v5.4.0\r\nhttps://github.com/SubtitleEdit/subtitleedit/discussions/16666\r\n"
+      "cn_name": "SubtitleEdit 字幕编辑器",
+      "tag": "v5.5.0-beta16",
+      "published_at": "2026-11-29T10:44:17Z",
+      "prerelease": true,
+      "url": "https://github.com/SubtitleEdit/subtitleedit/releases/tag/v5.5.0-beta16",
+      "body": "**Build Configuration:** Release\r\n**Build Date:** 2026-11-29 10:44:07 UTC\r\n\r\n### Downloads\r\n- **Windows x64 installer (Inno Setup):** [SubtitleEdit-Windows-x64-Setup.exe](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-beta16/SubtitleEdit-Windows-x64-Setup.exe)\r\n- **Windows x64:** [SubtitleEdit-Windows-x64.zip](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-beta16/SubtitleEdit-Windows-x64.zip)\r\n- **Windows ARM64:** [SubtitleEdit-Windows-ARM64.zip](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-beta16/SubtitleEdit-Windows-ARM64.zip)\r\n- **macOS ARM64 (Apple Silicon - M1/M2/M3/M4/M5 architecture):** [SubtitleEdit-macOS-ARM64.dmg](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-beta16/SubtitleEdit-macOS-ARM64.dmg)\r\n- **macOS x64 (Intel 64-bit):** [SubtitleEdit-macOS-x64.dmg](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-beta16/SubtitleEdit-macOS-x64.dmg)\r\n- **Linux x64 (tarball):** [SubtitleEdit-Linux-x64.tar.gz](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-beta16/SubtitleEdit-Linux-x64.tar.gz)\r\n- **Linux ARM64 (tarball, aarch64):** [SubtitleEdit-Linux-ARM64.tar.gz](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-beta16/SubtitleEdit-Linux-ARM64.tar.gz)\r\n- **Linux x64 (Flatpak):** [SubtitleEdit-linux-x64.flatpak](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-beta16/SubtitleEdit-linux-x64.flatpak)\r\n\r\n### Installation\r\n1. Read and fix requirements, please see [System Requirements](https://github.com/SubtitleEdit/subtitleedit#-system-requirements)\r\n2. Download the appropriate package for your platform\r\n3. Extract the archive (or use installer if available)\r\n4. Run the executable (on macOS, the app is signed and notarized by Apple - just drag it to Applications and open it).\r\n\r\n### Change Log\r\nSee the full [Change Log](https://raw.githubusercontent.com/SubtitleEdit/subtitleedit/refs/heads/main/change-log.txt) for details.\r\n\r\n### Discussion of SE v5.5.0-beta16\r\nhttps://github.com/SubtitleEdit/subtitleedit/discussions/16666\r\n"
     },
     {
       "name": "EEEEhex/RevokeHook",
       "cn_name": "微信4.0防撤回",
+      "prerelease": false,
       "tag": "v5.2.1",
       "published_at": "2026-10-31T07:36:28Z",
       "url": "https://github.com/EEEEhex/RevokeHook/releases/tag/v5.2.1",
@@ -28,6 +31,7 @@
     {
       "name": "xinggaoya/sing-box-windows",
       "cn_name": "sing-box Windows 客户端",
+      "prerelease": false,
       "tag": "v2.4.0",
       "published_at": "2026-10-31T05:51:06Z",
       "url": "https://github.com/xinggaoya/sing-box-windows/releases/tag/v2.4.0",
@@ -36,6 +40,7 @@
     {
       "name": "liuchuancong/pure_live_TV",
       "cn_name": "纯粹直播 TV（Pure Live TV）",
+      "prerelease": false,
       "tag": "v3.0.7",
       "published_at": "2026-09-27T14:51:35Z",
       "url": "https://github.com/liuchuancong/pure_live_TV/releases/tag/v3.0.7",
