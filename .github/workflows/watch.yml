@@ -13,6 +13,14 @@ on:
         description: "触发来源标记：外部定时器填 auto，手动留空"
         type: string
         default: ""
+      channel:
+        description: "自检推送渠道（仅 test_mode 时生效）：all=微信+QQ，qq=只 QQ，wechat=只微信"
+        type: choice
+        default: "all"
+        options:
+          - all
+          - qq
+          - wechat
 
 permissions:
   contents: write
@@ -38,10 +46,12 @@ jobs:
         id: check
         env:
           SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
-          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
-          PUSHPLUS_OPTION: ${{ secrets.PUSHPLUS_OPTION }}
+          QQ_BOT_APPID: ${{ secrets.QQ_BOT_APPID }}
+          QQ_BOT_APPSECRET: ${{ secrets.QQ_BOT_APPSECRET }}
+          QQ_BOT_GROUP_OPENID: ${{ secrets.QQ_BOT_GROUP_OPENID }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TEST_MODE: ${{ inputs.test_mode }}
+          TEST_CHANNEL: ${{ inputs.channel || 'all' }}
           TRIGGER: ${{ inputs.source || github.event_name }}
         run: python watch.py
 

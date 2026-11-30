@@ -1,6 +1,6 @@
 # repo-watch
 
-自动监控指定 GitHub 仓库的 **Release**（正式版 + 预发布版 beta 都跟踪）：发现新版本时通过 **微信（Server 酱）+ QQ（PushPlus）双渠道**推送通知，同时在 GitHub Pages 上展示一个美观的版本面板。两个渠道互不依赖，配哪个发哪个。
+自动监控指定 GitHub 仓库的 **Release**（正式版 + 预发布版 beta 都跟踪）：发现新版本时通过 **微信（Server 酱）+ QQ（官方机器人）双渠道**推送通知，同时在 GitHub Pages 上展示一个美观的版本面板。两个渠道互不依赖，配哪个发哪个。
 
 版本检查跑在 GitHub Actions 云端，不依赖本机开机；定时触发由 Cloudflare Workers Cron 从外部调用，规避 GitHub 免费仓库 `schedule` 调度被丢弃的问题。
 
@@ -8,7 +8,8 @@
 
 ## 功能
 
-- **双渠道通知**：监控仓库发布新版本时同时推送微信（Server 酱）与 QQ（PushPlus）；含触发来源、版本类型、版本号、发布时间、Release 链接、更新说明；正式版与预发布版（Pre-release / beta）均跟踪并标注类型。两个渠道独立，单渠道失败不影响另一个，配哪个发哪个
+- **双渠道通知**：监控仓库发布新版本时同时推送微信（Server 酱）与 QQ（官方机器人 API 直连）；含触发来源、版本类型、版本号、发布时间、Release 链接、更新说明；正式版与预发布版（Pre-release / beta）均跟踪并标注类型。两个渠道独立，单渠道失败不影响另一个，配哪个发哪个
+- **自检分渠道**：自检时可指定 `channel=qq` 只测 QQ、`wechat` 只测微信、`all` 双发，调试 QQ 不浪费微信次数
 - **去重**：用 `state.json` 记录每个仓库当前版本，只在版本变化时才推送；首次发现只记录、不推送，避免历史版本刷屏
 - **稳定定时**：Cloudflare Workers Cron 每 5 分钟触发一次检查；脚本内「本小时去重」保证同一 UTC 小时真正检查一次，不会重复推送或产生无效提交
 - **来源可辨**：日志与推送标题标注「自动 / 手动」；`state.json` 分别记录 `_last_auto_at` / `_last_manual_at`，互不覆盖
@@ -23,7 +24,7 @@
 2. **Check releases and notify** — `watch.py` 读取 `repos.txt`，逐个调用 GitHub `/releases?per_page=30` 列表接口，取第一条非 draft 项（含 prerelease、排除 draft），与 `state.json` 比对：
    - 自动触发且本小时已检查 → 跳过（no-op，不推送、不生成数据、无提交）
    - 版本未变 → 跳过
-   - 发现新版本 → Server 酱推送微信，并更新状态
+   - 发现新版本 → 微信（Server 酱）+ QQ（官方机器人）双渠道推送，并更新状态
    - 首次发现 → 只记录，不推送
    - 部分仓库请求失败 → 保存已成功项，不写本小时标记，下个 5 分钟可重试
 3. **Generate dashboard data** — `gen_data.py` 拉取各仓库最新版本，写入 `prerelease` 字段，按发布时间降序写入 `docs/data.json`（自检 / 跳过时省略此步）
@@ -48,7 +49,7 @@ repo-watch/
 ├── trigger/
 │   ├── worker.js                 # Cloudflare Workers Cron 触发器
 │   └── README.md                 # 触发器部署说明
-├── QQ_SETUP.md                   # QQ 群通知（PushPlus）配置说明
+├── QQ_SETUP.md                   # QQ 群通知（官方机器人 API）配置说明
 └── README.md
 ```
 
@@ -63,10 +64,11 @@ repo-watch/
 | Name | Value | 说明 |
 |------|-------|------|
 | `SERVERCHAN_KEY` | Server 酱 SendKey（sct.ftqq.com 扫码登录获取，形如 `SCTxxxxx`） | 微信渠道，可选 |
-| `PUSHPLUS_TOKEN` | PushPlus token（pushplus.plus 登录后首页获取） | QQ 渠道，可选 |
-| `PUSHPLUS_OPTION` | PushPlus 的 QQ 群配置编码 | 填了发 QQ 群，留空发给自己 |
+| `QQ_BOT_APPID` | QQ 机器人 AppID（开放平台机器人后台） | QQ 渠道，三个 QQ_* 需同时配齐 |
+| `QQ_BOT_APPSECRET` | QQ 机器人 AppSecret | QQ 渠道 |
+| `QQ_BOT_GROUP_OPENID` | 目标群的 group_openid（不是 QQ 群号） | QQ 渠道，通知发到这个群 |
 
-> 两个渠道**至少配一个**；都配则双发。凭证只存 Secrets，不写入代码或日志。QQ 渠道的详细开通步骤见 [`QQ_SETUP.md`](QQ_SETUP.md)。
+> 微信配 `SERVERCHAN_KEY` 即可；QQ 需 `QQ_BOT_*` **三个都配齐**才启用。两个渠道至少配一个，都配则双发。凭证只存 Secrets，不写入代码或日志。QQ 渠道（建机器人、实名、进群授权、拿 group_openid）详细步骤见 [`QQ_SETUP.md`](QQ_SETUP.md)。
 
 ### 2. 启用 GitHub Pages
 
@@ -121,7 +123,12 @@ SubtitleEdit/subtitleedit
 
 ### 验证推送通道
 
-**Actions → Watch GitHub Releases → Run workflow**，勾选 `test_mode` 再运行。微信 / QQ 收到「repo-watch 自检」即表示对应渠道的推送链路正常（取决于配了哪个）；本次不会改动 `state.json`。QQ 渠道开通步骤见 [`QQ_SETUP.md`](QQ_SETUP.md)。
+**Actions → Watch GitHub Releases → Run workflow**，勾选 `test_mode`，并在 `channel` 选：
+- `qq`：只发 QQ（调试 QQ 用，**不浪费微信次数**）
+- `wechat`：只发微信
+- `all`：两个都发（默认）
+
+收到「repo-watch 自检」即表示对应渠道链路正常；本次不会改动 `state.json`。QQ 渠道开通步骤见 [`QQ_SETUP.md`](QQ_SETUP.md)。
 
 ### 手动检查
 
@@ -137,5 +144,5 @@ SubtitleEdit/subtitleedit
 - **展示页数据不是最新？** 数据由 workflow 自动刷新；也可手动运行一次 workflow（不加 `test_mode`）立即更新。
 - **页面版本号点击打不开？** 在项目名同一行右侧，点击带 ↗ 标识的版本号徽章可跳转到对应 Release 页面。
 - **为什么有些卡片带 `Pre-release` 徽章？** 该版本是预发布版（beta），系统同时跟踪正式版与预发布版，徽章用于区分。
-- **Server 酱 / PushPlus 推送频率限制？** 免费版每天有条数上限，本系统只在发现新版本时推送，正常不会超限。
-- **QQ 没收到通知 / 只收到标题？** 见 [`QQ_SETUP.md`](QQ_SETUP.md) 故障排查：确认机器人已进群、群允许主动消息、`PUSHPLUS_OPTION` 编码正确；免费版本身只显示标题摘要，属正常限制。
+- **微信推送次数不够用？** Server 酱免费版每天有条数上限。调试 QQ 时用自检的 `channel=qq` 只测 QQ，不消耗微信次数；版本更新推送仍双发。
+- **QQ 没收到通知？** 见 [`QQ_SETUP.md`](QQ_SETUP.md) 故障排查：确认三个 `QQ_BOT_*` Secret 配齐、机器人已进群、群允许主动消息、`QQ_BOT_GROUP_OPENID` 是群 openid（不是 QQ 群号）；QQ 官方机器人发的是**纯文本**，无加粗样式。

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Poll GitHub repos for new published releases and push notifications via Serverchan."""
+"""Poll GitHub repos for new published releases and push notifications via WeChat/QQ Bot."""
 
 import json
 import os
@@ -12,7 +12,8 @@ from datetime import datetime, timezone
 STATE_FILE = "state.json"
 REPOS_FILE = "repos.txt"
 SERVERCHAN_ENDPOINT = "https://sctapi.ftqq.com/{key}.send"
-PUSHPLUS_ENDPOINT = "https://www.pushplus.plus/send/{token}"
+QQ_TOKEN_ENDPOINT = "https://bots.qq.com/app/getAppAccessToken"
+QQ_API_BASE = "https://api.bot.qq.com"
 
 
 def load_repos():
@@ -119,63 +120,100 @@ def push_wechat(title, desp):
         pass
 
 
-def push_pushplus(title, desp):
-    """通过 PushPlus 把通知推送到 QQ（好友或 QQ 群）。
+def get_qq_access_token():
+    """用 AppID + AppSecret 向 QQ 官方换取 access_token。
 
-    channel=qq；option 为 PushPlus 里的群配置编码，填了发到对应群，
-    留空则发给自己（默认机器人）。token 放在 body。
+    POST https://bots.qq.com/app/getAppAccessToken
+    body: {"appId": ..., "clientSecret": ...}
+    return: {"access_token": ..., "expires_in": ...}
     """
-    token = os.environ.get("PUSHPLUS_TOKEN", "")
-    endpoint = PUSHPLUS_ENDPOINT.format(token=token)
-    payload = {
-        "token": token,
-        "title": title,
-        "content": desp,
-        "channel": "qq",
-        "template": "markdown",
-    }
-    option = os.environ.get("PUSHPLUS_OPTION", "").strip()
-    if option:
-        payload["option"] = option
-    body = json.dumps(payload).encode("utf-8")
+    app_id = os.environ.get("QQ_BOT_APPID", "")
+    app_secret = os.environ.get("QQ_BOT_APPSECRET", "")
+    payload = json.dumps({"appId": app_id, "clientSecret": app_secret}).encode("utf-8")
+    request = urllib.request.Request(
+        QQ_TOKEN_ENDPOINT,
+        data=payload,
+        headers={
+            "Content-Type": "application/json",
+            "User-Agent": "repo-watch/1.0",
+        },
+    )
+    with urllib.request.urlopen(request, timeout=30) as response:
+        result = json.loads(response.read().decode("utf-8", "replace"))
+    token = result.get("access_token")
+    if not token:
+        raise RuntimeError("QQ getAppAccessToken failed: " + json.dumps(result, ensure_ascii=False))
+    return token
+
+
+def push_qq(title, desp):
+    """通过 QQ 官方机器人 API 把通知推送到指定群（纯文本）。
+
+    POST https://api.bot.qq.com/v2/groups/{group_openid}/messages
+    Header: Authorization: QQBot {access_token}
+    body: {"msg_type": 0, "content": ...}
+    用纯文本 msg_type=0 而非 markdown，规避「无 markdown 模板权限」风险。
+    token 每次运行新取（GitHub Actions 每次都是冷启动，无进程内缓存收益）。
+    """
+    token = get_qq_access_token()
+    group_openid = os.environ.get("QQ_BOT_GROUP_OPENID", "").strip()
+    if not group_openid:
+        raise RuntimeError("QQ_BOT_GROUP_OPENID is not set")
+    endpoint = "%s/v2/groups/%s/messages" % (QQ_API_BASE, group_openid)
+    # 纯文本正文：把 markdown 标记去掉，QQ 群消息纯文本展示最稳
+    plain = desp.replace("**", "")
+    content = title + "\n\n" + plain
+    payload = json.dumps({"msg_type": 0, "content": content}).encode("utf-8")
     request = urllib.request.Request(
         endpoint,
-        data=body,
-        headers={"Content-Type": "application/json", "User-Agent": "repo-watch/1.0"},
+        data=payload,
+        headers={
+            "Authorization": "QQBot " + token,
+            "Content-Type": "application/json; charset=utf-8",
+            "User-Agent": "repo-watch/1.0",
+        },
     )
     with urllib.request.urlopen(request, timeout=30) as response:
         result = response.read().decode("utf-8", "replace")
     print("[qq] " + result)
     try:
         data = json.loads(result)
-        if isinstance(data, dict) and data.get("code") not in (None, 200):
-            raise RuntimeError("PushPlus returned error: " + result)
+        if isinstance(data, dict):
+            err = data.get("err_code")
+            if err not in (None, 0):
+                raise RuntimeError("QQ Bot returned error: " + result)
     except ValueError:
         pass
 
 
-def notify_all(title, desp, failures):
-    """向所有已配置渠道推送；单渠道失败不影响其它渠道。
+def notify_all(title, desp, failures, channel="all"):
+    """向已配置渠道推送；单渠道失败不影响其它渠道。
 
-    返回是否有至少一个渠道配置成功推送。（failures 用于让调用方决定是否记时间戳）
+    channel: all=全部 / wechat=只微信 / qq=只 QQ（自检时用于分开测试，省微信次数）。
+    返回成功推送的渠道数。（failures 用于让调用方决定是否记时间戳）
     """
+    qq_ready = bool(
+        os.environ.get("QQ_BOT_APPID")
+        and os.environ.get("QQ_BOT_APPSECRET")
+        and os.environ.get("QQ_BOT_GROUP_OPENID")
+    )
     sent = 0
-    if os.environ.get("SERVERCHAN_KEY"):
+    if channel in ("all", "wechat") and os.environ.get("SERVERCHAN_KEY"):
         try:
             push_wechat(title, desp)
             sent += 1
         except Exception as exc:
             print("[error] wechat push failed: %s" % exc)
             failures.append("wechat")
-    if os.environ.get("PUSHPLUS_TOKEN"):
+    if channel in ("all", "qq") and qq_ready:
         try:
-            push_pushplus(title, desp)
+            push_qq(title, desp)
             sent += 1
         except Exception as exc:
             print("[error] qq push failed: %s" % exc)
             failures.append("qq")
     if sent == 0 and not failures:
-        print("[error] no push channel configured (need SERVERCHAN_KEY or PUSHPLUS_TOKEN)")
+        print("[error] no push channel configured for channel=%s (need SERVERCHAN_KEY or QQ_BOT_*)" % channel)
         failures.append("no-channel")
     return sent
 
@@ -201,24 +239,32 @@ def format_release(repo, release, source):
 
 
 def main():
-    if not os.environ.get("SERVERCHAN_KEY") and not os.environ.get("PUSHPLUS_TOKEN"):
-        print("[error] no push channel configured: set SERVERCHAN_KEY and/or PUSHPLUS_TOKEN")
+    qq_ready = bool(
+        os.environ.get("QQ_BOT_APPID")
+        and os.environ.get("QQ_BOT_APPSECRET")
+        and os.environ.get("QQ_BOT_GROUP_OPENID")
+    )
+    if not os.environ.get("SERVERCHAN_KEY") and not qq_ready:
+        print("[error] no push channel configured: set SERVERCHAN_KEY and/or QQ_BOT_APPID/QQ_BOT_APPSECRET/QQ_BOT_GROUP_OPENID")
         return 1
 
     source = trigger_label()
     print("[trigger] source=%s" % source)
 
     if os.environ.get("TEST_MODE", "").strip().lower() == "true":
-        print("[test] self-check mode enabled")
+        channel = os.environ.get("TEST_CHANNEL", "all").strip().lower()
+        if channel not in ("all", "wechat", "qq"):
+            channel = "all"
+        print("[test] self-check mode enabled, channel=%s" % channel)
         title = "[%s] repo-watch 自检" % source
         desp = (
             "**触发来源**：%s\n\n" % source +
             "**状态**：推送通道正常\n\n"
             "这是一条自检消息。收到本消息即表示推送链路可用"
-            "（微信 Server 酱 / QQ PushPlus，取决于已配置的渠道）。\n\n"
+            "（微信 Server 酱 / QQ 官方机器人，取决于已配置的渠道）。\n\n"
             "本次已跳过版本检查，未修改 state.json。"
         )
-        notify_all(title, desp, [])
+        notify_all(title, desp, [], channel=channel)
         print("[test] self-check notification sent, state unchanged")
         return 0
 
