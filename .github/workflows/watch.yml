@@ -38,6 +38,8 @@ jobs:
         id: check
         env:
           SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          PUSHPLUS_OPTION: ${{ secrets.PUSHPLUS_OPTION }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TEST_MODE: ${{ inputs.test_mode }}
           TRIGGER: ${{ inputs.source || github.event_name }}

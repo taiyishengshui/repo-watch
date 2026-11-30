@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 STATE_FILE = "state.json"
 REPOS_FILE = "repos.txt"
 SERVERCHAN_ENDPOINT = "https://sctapi.ftqq.com/{key}.send"
+PUSHPLUS_ENDPOINT = "https://www.pushplus.plus/send/{token}"
 
 
 def load_repos():
@@ -118,6 +119,67 @@ def push_wechat(title, desp):
         pass
 
 
+def push_pushplus(title, desp):
+    """通过 PushPlus 把通知推送到 QQ（好友或 QQ 群）。
+
+    channel=qq；option 为 PushPlus 里的群配置编码，填了发到对应群，
+    留空则发给自己（默认机器人）。token 放在 body。
+    """
+    token = os.environ.get("PUSHPLUS_TOKEN", "")
+    endpoint = PUSHPLUS_ENDPOINT.format(token=token)
+    payload = {
+        "token": token,
+        "title": title,
+        "content": desp,
+        "channel": "qq",
+        "template": "markdown",
+    }
+    option = os.environ.get("PUSHPLUS_OPTION", "").strip()
+    if option:
+        payload["option"] = option
+    body = json.dumps(payload).encode("utf-8")
+    request = urllib.request.Request(
+        endpoint,
+        data=body,
+        headers={"Content-Type": "application/json", "User-Agent": "repo-watch/1.0"},
+    )
+    with urllib.request.urlopen(request, timeout=30) as response:
+        result = response.read().decode("utf-8", "replace")
+    print("[qq] " + result)
+    try:
+        data = json.loads(result)
+        if isinstance(data, dict) and data.get("code") not in (None, 200):
+            raise RuntimeError("PushPlus returned error: " + result)
+    except ValueError:
+        pass
+
+
+def notify_all(title, desp, failures):
+    """向所有已配置渠道推送；单渠道失败不影响其它渠道。
+
+    返回是否有至少一个渠道配置成功推送。（failures 用于让调用方决定是否记时间戳）
+    """
+    sent = 0
+    if os.environ.get("SERVERCHAN_KEY"):
+        try:
+            push_wechat(title, desp)
+            sent += 1
+        except Exception as exc:
+            print("[error] wechat push failed: %s" % exc)
+            failures.append("wechat")
+    if os.environ.get("PUSHPLUS_TOKEN"):
+        try:
+            push_pushplus(title, desp)
+            sent += 1
+        except Exception as exc:
+            print("[error] qq push failed: %s" % exc)
+            failures.append("qq")
+    if sent == 0 and not failures:
+        print("[error] no push channel configured (need SERVERCHAN_KEY or PUSHPLUS_TOKEN)")
+        failures.append("no-channel")
+    return sent
+
+
 def format_release(repo, release, source):
     tag = release["tag_name"]
     name = release.get("name") or ""
@@ -139,8 +201,8 @@ def format_release(repo, release, source):
 
 
 def main():
-    if not os.environ.get("SERVERCHAN_KEY"):
-        print("[error] SERVERCHAN_KEY is not set")
+    if not os.environ.get("SERVERCHAN_KEY") and not os.environ.get("PUSHPLUS_TOKEN"):
+        print("[error] no push channel configured: set SERVERCHAN_KEY and/or PUSHPLUS_TOKEN")
         return 1
 
     source = trigger_label()
@@ -152,11 +214,11 @@ def main():
         desp = (
             "**触发来源**：%s\n\n" % source +
             "**状态**：推送通道正常\n\n"
-            "这是一条自检消息。收到本消息即表示 SendKey 配置正确、"
-            "Server 酱推送链路可用。\n\n"
+            "这是一条自检消息。收到本消息即表示推送链路可用"
+            "（微信 Server 酱 / QQ PushPlus，取决于已配置的渠道）。\n\n"
             "本次已跳过版本检查，未修改 state.json。"
         )
-        push_wechat(title, desp)
+        notify_all(title, desp, [])
         print("[test] self-check notification sent, state unchanged")
         return 0
 
@@ -206,7 +268,7 @@ def main():
                 print("[ok] %s: no new release (%s)" % (repo, tag))
                 continue
             title, desp = format_release(repo, release, source)
-            push_wechat(title, desp)
+            notify_all(title, desp, failures)
             print("[notify] %s: %s -> %s" % (repo, previous, tag))
             state[repo] = snapshot
             changed = True
@@ -219,7 +281,7 @@ def main():
         if changed:
             save_state(state)
             print("[state] saved (partial)")
-        print("[error] failed repos: " + ", ".join(failures))
+        print("[error] failed repos/channels: " + ", ".join(failures))
         return 1
 
     # 检查成功：按来源落独立时间戳 + 保存版本状态
