@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T08:00:26.462221+00:00",
+  "updated_at": "2026-11-30T08:14:16.204844+00:00",
   "items": [
     {
       "name": "SubtitleEdit/subtitleedit",
@@ -54,6 +54,16 @@
       "prerelease": false,
       "url": "https://github.com/liuchuancong/pure_live_TV/releases/tag/v3.0.7",
       "body": "📦 纯粹直播 v3.0.7\n本次更新内容：\n-Feature:修复斗鱼播放视频卡顿,优化弹幕\n📺 版本说明：\n• Impeller 版：新渲染器，文件名带 -impeller，推荐优先尝试\n• Skia 版：旧渲染器，文件名带 -skia，画面异常/黑屏时改用此版\n• 每个渲染器均按 ABI 拆分：arm64-v8a（绝大多数设备）、armeabi-v7a（老设备）、x86_64（模拟器）\n\n本软件为开源项目,无广告，无病毒，若安装时出现病毒误报，可自行斟酌。\n"
+    }
+  ],
+  "push_log": [
+    {
+      "at": "2026-11-30T08:14:11.200559+00:00",
+      "kind": "自检",
+      "source": "手动",
+      "detail": "channel=qq",
+      "wechat": "off",
+      "qq": "success"
     }
   ]
 }
