@@ -1,1 +1,14 @@
-{}
+{
+  "EEEEhex/RevokeHook": {
+    "tag": "v5.2.1",
+    "name": "v5.2.1",
+    "url": "https://github.com/EEEEhex/RevokeHook/releases/tag/v5.2.1",
+    "published_at": "2026-10-31T07:36:28Z"
+  },
+  "liuchuancong/pure_live_TV": {
+    "tag": "v3.0.7",
+    "name": "v3.0.7",
+    "url": "https://github.com/liuchuancong/pure_live_TV/releases/tag/v3.0.7",
+    "published_at": "2026-09-27T14:51:35Z"
+  }
+}
