@@ -13,13 +13,6 @@
 - **展示面板**：GitHub Pages 静态页面，卡片式展示各项目的最新版本、中文名、发布时间（降序，最新在上）与可折叠更新日志；版本号与项目名均可点击跳转到对应 Release
 - **自检开关**：手动触发时可勾选 `test_mode`，推送一条测试消息验证推送通道，不改动状态
 
-## 访问地址
-
-- 自定义域名：<https://repo.anything.dpdns.org>
-- GitHub Pages 默认域名：<https://taiyishengshui.github.io/repo-watch/>
-
-> 展示数据由定时任务生成到 `docs/data.json`，页面本身不调用 GitHub API，因此不受匿名请求限流（403）影响。
-
 ---
 
 ## 工作机制
@@ -72,7 +65,9 @@ repo-watch/
 
 ### 3. 自定义域名（可选）
 
-- 在 Cloudflare 为 `repo.anything.dpdns.org` 添加 CNAME 记录，指向 `taiyishengshui.github.io`（**不含** `/repo-watch`），代理状态用 **仅 DNS（灰云）**
+假设你的 GitHub 用户名为 `yourname`，想使用的域名为 `repo.example.com`：
+
+- 在 Cloudflare 为 `repo.example.com` 添加 CNAME 记录，指向 `yourname.github.io`（**不含** `/repo-watch`），代理状态用 **仅 DNS（灰云）**
 - 仓库 **Settings → Pages → Custom domain** 填入该域名并 Save，随后勾选 **Enforce HTTPS**（证书签发可能需数小时）
 
 ---
