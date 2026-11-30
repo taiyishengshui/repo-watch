@@ -201,7 +201,7 @@
     var pre = item.prerelease ? '<span class="pre">Pre-release</span>' : '';
     return '<div class="card">' +
       '<div class="top">' +
-        '<div><a class="name" href="' + esc(item.url) + '" target="_blank" rel="noopener">' + esc(item.name) + '</a>' +
+        '<div><a class="name" href="' + esc(item.repo_url || item.url) + '" target="_blank" rel="noopener" title="打开仓库主页">' + esc(item.name) + '</a>' +
         cn + '</div>' +
         '<div class="meta">' + date + pre + tag + '</div>' +
       '</div>' +

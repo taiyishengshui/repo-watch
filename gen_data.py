@@ -81,13 +81,15 @@ def fetch_release(repo, cn_names=None):
     按 GitHub 默认排序（created_at 降序）取第一条非 draft 项。
     """
     url = "https://api.github.com/repos/%s/releases?per_page=30" % repo
+    repo_url = "https://github.com/%s" % repo
     try:
         releases = github_get(url)
     except urllib.error.HTTPError as exc:
         if exc.code == 404:
             return {"name": repo, "cn_name": cn_names.get(repo, ""), "tag": None,
                     "published_at": None, "prerelease": False,
-                    "url": "https://github.com/%s/releases" % repo, "body": None}
+                    "url": "https://github.com/%s/releases" % repo,
+                    "repo_url": repo_url, "body": None}
         raise
     rel = None
     for candidate in releases:
@@ -97,7 +99,8 @@ def fetch_release(repo, cn_names=None):
     if rel is None:
         return {"name": repo, "cn_name": cn_names.get(repo, ""), "tag": None,
                 "published_at": None, "prerelease": False,
-                "url": "https://github.com/%s/releases" % repo, "body": None}
+                "url": "https://github.com/%s/releases" % repo,
+                "repo_url": repo_url, "body": None}
     return {
         "name": repo,
         "cn_name": cn_names.get(repo, ""),
@@ -105,6 +108,7 @@ def fetch_release(repo, cn_names=None):
         "published_at": rel.get("published_at"),
         "prerelease": bool(rel.get("prerelease")),
         "url": rel.get("html_url"),
+        "repo_url": repo_url,
         "body": rel.get("body"),
     }
 
