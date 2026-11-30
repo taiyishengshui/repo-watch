@@ -38,9 +38,12 @@
 
 ```
 repo-watch/
-├── .github/workflows/watch.yml   # 定时任务定义
+├── .github/workflows/
+│   ├── watch.yml                 # 定时检查 + 推送工作流
+│   └── get_group_openid.yml      # 一键获取 QQ 群 group_openid
 ├── watch.py                      # Release 检查 + 微信/QQ 双渠道推送 + 去重
 ├── gen_data.py                   # 生成展示页数据 data.json
+├── get_group_openid.py           # 一键获取 group_openid 的脚本
 ├── repos.txt                     # 监控仓库清单（每行 owner/repo）
 ├── state.json                    # 版本状态 + 中文名 + 自动/手动时间戳，用于去重
 ├── docs/
@@ -69,6 +72,8 @@ repo-watch/
 | `QQ_BOT_GROUP_OPENID` | 目标群的 group_openid（不是 QQ 群号） | QQ 渠道，通知发到这个群 |
 
 > 微信配 `SERVERCHAN_KEY` 即可；QQ 需 `QQ_BOT_*` **三个都配齐**才启用。两个渠道至少配一个，都配则双发。凭证只存 Secrets，不写入代码或日志。QQ 渠道（建机器人、实名、进群授权、拿 group_openid）详细步骤见 [`QQ_SETUP.md`](QQ_SETUP.md)。
+>
+> **不知道 group_openid 怎么拿？** 配好前两个 Secret 后，运行 **Get QQ Group OpenID** 工作流，在群里 @机器人发一条消息，日志/Summary 就会打印出来，直接复制填进第三个 Secret。
 
 ### 2. 启用 GitHub Pages
 

@@ -173,8 +173,23 @@ def push_qq(title, desp):
             "User-Agent": "repo-watch/1.0",
         },
     )
-    with urllib.request.urlopen(request, timeout=30) as response:
-        result = response.read().decode("utf-8", "replace")
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            result = response.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as exc:
+        # QQ 官方把错误详情（err_code/message/trace_id）放在响应体里，
+        # urllib 默认只抛 "HTTP Error 400"，必须读出 body 才能定位原因。
+        body = exc.read().decode("utf-8", "replace")
+        print("[qq] HTTP %s: %s" % (exc.code, body), flush=True)
+        try:
+            info = json.loads(body)
+            raise RuntimeError("QQ Bot HTTP %s: err_code=%s message=%s" % (
+                exc.code,
+                info.get("err_code") if info.get("err_code") is not None else info.get("code"),
+                info.get("message", ""),
+            ))
+        except ValueError:
+            raise RuntimeError("QQ Bot HTTP %s: %s" % (exc.code, body))
     print("[qq] " + result)
     try:
         data = json.loads(result)
