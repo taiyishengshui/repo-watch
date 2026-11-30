@@ -3,3 +3,4 @@ EEEEhex/RevokeHook
 liuchuancong/pure_live_TV
 xinggaoya/sing-box-windows
 Huanshere/VideoLingo
+SubtitleEdit/subtitleedit
