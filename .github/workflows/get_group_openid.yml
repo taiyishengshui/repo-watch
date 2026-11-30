@@ -1,0 +1,46 @@
+name: Get QQ Group OpenID
+
+# 手动运行后，在目标群 @机器人 发一条消息，日志里会打印 group_openid。
+# 拿到后把它填进 Secret QQ_BOT_GROUP_OPENID 即可。
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  get-openid:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install qq-botpy
+        run: pip install qq-botpy
+
+      - name: Listen for group message and print group_openid
+        id: openid
+        env:
+          QQ_BOT_APPID: ${{ secrets.QQ_BOT_APPID }}
+          QQ_BOT_APPSECRET: ${{ secrets.QQ_BOT_APPSECRET }}
+        run: python get_group_openid.py
+
+      - name: Show result in Summary
+        if: always()
+        run: |
+          echo "### QQ group_openid" >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "${{ steps.openid.outputs.group_openid }}" ]; then
+            echo "已获取，请复制下面值填到 Secret **QQ_BOT_GROUP_OPENID**：" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            echo "${{ steps.openid.outputs.group_openid }}" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "未获取到。请确认已在群里 @机器人 发过消息、机器人已进群且开通群聊能力。" >> "$GITHUB_STEP_SUMMARY"
+          fi

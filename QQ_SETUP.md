@@ -12,15 +12,23 @@
 | `AppSecret` | 机器人管理后台 → 开发管理 | 应用密钥（忘了需重新生成） |
 | `group_openid` | 见下方「如何拿 group_openid」 | 目标群的唯一标识（**不是 QQ 群号**） |
 
-### 如何拿 group_openid
+### 如何拿 group_openid（一键获取，推荐）
 
-`group_openid` 是机器人视角下群的唯一 ID，和 QQ 群号不同。获取方式（任选其一）：
+`group_openid` 是机器人视角下群的唯一 ID，**和 QQ 群号不同，开放平台后台通常不直接显示**。本项目自带一个一键工具，不用装任何东西、不用公网 IP：
 
-1. **开放平台后台**：部分机器人管理页在「群聊管理 / 我的群」里直接列出已加入群及其 `group_openid`，优先看这里。
-2. **事件回调**：机器人被拉进群时，开放平台会推送 `GROUP_ADD_ROBOT` 事件，事件体里的 `d.group_openid` 就是。如果你已有接事件的机器人服务，从日志里取一次即可。
-3. **临时脚本**：用官方 SDK（Python `botpy`）跑一个最小机器人，收到任意群消息/加群事件后打印 `group_openid`。
+1. 先把 `QQ_BOT_APPID` 和 `QQ_BOT_APPSECRET` 两个 Secret 配好（见下方配置步骤；这两个你本来就有）
+2. **Actions → Get QQ Group OpenID → Run workflow** → 点绿色运行按钮
+3. 等约 10 秒，机器人上线后，**在目标群里 @机器人 随便发一条消息**（如 `@机器人 测试`）
+4. 回到这次运行日志，会看到：
+   ```
+   [GOT] group_openid = xxxxxxxxxxxxxxxxxxxx
+   ```
+   运行的 Summary 页面也会列出这个值，可直接复制
+5. 把值填进 Secret `QQ_BOT_GROUP_OPENID`
 
-拿到后复制保存，填进下面的 Secret。它长期有效，配一次即可。
+> 原理：用官方 `botpy` 库建立 WebSocket 主动连接（无需公网 IP），收到群 @消息后从事件里读出 `group_openid`，打印并自动结束，工作流不会一直挂。机器人需在群里、且已开通群聊能力。
+
+拿到后长期有效，配一次即可。其它获取途径（供参考）：机器人加群时的 `GROUP_ADD_ROBOT` 事件里的 `d.group_openid`，或自建事件接收服务从群消息事件里取。
 
 ## 配置 GitHub Secrets
 
