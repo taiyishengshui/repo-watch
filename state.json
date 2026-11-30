@@ -41,7 +41,7 @@
     "url": "https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.6",
     "published_at": "2026-11-23T17:51:11Z"
   },
-  "_last_manual_at": "2026-11-30T05:14:20.932366+00:00",
+  "_last_manual_at": "2026-11-30T08:57:32.832917+00:00",
   "_last_auto_at": "2026-11-30T08:00:23.343093+00:00",
   "_push_log": [
     {
@@ -51,6 +51,15 @@
       "detail": "channel=qq",
       "wechat": "off",
       "qq": "success"
+    }
+  ],
+  "_run_log": [
+    {
+      "at": "2026-11-30T08:57:32.832895+00:00",
+      "source": "手动",
+      "kind": "检查",
+      "result": "检查 6 个仓库，无新版本",
+      "ok": true
     }
   ]
 }
