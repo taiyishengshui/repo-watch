@@ -100,6 +100,20 @@ def main():
     if not os.environ.get("SERVERCHAN_KEY"):
         print("[error] SERVERCHAN_KEY is not set")
         return 1
+
+    if os.environ.get("TEST_MODE", "").strip().lower() == "true":
+        print("[test] self-check mode enabled")
+        title = "repo-watch 自检"
+        desp = (
+            "**状态**：推送通道正常\n\n"
+            "这是一条自检消息。收到本消息即表示 SendKey 配置正确、"
+            "Server 酱推送链路可用。\n\n"
+            "本次已跳过版本检查，未修改 state.json。"
+        )
+        push_wechat(title, desp)
+        print("[test] self-check notification sent, state unchanged")
+        return 0
+
     repos = load_repos()
     if not repos:
         print("[error] no repos configured in %s" % REPOS_FILE)
