@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T10:36:46.474673+00:00",
+  "updated_at": "2026-12-02T13:01:06.180500+00:00",
   "items": [
     {
       "name": "SubtitleEdit/subtitleedit",
@@ -83,6 +83,14 @@
     }
   ],
   "push_log": [
+    {
+      "at": "2026-12-02T10:47:18.043686+00:00",
+      "kind": "真实推送",
+      "source": "手动",
+      "detail": "SubtitleEdit/subtitleedit 当前版本 v5.5.0-beta18",
+      "wechat": "off",
+      "qq": "success"
+    },
     {
       "at": "2026-12-02T10:36:42.272241+00:00",
       "kind": "真实推送",
@@ -261,6 +269,57 @@
     }
   ],
   "run_log": [
+    {
+      "at": "2026-12-02T13:01:01.745920+00:00",
+      "source": "自动",
+      "kind": "检查",
+      "result": "检查 8 个仓库，0 个新版本",
+      "ok": true,
+      "repos": [
+        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
+        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
+        "xinggaoya/sing-box-windows 无新版本（v2.4.0）",
+        "Huanshere/VideoLingo 无新版本（v3.2.0）",
+        "SubtitleEdit/subtitleedit 无新版本（v5.5.0-beta18）",
+        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
+        "index-tts/index-tts 无新版本（v2.5.0）",
+        "CrazyFigure/NoteBoard 无新版本（v0.9.6）"
+      ]
+    },
+    {
+      "at": "2026-12-02T12:01:06.188415+00:00",
+      "source": "自动",
+      "kind": "检查",
+      "result": "检查 8 个仓库，0 个新版本",
+      "ok": true,
+      "repos": [
+        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
+        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
+        "xinggaoya/sing-box-windows 无新版本（v2.4.0）",
+        "Huanshere/VideoLingo 无新版本（v3.2.0）",
+        "SubtitleEdit/subtitleedit 无新版本（v5.5.0-beta18）",
+        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
+        "index-tts/index-tts 无新版本（v2.5.0）",
+        "CrazyFigure/NoteBoard 无新版本（v0.9.6）"
+      ]
+    },
+    {
+      "at": "2026-12-02T11:01:04.572895+00:00",
+      "source": "自动",
+      "kind": "检查",
+      "result": "检查 8 个仓库，0 个新版本",
+      "ok": true,
+      "repos": [
+        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
+        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
+        "xinggaoya/sing-box-windows 无新版本（v2.4.0）",
+        "Huanshere/VideoLingo 无新版本（v3.2.0）",
+        "SubtitleEdit/subtitleedit 无新版本（v5.5.0-beta18）",
+        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
+        "index-tts/index-tts 无新版本（v2.5.0）",
+        "CrazyFigure/NoteBoard 无新版本（v0.9.6）"
+      ]
+    },
     {
       "at": "2026-12-02T10:01:06.004748+00:00",
       "source": "自动",
