@@ -256,10 +256,11 @@ RUN_LOG_MAX = 72  # 保留最近 3 天
 MIN_AUTO_INTERVAL_SEC = 300
 
 
-def record_run(state, source, kind, result, ok=True):
-    """把一次任务执行记入 state 顶层 _run_log（最新在前，最多 30 条）。
+def record_run(state, source, kind, result, ok=True, repos=None):
+    """把一次任务执行记入 state 顶层 _run_log（最新在前，最多 72 条）。
 
     source: 自动 / 手动；kind: 检查 / 自检；result: 结果摘要；ok: 是否成功。
+    repos: 逐仓库检查明细（字符串列表），供页面结果列点击展开显示。
     与 _push_log 的区别：_run_log 每次真正执行都记（哪怕没推送），_push_log 只在推送时记。
     """
     log = state.get(RUN_LOG_KEY)
@@ -272,6 +273,8 @@ def record_run(state, source, kind, result, ok=True):
         "result": result,
         "ok": bool(ok),
     }
+    if repos:
+        entry["repos"] = repos
     log.insert(0, entry)
     state[RUN_LOG_KEY] = log[:RUN_LOG_MAX]
 
@@ -376,11 +379,13 @@ def main():
     changed = False
     failures = []
     new_count = 0
+    repo_results = []  # 逐仓库检查明细，供页面结果列展开显示
 
     for repo in repos:
         try:
             release = get_latest_release(repo)
             if release is None:
+                repo_results.append("%s 无发布记录" % repo)
                 continue
             tag = release["tag_name"]
             repo_state = state.get(repo, {})
@@ -396,46 +401,48 @@ def main():
                 snapshot["cn_name"] = repo_state["cn_name"]
             if previous is None:
                 print("[init] %s: first seen %s, record only" % (repo, tag))
+                repo_results.append("%s 首次发现 %s" % (repo, tag))
                 state[repo] = snapshot
                 changed = True
                 continue
             if previous == tag:
                 print("[ok] %s: no new release (%s)" % (repo, tag))
+                repo_results.append("%s 无新版本（%s）" % (repo, tag))
                 continue
             title, desp = format_release(repo, release, source)
             results = {}
             notify_all(title, desp, failures, results=results)
             record_push(state, results, "版本", source, "%s %s→%s" % (repo, previous, tag))
             print("[notify] %s: %s -> %s" % (repo, previous, tag))
+            repo_results.append("%s %s → %s" % (repo, previous, tag))
             state[repo] = snapshot
             changed = True
             new_count += 1
         except Exception as exc:
             print("[error] %s: %s" % (repo, exc))
             failures.append(repo)
+            repo_results.append("%s 检查失败：%s" % (repo, exc))
 
     if failures:
         # 部分失败：保存已成功版本 + 运行日志，但不写时间标记，下个触发点可重试
         # failures 里混有仓库名（检查失败）与渠道名（推送失败）：运行日志只写检查结果，
         # 推送渠道成败由推送记录（渠道状态列）承担，两类日志互不混写
         repo_fails = [f for f in failures if f in repos]
-        parts = ["检查 %d 个仓库" % len(repos)]
-        if new_count:
-            parts.append("发现 %d 个新版本" % new_count)
+        parts = ["检查 %d 个仓库" % len(repos), "%d 个新版本" % new_count]
         if repo_fails:
             parts.append("%d 个仓库检查失败" % len(repo_fails))
-        record_run(state, source, "检查", "，".join(parts), ok=not repo_fails)
+        record_run(state, source, "检查", "，".join(parts),
+                   ok=not repo_fails, repos=repo_results)
         save_state(state)
         print("[state] saved (partial, run logged)")
         print("[error] failed repos/channels: " + ", ".join(failures))
         return 1
 
     # 检查成功：记录本次运行 + 按来源落独立时间戳 + 保存版本状态
+    # 新版本数恒显示数字（0 也显示），保证各行结果对齐
     record_run(state, source, "检查",
-               "检查 %d 个仓库，%s" % (
-                   len(repos),
-                   "发现 %d 个新版本" % new_count if new_count else "无新版本",
-               ), ok=True)
+               "检查 %d 个仓库，%d 个新版本" % (len(repos), new_count),
+               ok=True, repos=repo_results)
     now_iso = datetime.now(timezone.utc).isoformat()
     state["_last_auto_at" if is_auto else "_last_manual_at"] = now_iso
     save_state(state)
