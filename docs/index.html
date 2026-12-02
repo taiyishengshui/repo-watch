@@ -239,12 +239,6 @@
   }
 
   // 方式列：来源 · 类型 · 渠道。类型「版本」显示为「推送」；渠道取实际启用（非未启用）的渠道
-  function channelText(r) {
-    var parts = [];
-    if (r.qq !== 'off') parts.push('QQ 群');
-    if (r.wechat !== 'off') parts.push('微信');
-    return parts.join(' · ');
-  }
   function kindText(k) { return k === '版本' ? '推送' : k; }
   // 对象列：版本推送显示「短项目名 v旧 → v新」，自检等无对象显示 —
   function objectText(d) {
@@ -275,7 +269,7 @@
     }
     var html = '<div class="log-head"><span>时间</span><span>微信</span><span>QQ 群</span><span>对象</span><span>方式</span></div>';
     html += rows.map(function (r) {
-      var way = [r.source, kindText(r.kind), channelText(r)].filter(function (x) { return x != null && x !== ''; })
+      var way = [r.source, kindText(r.kind)].filter(function (x) { return x != null && x !== ''; })
         .map(function (x) { return esc(x); }).join(' · ');
       return '<div class="log-row">' +
         '<span class="log-time">' + fmtTime(r.at) + '</span>' +
