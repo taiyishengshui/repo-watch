@@ -21,6 +21,13 @@ on:
           - all
           - qq
           - wechat
+      test_content:
+        description: "自检推送内容（仅 test_mode 时生效）：test=构造的测试文案；real=各仓库当前最新版本的真实通知"
+        type: choice
+        default: "test"
+        options:
+          - test
+          - real
 
 permissions:
   contents: write
@@ -52,6 +59,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TEST_MODE: ${{ inputs.test_mode }}
           TEST_CHANNEL: ${{ inputs.channel || 'all' }}
+          TEST_CONTENT: ${{ inputs.test_content || 'test' }}
           TRIGGER: ${{ inputs.source || github.event_name }}
         run: python watch.py
 

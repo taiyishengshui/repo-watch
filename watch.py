@@ -407,7 +407,42 @@ def main():
         channel = os.environ.get("TEST_CHANNEL", "all").strip().lower()
         if channel not in ("all", "wechat", "qq"):
             channel = "all"
-        print("[test] self-check mode enabled, channel=%s" % channel)
+        real_mode = os.environ.get("TEST_CONTENT", "test").strip().lower() == "real"
+        print("[test] self-check mode enabled, channel=%s, content=%s"
+              % (channel, "real" if real_mode else "test"))
+        st = load_state()
+
+        if real_mode:
+            # 真实内容自检：遍历监控仓库，推送各仓库当前最新版本的真实通知。
+            # 与正式检查的区别：不比对版本、不改动仓库状态与时间戳，只验证渠道 + 记推送记录
+            repos = load_repos()
+            if not repos:
+                print("[error] no repos configured in %s" % REPOS_FILE)
+                return 1
+            failures = []
+            sent = 0
+            for repo in repos:
+                try:
+                    release = get_latest_release(repo)
+                    if release is None:
+                        print("[skip] %s: no releases, nothing to push" % repo)
+                        continue
+                    title, desp = format_release(repo, release, source)
+                    results = {}
+                    notify_all(title, desp, failures, channel=channel, results=results)
+                    record_push(st, results, "真实推送", source,
+                                "%s 当前版本 %s" % (repo, release["tag_name"]))
+                    print("[test-real] %s: %s (wechat=%s qq=%s)"
+                          % (repo, release["tag_name"], results.get("wechat"), results.get("qq")))
+                    sent += 1
+                except Exception as exc:
+                    print("[error] %s: %s" % (repo, exc))
+                    failures.append(repo)
+            save_state(st)
+            print("[test] real-content self-check done: %d repos pushed, failures=%s"
+                  % (sent, ", ".join(failures) if failures else "none"))
+            return 1 if failures else 0
+
         title = "[%s] repo-watch 自检" % source
         desp = (
             "**触发来源**：%s\n\n" % source +
@@ -420,7 +455,6 @@ def main():
         notify_all(title, desp, [], channel=channel, results=results)
         # 自检只记推送记录（渠道成功/失败），不记更新日志——更新日志专用于检查仓库的日志；
         # 也不改动任何仓库版本状态/时间戳
-        st = load_state()
         record_push(st, results, "自检", source, "channel=%s" % channel)
         save_state(st)
         print("[test] self-check done, push result recorded (wechat=%s qq=%s)" %
