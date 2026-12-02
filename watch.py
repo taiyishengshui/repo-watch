@@ -380,6 +380,7 @@ def format_release(repo, release, source):
         "【版本】%s（%s）" % (tag, kind),
         "【时间】%s" % release.get("published_at", ""),
         "【模式】%s" % source,
+        "【地址】%s" % release.get("html_url", ""),
     ])
     return title, desp
 
