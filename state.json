@@ -42,8 +42,16 @@
     "published_at": "2026-11-23T17:51:11Z"
   },
   "_last_manual_at": "2026-11-30T08:57:32.832917+00:00",
-  "_last_auto_at": "2026-12-02T19:01:20.871462+00:00",
+  "_last_auto_at": "2026-12-02T20:01:10.421149+00:00",
   "_push_log": [
+    {
+      "at": "2026-12-02T20:01:10.421110+00:00",
+      "kind": "版本",
+      "source": "自动",
+      "detail": "yetone/magpie-releases v0.1.5437→v0.1.5443",
+      "wechat": "success",
+      "qq": "success"
+    },
     {
       "at": "2026-12-02T19:01:20.871421+00:00",
       "kind": "版本",
@@ -262,6 +270,24 @@
     }
   ],
   "_run_log": [
+    {
+      "at": "2026-12-02T20:01:10.421144+00:00",
+      "source": "自动",
+      "kind": "检查",
+      "result": "检查 9 个仓库，1 个新版本",
+      "ok": true,
+      "repos": [
+        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
+        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
+        "xinggaoya/sing-box-windows 无新版本（v2.4.0）",
+        "Huanshere/VideoLingo 无新版本（v3.2.0）",
+        "SubtitleEdit/subtitleedit 无新版本（v5.5.0-beta18）",
+        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
+        "index-tts/index-tts 无新版本（v2.5.0）",
+        "CrazyFigure/NoteBoard 无新版本（v0.9.6）",
+        "yetone/magpie-releases v0.1.5437 → v0.1.5443"
+      ]
+    },
     {
       "at": "2026-12-02T19:01:20.871456+00:00",
       "source": "自动",
@@ -573,9 +599,9 @@
     "published_at": "2026-12-02T03:30:40Z"
   },
   "yetone/magpie-releases": {
-    "tag": "v0.1.5437",
-    "name": "magpie v0.1.5437",
-    "url": "https://github.com/yetone/magpie-releases/releases/tag/v0.1.5437",
-    "published_at": "2026-12-02T18:33:11Z"
+    "tag": "v0.1.5443",
+    "name": "magpie v0.1.5443",
+    "url": "https://github.com/yetone/magpie-releases/releases/tag/v0.1.5443",
+    "published_at": "2026-12-02T19:52:55Z"
   }
 }
