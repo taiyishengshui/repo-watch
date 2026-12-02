@@ -374,9 +374,14 @@ def format_release(repo, release, source):
     tag = release["tag_name"]
     kind = "预发布版" if release.get("prerelease") else "正式版"
     short = repo.split("/")[-1]
-    # 通知恒为一行：【来源】【项目】【版本】（类型）+ 发布时间，正文为空
-    title = "【%s】【%s】【%s】（%s）%s" % (source, short, tag, kind, release.get("published_at", ""))
-    return title, ""
+    # 四行标签体：【项目】作消息标题行，正文【版本】/【时间】/【模式】三行
+    title = "【项目】%s" % short
+    desp = "\n\n".join([
+        "【版本】%s（%s）" % (tag, kind),
+        "【时间】%s" % release.get("published_at", ""),
+        "【模式】%s" % source,
+    ])
+    return title, desp
 
 
 def main():
@@ -425,7 +430,7 @@ def main():
                     if release is None:
                         print("[skip] %s: no releases, nothing to push" % repo)
                         continue
-                    title, desp = format_release(repo, release, source)
+                    title, desp = format_release(repo, release, "测试")
                     results = {}
                     notify_all(title, desp, failures, channel=channel, results=results)
                     record_push(st, results, "真实推送", source,
