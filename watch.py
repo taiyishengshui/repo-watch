@@ -252,6 +252,8 @@ PUSH_LOG_KEY = "_push_log"
 PUSH_LOG_MAX = 72  # 保留最近 3 天（每小时一次自动检查 = 3*24 条）
 RUN_LOG_KEY = "_run_log"
 RUN_LOG_MAX = 72  # 保留最近 3 天
+RETRY_KEY = "_retry_push"   # 推送失败暂存队列，下次运行补推
+RETRY_MAX_ATTEMPTS = 3      # 补推最多尝试次数，超过则放弃该条
 # 自动触发的最小检查间隔（秒）：外部定时器间隔配得比这更密也会被跳过
 MIN_AUTO_INTERVAL_SEC = 300
 
@@ -280,9 +282,9 @@ def record_run(state, source, kind, result, ok=True, repos=None):
 
 
 def record_push(state, results, kind, source, detail=""):
-    """把一次推送的各渠道结果记入 state 顶层 _push_log（最新在前，最多 30 条）。
+    """把一次推送的各渠道结果记入 state 顶层 _push_log（最新在前，最多 72 条）。
 
-    kind: 自检 / 版本；source: 自动 / 手动；detail: 触发对象（仓库名等）。
+    kind: 自检 / 版本 / 补推；source: 自动 / 手动；detail: 触发对象（仓库名等）。
     """
     log = state.get(PUSH_LOG_KEY)
     if not isinstance(log, list):
@@ -297,6 +299,75 @@ def record_push(state, results, kind, source, detail=""):
     }
     log.insert(0, entry)
     state[PUSH_LOG_KEY] = log[:PUSH_LOG_MAX]
+
+
+def queue_failed_push(state, repo, from_tag, to_tag, title, desp, failed_channels):
+    """版本推送有渠道失败时，把推送内容暂存进补推队列，下次运行自动补推。"""
+    retries = state.get(RETRY_KEY)
+    if not isinstance(retries, list):
+        retries = []
+    retries.append({
+        "repo": repo,
+        "from_tag": from_tag,
+        "to_tag": to_tag,
+        "title": title,
+        "desp": desp,
+        "channels": list(failed_channels),
+        "attempts": 0,
+    })
+    state[RETRY_KEY] = retries
+
+
+def process_retry_queue(state, failures, source):
+    """运行开始时补推上次失败的渠道推送。
+
+    规则：单条目内逐渠道重试；全部送达则出队；仍有失败则累计 attempts，
+    达到 RETRY_MAX_ATTEMPTS 放弃；仓库已推进到比 to_tag 更新的版本时该条
+    直接丢弃（旧版本补推已无意义）。补推结果照常记入推送记录（类型「补推」），
+    仍失败的渠道计入 failures 以保留本次运行的失败信号（退出码 1）。
+    """
+    queue = state.get(RETRY_KEY)
+    if not isinstance(queue, list) or not queue:
+        return
+    remaining = []
+    for entry in queue:
+        repo = entry.get("repo", "")
+        from_tag = entry.get("from_tag", "")
+        to_tag = entry.get("to_tag", "")
+        # 版本已过期：仓库状态已推进到其他版本（含更新的版本），补推无意义
+        if state.get(repo, {}).get("tag") != to_tag:
+            print("[retry] drop stale %s %s -> %s" % (repo, from_tag, to_tag))
+            continue
+        results = {"wechat": "off", "qq": "off"}
+        pending = [ch for ch in (entry.get("channels") or []) if ch in ("wechat", "qq")]
+        for ch in pending:
+            try:
+                if ch == "wechat":
+                    push_wechat(entry["title"], entry["desp"])
+                else:
+                    push_qq(entry["title"], entry["desp"])
+                results[ch] = "success"
+            except Exception as exc:
+                print("[error] retry %s %s: %s" % (ch, repo, exc))
+                results[ch] = "fail"
+        still_failed = [ch for ch in pending if results.get(ch) == "fail"]
+        entry["attempts"] = int(entry.get("attempts", 0)) + 1
+        entry["channels"] = still_failed
+        record_push(state, results, "补推", source, "%s %s→%s" % (repo, from_tag, to_tag))
+        if not still_failed:
+            print("[retry] %s %s -> %s: delivered" % (repo, from_tag, to_tag))
+            continue  # 全部送达，出队
+        if entry["attempts"] >= RETRY_MAX_ATTEMPTS:
+            print("[retry] give up %s %s -> %s after %d attempts"
+                  % (repo, from_tag, to_tag, entry["attempts"]))
+            continue  # 达到上限，放弃
+        remaining.append(entry)
+    if remaining:
+        state[RETRY_KEY] = remaining
+        for entry in remaining:
+            failures.extend(entry["channels"])
+    else:
+        state.pop(RETRY_KEY, None)
 
 
 def format_release(repo, release, source):
@@ -381,6 +452,9 @@ def main():
     new_count = 0
     repo_results = []  # 逐仓库检查明细，供页面结果列展开显示
 
+    # 先补推上次运行失败的渠道推送（成功出队 / 过期丢弃 / 3 次后放弃）
+    process_retry_queue(state, failures, source)
+
     for repo in repos:
         try:
             release = get_latest_release(repo)
@@ -413,6 +487,12 @@ def main():
             results = {}
             notify_all(title, desp, failures, results=results)
             record_push(state, results, "版本", source, "%s %s→%s" % (repo, previous, tag))
+            # 有渠道失败时暂存推送内容，下次运行自动补推
+            failed_channels = [ch for ch in ("wechat", "qq") if results.get(ch) == "fail"]
+            if failed_channels:
+                queue_failed_push(state, repo, previous, tag, title, desp, failed_channels)
+                print("[retry] queued %s %s -> %s for channels: %s"
+                      % (repo, previous, tag, "/".join(failed_channels)))
             print("[notify] %s: %s -> %s" % (repo, previous, tag))
             repo_results.append("%s %s → %s" % (repo, previous, tag))
             state[repo] = snapshot

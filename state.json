@@ -227,5 +227,18 @@
     "name": "NoteBoard v0.9.6",
     "url": "https://github.com/CrazyFigure/NoteBoard/releases/tag/v0.9.6",
     "published_at": "2026-12-02T03:30:40Z"
-  }
+  },
+  "_retry_push": [
+    {
+      "repo": "SubtitleEdit/subtitleedit",
+      "from_tag": "v5.5.0-beta17",
+      "to_tag": "v5.5.0-beta18",
+      "title": "[自动] SubtitleEdit/subtitleedit 新版本 v5.5.0-beta18（预发布版（Pre-release））",
+      "desp": "**触发来源**：自动\n\n**仓库**：SubtitleEdit/subtitleedit\n\n**版本类型**：预发布版（Pre-release）\n\n**版本**：v5.5.0-beta18（Subtitle Edit v5.5.0-beta18）\n\n**发布时间**：2026-12-02T08:45:08Z\n\n**Release 链接**：[v5.5.0-beta18](https://github.com/SubtitleEdit/subtitleedit/releases/tag/v5.5.0-beta18)\n\n\n\n**更新说明**：\n\n**Build Configuration:** Release\n**Build Date:** 2026-12-02 08:45:03 UTC\n\n### Downloads\n- **Windows x64 installer (Inno Setup):** [SubtitleEdit-Windows-x64-Setup.exe](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-beta18/SubtitleEdit-Windows-x64-Setup.exe)\n- **Windows x64:** [SubtitleEdit-Windows-x64.zip](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-beta18/SubtitleEdit-Windows-x64.zip)\n- **Windows ARM64:** [SubtitleEdit-Windows-ARM64.zip](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-beta18/SubtitleEdit-Windows-ARM64.zip)\n- **macOS ARM64 (Apple Silicon - M1/M2/M3/M4/M5 architecture):** [SubtitleEdit-macOS-ARM64.dmg](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-beta18/SubtitleEdit-macOS-ARM64.dmg)\n- **macOS x64 (Intel 64-bit):** [SubtitleEdit-macOS-x64.dmg](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-beta18/SubtitleEdit-macOS-x64.dmg)\n- **Linux x64 (tarball):** [SubtitleEdit-Linux-x64.tar.gz](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-beta18/SubtitleEdit-Linux-x64.tar.gz)\n- **Linux ARM64 (tarball, aarch64):** [SubtitleEdit-Linux-ARM64.tar.gz](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-beta18/SubtitleEdit-Linux-ARM64.tar.gz)\n- **Linux x64 (Flatpak):** [SubtitleEdit-linux-x64.flatpak](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-beta18/SubtitleEdit-linux-x64.flatpak)\n\n### Installation\n1. Read and fix requirements, please see [System Requirements](https://github.com/SubtitleEdit/subtitleedit#-system-requirements)\n2. Download the appropriate package for your platform\n3. Extract the archive (or use installer if available)\n4. Run the executable (on macOS, the app is signed and notarized by Apple - just drag it to Applications and open it).\n\n### Change Log\nSee the full [Change Log](https://raw.githubusercontent.com/SubtitleEdit/subtitleedit/refs/heads/main/change-log.txt) for",
+      "channels": [
+        "qq"
+      ],
+      "attempts": 0
+    }
+  ]
 }
