@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-02T14:01:11.379737+00:00",
+  "updated_at": "2026-12-02T15:01:20.325141+00:00",
   "items": [
     {
       "name": "yetone/magpie-releases",
       "cn_name": "",
-      "tag": "v0.1.5413",
-      "published_at": "2026-12-02T13:46:10Z",
+      "tag": "v0.1.5418",
+      "published_at": "2026-12-02T14:50:16Z",
       "prerelease": false,
-      "url": "https://github.com/yetone/magpie-releases/releases/tag/v0.1.5413",
+      "url": "https://github.com/yetone/magpie-releases/releases/tag/v0.1.5418",
       "repo_url": "https://github.com/yetone/magpie-releases",
-      "body": "## Features\n- Responses API requests using a Studio key now route to Mistral's `/v1/responses` endpoint.\n\n### Install\n\nDownload from [usemagpie.ai](https://usemagpie.ai), or `curl -fsSL https://usemagpie.ai/install.sh | sh`. An installed magpie updates itself.\n\n- **macOS (Apple Silicon):** `magpie-darwin-arm64.dmg`\n- **macOS (Intel):** `magpie-darwin-amd64.dmg`\n- **Windows:** `magpie-windows-amd64.exe` (ARM: `magpie-windows-arm64.exe`)\n- **Linux:** `magpie-linux-amd64` / `magpie-linux-arm64` (needs GTK 3 and WebKitGTK 4.1)\n- **Terminal only:** `magpie-cli-<os>-<arch>`\n\nThanks to uk.jent, whose reports and code went into this release. Everyone who helped: [contributors](https://usemagpie.ai/docs/contributors).\n\n<!-- lang:zh -->\n\n## 功能\n- 使用 Studio key 的 Responses API 请求现在会路由到 Mistral 的 `/v1/responses` 端点。\n\n### 安装\n\n从 [usemagpie.ai](https://usemagpie.ai) 下载，或运行 `curl -fsSL https://usemagpie.ai/install.sh | sh`。已安装的 magpie 会自动更新。\n\n感谢 uk.jent：这次更新里有你的反馈与代码。所有贡献者见[贡献墙](https://usemagpie.ai/docs/zh/contributors)。\n"
+      "body": "## Bug Fixes\n- Fixed a routing issue where a member assigned to an agency’s own sign-in could be switched off incorrectly.\n- Fixed a gateway issue where a held request shown before its model was read now receives the correct model.\n\n### Install\n\nDownload from [usemagpie.ai](https://usemagpie.ai), or `curl -fsSL https://usemagpie.ai/install.sh | sh`. An installed magpie updates itself.\n\n- **macOS (Apple Silicon):** `magpie-darwin-arm64.dmg`\n- **macOS (Intel):** `magpie-darwin-amd64.dmg`\n- **Windows:** `magpie-windows-amd64.exe` (ARM: `magpie-windows-arm64.exe`)\n- **Linux:** `magpie-linux-amd64` / `magpie-linux-arm64` (needs GTK 3 and WebKitGTK 4.1)\n- **Terminal only:** `magpie-cli-<os>-<arch>`\n\nThanks to Kelen\\_Yc, whose reports and code went into this release. Everyone who helped: [contributors](https://usemagpie.ai/docs/contributors).\n\n<!-- lang:zh -->\n\n## Bug Fixes\n- 修复了一个路由问题：分配到某机构自有登录方式的成员可能被错误地关闭。\n- 修复了一个网关问题：在其模型被读取之前显示的挂起请求现在会收到正确的模型。\n\n### 安装\n\n从 [usemagpie.ai](https://usemagpie.ai) 下载，或运行 `curl -fsSL https://usemagpie.ai/install.sh | sh`。已安装的 magpie 会自动更新。\n\n感谢 Kelen\\_Yc：这次更新里有你的反馈与代码。所有贡献者见[贡献墙](https://usemagpie.ai/docs/zh/contributors)。\n"
     },
     {
       "name": "SubtitleEdit/subtitleedit",
@@ -93,6 +93,14 @@
     }
   ],
   "push_log": [
+    {
+      "at": "2026-12-02T15:01:12.196366+00:00",
+      "kind": "版本",
+      "source": "自动",
+      "detail": "yetone/magpie-releases v0.1.5413→v0.1.5418",
+      "wechat": "success",
+      "qq": "success"
+    },
     {
       "at": "2026-12-02T10:47:18.043686+00:00",
       "kind": "真实推送",
@@ -279,6 +287,24 @@
     }
   ],
   "run_log": [
+    {
+      "at": "2026-12-02T15:01:12.196403+00:00",
+      "source": "自动",
+      "kind": "检查",
+      "result": "检查 9 个仓库，1 个新版本",
+      "ok": true,
+      "repos": [
+        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
+        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
+        "xinggaoya/sing-box-windows 无新版本（v2.4.0）",
+        "Huanshere/VideoLingo 无新版本（v3.2.0）",
+        "SubtitleEdit/subtitleedit 无新版本（v5.5.0-beta18）",
+        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
+        "index-tts/index-tts 无新版本（v2.5.0）",
+        "CrazyFigure/NoteBoard 无新版本（v0.9.6）",
+        "yetone/magpie-releases v0.1.5413 → v0.1.5418"
+      ]
+    },
     {
       "at": "2026-12-02T14:01:04.431973+00:00",
       "source": "自动",
