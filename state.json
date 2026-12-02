@@ -45,6 +45,14 @@
   "_last_auto_at": "2026-12-02T03:01:02.829903+00:00",
   "_push_log": [
     {
+      "at": "2026-12-02T04:00:52+00:00",
+      "kind": "版本",
+      "source": "自动",
+      "detail": "CrazyFigure/NoteBoard: v0.9.5 -> v0.9.6",
+      "wechat": "success",
+      "qq": "fail"
+    },
+    {
       "at": "2026-12-02T04:12:43.146999+00:00",
       "kind": "自检",
       "source": "手动",
