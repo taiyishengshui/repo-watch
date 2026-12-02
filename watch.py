@@ -376,16 +376,11 @@ def format_release(repo, release, source):
     kind = "预发布版（Pre-release）" if release.get("prerelease") else "正式版"
     title = "[%s] %s 新版本 %s（%s）" % (source, repo, tag, kind)
     version = tag if not name or name == tag else "%s（%s）" % (tag, name)
+    # 正文精简：标题已带来源标记（[手动/自动]），正文只保留 项目/版本号/更新时间 三行主要信息
     lines = [
-        "**触发来源**：%s" % source,
-        "**仓库**：%s" % repo,
-        "**版本类型**：%s" % kind,
-        "**版本**：%s" % version,
-        "**发布时间**：%s" % release.get("published_at", ""),
-        "**Release 链接**：[%s](%s)" % (tag, release["html_url"]),
-        "",
-        "**更新说明**：",
-        (release.get("body") or "")[:2000] or "（无说明）",
+        "项目：%s" % repo,
+        "版本号：%s" % version,
+        "更新时间：%s" % release.get("published_at", ""),
     ]
     return title, "\n\n".join(lines)
 
