@@ -85,7 +85,7 @@
   .log-title { font-size: 15px; font-weight: 600; margin: 0 0 12px; text-align: center; }
   .log-card {
     background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-    box-shadow: var(--shadow); overflow: hidden;
+    box-shadow: var(--shadow); max-height: 420px; overflow-y: auto;
   }
   .log-head, .log-row {
     display: grid; grid-template-columns: 1.3fr 0.85fr 0.85fr 2fr; gap: 10px;
@@ -94,6 +94,7 @@
   .log-head {
     font-size: 12px; color: var(--muted); background: #fafbfc;
     border-bottom: 1px solid var(--border); font-weight: 600; letter-spacing: .3px;
+    position: sticky; top: 0; z-index: 1;
   }
   .log-head span, .log-row > span { text-align: center; }
   .log-row { font-size: 13px; border-bottom: 1px solid var(--border); }
@@ -115,7 +116,7 @@
   .run-title { font-size: 15px; font-weight: 600; margin: 0 0 12px; text-align: center; }
   .run-card {
     background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-    box-shadow: var(--shadow); overflow: hidden;
+    box-shadow: var(--shadow); max-height: 420px; overflow-y: auto;
   }
   .run-head, .run-row {
     display: grid; grid-template-columns: 1.3fr 0.8fr 0.8fr 2.2fr; gap: 10px;
@@ -124,6 +125,7 @@
   .run-head {
     font-size: 12px; color: var(--muted); background: #fafbfc;
     border-bottom: 1px solid var(--border); font-weight: 600; letter-spacing: .3px;
+    position: sticky; top: 0; z-index: 1;
   }
   .run-head span, .run-row > span { text-align: center; }
   .run-row { font-size: 13px; border-bottom: 1px solid var(--border); }
@@ -227,8 +229,19 @@
     return 'QQ群微信';
   }
 
+  // 记录只保留最近 3 天（3*24=72 条以内），log 为最新在前
+  var THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
+  function recentRows(log, extraFilter) {
+    var cutoff = Date.now() - THREE_DAYS_MS;
+    return (log || []).filter(function (r) {
+      if (extraFilter && !extraFilter(r)) return false;
+      var t = Date.parse(r.at);
+      return !(t > 0 && t < cutoff); // 时间异常的记录保留
+    }).slice(0, 72);
+  }
+
   function renderLog(log) {
-    var rows = (log || []).slice(0, 20);
+    var rows = recentRows(log);
     if (!rows.length) {
       logCard.innerHTML = '<div class="log-empty">暂无推送记录</div>';
       return;
@@ -250,7 +263,7 @@
 
   function renderRun(log) {
     // 更新记录只展示检查仓库的日志；自检属于推送通道测试，其渠道结果记在上方推送记录里
-    var rows = (log || []).filter(function (r) { return r.kind !== '自检'; }).slice(0, 30);
+    var rows = recentRows(log, function (r) { return r.kind !== '自检'; });
     if (!rows.length) {
       runCard.innerHTML = '<div class="log-empty">暂无更新记录</div>';
       return;

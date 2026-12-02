@@ -249,9 +249,9 @@ def notify_all(title, desp, failures, channel="all", results=None):
 
 
 PUSH_LOG_KEY = "_push_log"
-PUSH_LOG_MAX = 30
+PUSH_LOG_MAX = 72  # 保留最近 3 天（每小时一次自动检查 = 3*24 条）
 RUN_LOG_KEY = "_run_log"
-RUN_LOG_MAX = 30
+RUN_LOG_MAX = 72  # 保留最近 3 天
 # 自动触发的最小检查间隔（秒）：外部定时器间隔配得比这更密也会被跳过
 MIN_AUTO_INTERVAL_SEC = 300
 
