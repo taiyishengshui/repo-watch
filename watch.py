@@ -446,14 +446,12 @@ def main():
                   % (sent, ", ".join(failures) if failures else "none"))
             return 1 if failures else 0
 
-        title = "[%s] repo-watch 自检" % source
-        desp = (
-            "**触发来源**：%s\n\n" % source +
-            "**状态**：推送通道正常\n\n"
-            "这是一条自检消息。收到本消息即表示推送链路可用"
-            "（微信 Server 酱 / QQ 官方机器人，取决于已配置的渠道）。\n\n"
-            "本次已跳过版本检查，未修改 state.json。"
-        )
+        title = "【项目】repo-watch"
+        desp = "\n\n".join([
+            "【时间】%s" % datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "【模式】测试",
+            "【状态】推送通道正常",
+        ])
         results = {}
         notify_all(title, desp, [], channel=channel, results=results)
         # 自检只记推送记录（渠道成功/失败），不记更新日志——更新日志专用于检查仓库的日志；
