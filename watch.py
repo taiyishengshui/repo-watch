@@ -7,7 +7,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 STATE_FILE = "state.json"
 REPOS_FILE = "repos.txt"
@@ -370,6 +370,18 @@ def process_retry_queue(state, failures, source):
         state.pop(RETRY_KEY, None)
 
 
+CST = timezone(timedelta(hours=8))
+
+
+def fmt_time(value):
+    """GitHub ISO 时间转北京时间「2026-12-02 16:45」，解析失败回退原文。"""
+    try:
+        dt = datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        return dt.astimezone(CST).strftime("%Y-%m-%d %H:%M")
+    except (ValueError, TypeError):
+        return value
+
+
 def format_release(repo, release, source):
     tag = release["tag_name"]
     kind = "预发布版" if release.get("prerelease") else "正式版"
@@ -378,7 +390,7 @@ def format_release(repo, release, source):
     title = "【项目】%s" % short
     desp = "\n\n".join([
         "【版本】%s（%s）" % (tag, kind),
-        "【时间】%s" % release.get("published_at", ""),
+        "【时间】%s" % fmt_time(release.get("published_at", "")),
         "【模式】%s" % source,
         "【地址】%s" % release.get("html_url", ""),
     ])
@@ -449,7 +461,7 @@ def main():
 
         title = "【项目】repo-watch"
         desp = "\n\n".join([
-            "【时间】%s" % datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "【时间】%s" % datetime.now(CST).strftime("%Y-%m-%d %H:%M"),
             "【模式】测试",
             "【状态】推送通道正常",
         ])
