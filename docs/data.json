@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T09:01:17.962354+00:00",
+  "updated_at": "2026-12-02T09:22:38.902599+00:00",
   "items": [
     {
       "name": "SubtitleEdit/subtitleedit",
@@ -83,6 +83,14 @@
     }
   ],
   "push_log": [
+    {
+      "at": "2026-12-02T09:22:34.838968+00:00",
+      "kind": "自检",
+      "source": "手动",
+      "detail": "channel=qq",
+      "wechat": "off",
+      "qq": "success"
+    },
     {
       "at": "2026-12-02T09:01:08.767181+00:00",
       "kind": "版本",
