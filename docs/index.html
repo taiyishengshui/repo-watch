@@ -27,7 +27,7 @@
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 40px 20px 64px; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 40px 20px 64px; }
   header {
     margin-bottom: 28px; display: flex; flex-direction: column;
     align-items: center; text-align: center; gap: 4px;
@@ -40,23 +40,24 @@
     padding: 2px 10px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   }
   .sub { color: var(--muted); font-size: 13px; margin: 0; }
-  .grid { display: flex; flex-direction: column; gap: 12px; }
+  /* 自适应卡片网格：按容器宽度自动排列，列宽不小于 230px（桌面约 4-5 列，窄屏自动降列） */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; align-items: start; }
   .card {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 18px 20px;
+    padding: 14px 16px;
     box-shadow: var(--shadow);
+    min-width: 0;
   }
-  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-  .name { font-size: 15px; font-weight: 600; color: var(--text); text-decoration: none; word-break: break-word; }
+  /* 展开时卡片跨整行，更新说明铺满宽度易读 */
+  .card.open { grid-column: 1 / -1; }
+  /* 两行紧凑布局：第一行 项目名 ⟷ 版本，第二行 中文名 ⟷ 时间 */
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+  .row + .row { margin-top: 4px; }
+  .name { font-size: 15px; font-weight: 600; color: var(--text); text-decoration: none; word-break: break-all; min-width: 0; }
   .name:hover { color: var(--accent); }
-  .cn { font-size: 13px; color: #525a66; margin-top: 2px; }
-  .meta {
-    /* 两列固定对齐：时间列右缘固定（紧邻版本列左缘），版本列固定宽度右缘贴卡片边 */
-    display: grid; grid-template-columns: max-content 150px; gap: 8px;
-    align-items: center; justify-content: end; margin-top: 8px;
-  }
+  .cn { font-size: 13px; color: #525a66; min-width: 0; word-break: break-all; }
   .date, .tag {
     flex-shrink: 0; font-size: 12px; font-weight: 600; padding: 3px 9px;
     border-radius: 6px; border: 1px solid transparent; white-space: nowrap;
@@ -167,7 +168,7 @@
     .run-time, .run-result { font-size: 11px; }
     .log-head, .log-row { grid-template-columns: 1fr 0.6fr 0.6fr 1.5fr 0.9fr; gap: 8px; padding: 10px 12px; }
     .log-time, .log-way { font-size: 11px; }
-    .meta { grid-template-columns: max-content 132px; gap: 6px; }
+    .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
   }
 </style>
 </head>
@@ -221,12 +222,10 @@
       : '';
     // 只显示仓库名不带作者前缀（owner/repo → repo），完整名放悬停提示
     var shortName = (item.name || '').split('/').pop();
+    // 两行紧凑：第一行 项目名 ⟷ 版本徽章，第二行 中文名 ⟷ 时间
     return '<div class="card">' +
-      '<div class="top">' +
-        '<div><a class="name" href="' + esc(item.repo_url || item.url) + '" target="_blank" rel="noopener" title="' + esc(item.name || '') + '">' + esc(shortName) + '</a>' +
-        cn + '</div>' +
-        '<div class="meta">' + date + tag + '</div>' +
-      '</div>' +
+      '<div class="row"><a class="name" href="' + esc(item.repo_url || item.url) + '" target="_blank" rel="noopener" title="' + esc(item.name || '') + '">' + esc(shortName) + '</a>' + tag + '</div>' +
+      '<div class="row">' + (cn || '<span></span>') + date + '</div>' +
       '<div class="toggle"><span class="arrow">▶</span> 更新日志</div>' +
       '<div class="notes">' + notes + '</div>' +
       '</div>';
