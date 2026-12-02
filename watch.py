@@ -376,7 +376,6 @@ def main():
     changed = False
     failures = []
     new_count = 0
-    repo_fail = 0
 
     for repo in repos:
         try:
@@ -414,12 +413,20 @@ def main():
         except Exception as exc:
             print("[error] %s: %s" % (repo, exc))
             failures.append(repo)
-            repo_fail += 1
 
     if failures:
         # 部分失败：保存已成功版本 + 运行日志，但不写时间标记，下个触发点可重试
-        record_run(state, source, "检查",
-                   "检查 %d 个仓库，%d 个失败" % (len(repos), repo_fail), ok=False)
+        # failures 里混有仓库名（检查失败）与渠道名（推送失败），分开表述避免「0 个失败」的歧义
+        repo_fails = [f for f in failures if f in repos]
+        chan_fails = [f for f in failures if f not in repos]
+        parts = ["检查 %d 个仓库" % len(repos)]
+        if new_count:
+            parts.append("发现 %d 个新版本" % new_count)
+        if repo_fails:
+            parts.append("%d 个仓库检查失败" % len(repo_fails))
+        if chan_fails:
+            parts.append("推送渠道失败：%s" % "/".join(chan_fails))
+        record_run(state, source, "检查", "，".join(parts), ok=False)
         save_state(state)
         print("[state] saved (partial, run logged)")
         print("[error] failed repos/channels: " + ", ".join(failures))
