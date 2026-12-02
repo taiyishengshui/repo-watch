@@ -136,6 +136,8 @@ SubtitleEdit/subtitleedit
 
 收到「repo-watch 自检」即表示对应渠道链路正常；本次不会改动 `state.json`。QQ 渠道开通步骤见 [`QQ_SETUP.md`](QQ_SETUP.md)。
 
+也可把 `test_content` 选为 `real` 推真实内容（各仓库当前最新版本的真实通知，照常记推送记录、不改动仓库状态）；配合 `test_repo` 填仓库关键字（如 `subtitleedit`）只推一个仓库，留空则推全部。
+
 ### 手动检查
 
 同一入口不勾选 `test_mode` 直接运行，可立即执行一次完整的检查 + 推送 + 数据刷新流程。手动触发不受最小间隔限制，每次都真正执行，且只写 `_last_manual_at`。

@@ -28,6 +28,10 @@ on:
         options:
           - test
           - real
+      test_repo:
+        description: "真实推送指定仓库（仅 test_content=real 时生效）：填仓库关键字如 subtitleedit，留空=推全部"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -60,6 +64,7 @@ jobs:
           TEST_MODE: ${{ inputs.test_mode }}
           TEST_CHANNEL: ${{ inputs.channel || 'all' }}
           TEST_CONTENT: ${{ inputs.test_content || 'test' }}
+          TEST_REPO: ${{ inputs.test_repo || '' }}
           TRIGGER: ${{ inputs.source || github.event_name }}
         run: python watch.py
 

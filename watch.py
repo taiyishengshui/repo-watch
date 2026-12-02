@@ -414,6 +414,15 @@ def main():
             if not repos:
                 print("[error] no repos configured in %s" % REPOS_FILE)
                 return 1
+            # 指定仓库时只推匹配的（子串匹配，不区分大小写），避免一次推全部
+            want = os.environ.get("TEST_REPO", "").strip()
+            if want:
+                repos = [r for r in repos if want.lower() in r.lower()]
+                if not repos:
+                    print("[error] TEST_REPO=%r matched no configured repo" % want)
+                    return 1
+                print("[test] real push limited to %d repo(s): %s"
+                      % (len(repos), ", ".join(repos)))
             failures = []
             sent = 0
             for repo in repos:
