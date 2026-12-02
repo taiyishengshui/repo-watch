@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T10:08:12.713946+00:00",
+  "updated_at": "2026-12-02T10:20:13.511340+00:00",
   "items": [
     {
       "name": "SubtitleEdit/subtitleedit",
@@ -83,6 +83,14 @@
     }
   ],
   "push_log": [
+    {
+      "at": "2026-12-02T10:20:09.134444+00:00",
+      "kind": "真实推送",
+      "source": "手动",
+      "detail": "SubtitleEdit/subtitleedit 当前版本 v5.5.0-beta18",
+      "wechat": "off",
+      "qq": "success"
+    },
     {
       "at": "2026-12-02T10:08:07.262891+00:00",
       "kind": "真实推送",
