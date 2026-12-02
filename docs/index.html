@@ -219,15 +219,14 @@
     return '<span class="st st-off">未启用</span>';
   }
 
-  // 把自检详情里的技术参数 channel=xxx 显示成渠道中文名，历史记录同样兼容
-  function humanDetail(d) {
-    d = String(d == null ? '' : d);
-    var m = d.match(/^channel=(all|qq|wechat)$/);
-    if (!m) return d;
-    if (m[1] === 'qq') return 'QQ群';
-    if (m[1] === 'wechat') return '微信';
-    return 'QQ群微信';
+  // 方式列：来源 · 类型 · 渠道。类型「版本」显示为「推送」；渠道取实际启用（非未启用）的渠道
+  function channelText(r) {
+    var parts = [];
+    if (r.qq !== 'off') parts.push('QQ 群');
+    if (r.wechat !== 'off') parts.push('微信');
+    return parts.join(' · ');
   }
+  function kindText(k) { return k === '版本' ? '推送' : k; }
 
   // 记录只保留最近 3 天（3*24=72 条以内），log 为最新在前
   var THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
@@ -248,8 +247,7 @@
     }
     var html = '<div class="log-head"><span>时间</span><span>微信</span><span>QQ 群</span><span>方式</span></div>';
     html += rows.map(function (r) {
-      var detail = humanDetail(r.detail);
-      var way = [r.source, r.kind, detail].filter(function (x) { return x != null && x !== ''; })
+      var way = [r.source, kindText(r.kind), channelText(r)].filter(function (x) { return x != null && x !== ''; })
         .map(function (x) { return esc(x); }).join(' · ');
       return '<div class="log-row">' +
         '<span class="log-time">' + fmtTime(r.at) + '</span>' +
