@@ -372,15 +372,11 @@ def process_retry_queue(state, failures, source):
 
 def format_release(repo, release, source):
     tag = release["tag_name"]
-    name = release.get("name") or ""
     kind = "预发布版" if release.get("prerelease") else "正式版"
     short = repo.split("/")[-1]
-    # 单行通知：【来源】【项目】【版本】（类型）+ 发布时间；正文仅在不重名时附「版本名」
+    # 通知恒为一行：【来源】【项目】【版本】（类型）+ 发布时间，正文为空
     title = "【%s】【%s】【%s】（%s）%s" % (source, short, tag, kind, release.get("published_at", ""))
-    desp_lines = []
-    if name and name != tag:
-        desp_lines.append("版本名：%s" % name)
-    return title, "\n\n".join(desp_lines)
+    return title, ""
 
 
 def main():
