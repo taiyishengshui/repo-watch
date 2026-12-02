@@ -131,6 +131,19 @@
   .run-row { font-size: 13px; border-bottom: 1px solid var(--border); }
   .run-row:last-child { border-bottom: none; }
   .run-row:hover { background: #fafbfc; }
+  /* 结果列点击展开：显示逐仓库检查明细（同卡片更新日志的 toggle 交互） */
+  .run-row.has-detail .toggle-result { cursor: pointer; }
+  .run-row .arrow {
+    display: inline-block; margin-left: 6px; font-size: 10px;
+    color: var(--muted); transition: transform .15s ease;
+  }
+  .run-row.open .arrow { transform: rotate(90deg); }
+  .run-detail {
+    display: none; padding: 2px 18px 12px; font-size: 12px;
+    color: #525a66; line-height: 2; background: #fafbfc;
+    border-bottom: 1px solid var(--border);
+  }
+  .run-row.open + .run-detail { display: block; }
   .run-result { color: #4b5563; font-size: 13px; line-height: 1.5; word-break: break-word; }
   .run-dot {
     display: inline-block; min-width: 48px; text-align: center;
@@ -274,17 +287,33 @@
       var kind = r.kind === '自检'
         ? '<span class="run-dot rk-selfcheck">自检</span>'
         : '<span class="run-dot rk-check">检查</span>';
-      var result = r.ok === false
-        ? '<span class="ro-fail">' + esc(r.result || '') + '</span>'
-        : '<span class="ro-ok">' + esc(r.result || '') + '</span>';
-      return '<div class="run-row">' +
+      var hasDetail = r.repos && r.repos.length;
+      var result = (r.ok === false
+          ? '<span class="ro-fail">' + esc(r.result || '') + '</span>'
+          : '<span class="ro-ok">' + esc(r.result || '') + '</span>')
+        + (hasDetail ? '<span class="arrow">▶</span>' : '');
+      return '<div class="run-row' + (hasDetail ? ' has-detail' : '') + '">' +
         '<span class="log-time">' + fmtTime(r.at) + '</span>' +
         '<span>' + src + '</span>' +
         '<span>' + kind + '</span>' +
-        '<span class="run-result">' + result + '</span>' +
-        '</div>';
+        '<span class="run-result toggle-result">' + result + '</span>' +
+        '</div>' +
+        (hasDetail ? '<div class="run-detail">' +
+          r.repos.map(function (s) {
+            // 明细里仓库名只显示短名（owner/repo → repo），数据层保留完整名
+            var p = s.split(' ');
+            if (p[0].indexOf('/') > -1) p[0] = p[0].split('/').pop();
+            return esc(p.join(' '));
+          }).join('<br>') + '</div>' : '');
     }).join('');
     runCard.innerHTML = html;
+    var toggles = runCard.querySelectorAll('.toggle-result');
+    for (var i = 0; i < toggles.length; i++) {
+      toggles[i].addEventListener('click', function () {
+        var row = this.parentNode;
+        row.classList.toggle('open');
+      });
+    }
   }
 
   fetch('data.json?t=' + Date.now())
