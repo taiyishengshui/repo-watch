@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-02T04:12:47.389509+00:00",
+  "updated_at": "2026-12-02T04:28:26+00:00",
   "items": [
     {
       "name": "CrazyFigure/NoteBoard",
-      "cn_name": "",
+      "cn_name": "NoteBoard 笔记看板",
       "tag": "v0.9.6",
       "published_at": "2026-12-02T03:30:40Z",
       "prerelease": false,
@@ -83,6 +83,14 @@
     }
   ],
   "push_log": [
+    {
+      "at": "2026-12-02T04:00:52+00:00",
+      "kind": "版本",
+      "source": "自动",
+      "detail": "CrazyFigure/NoteBoard: v0.9.5 -> v0.9.6",
+      "wechat": "success",
+      "qq": "fail"
+    },
     {
       "at": "2026-12-02T04:12:43.146999+00:00",
       "kind": "自检",
