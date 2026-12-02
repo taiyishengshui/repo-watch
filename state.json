@@ -45,6 +45,70 @@
   "_last_auto_at": "2026-12-02T08:01:03.231777+00:00",
   "_push_log": [
     {
+      "at": "2026-12-02T09:50:19.329814+00:00",
+      "kind": "真实推送",
+      "source": "手动",
+      "detail": "CrazyFigure/NoteBoard 当前版本 v0.9.6",
+      "wechat": "off",
+      "qq": "success"
+    },
+    {
+      "at": "2026-12-02T09:50:16.385485+00:00",
+      "kind": "真实推送",
+      "source": "手动",
+      "detail": "index-tts/index-tts 当前版本 v2.5.0",
+      "wechat": "off",
+      "qq": "success"
+    },
+    {
+      "at": "2026-12-02T09:50:14.372117+00:00",
+      "kind": "真实推送",
+      "source": "手动",
+      "detail": "ggml-org/whisper.cpp 当前版本 v1.9.6",
+      "wechat": "off",
+      "qq": "success"
+    },
+    {
+      "at": "2026-12-02T09:50:11.847423+00:00",
+      "kind": "真实推送",
+      "source": "手动",
+      "detail": "SubtitleEdit/subtitleedit 当前版本 v5.5.0-beta18",
+      "wechat": "off",
+      "qq": "success"
+    },
+    {
+      "at": "2026-12-02T09:50:09.330357+00:00",
+      "kind": "真实推送",
+      "source": "手动",
+      "detail": "Huanshere/VideoLingo 当前版本 v3.2.0",
+      "wechat": "off",
+      "qq": "success"
+    },
+    {
+      "at": "2026-12-02T09:50:07.153382+00:00",
+      "kind": "真实推送",
+      "source": "手动",
+      "detail": "xinggaoya/sing-box-windows 当前版本 v2.4.0",
+      "wechat": "off",
+      "qq": "success"
+    },
+    {
+      "at": "2026-12-02T09:50:03.869760+00:00",
+      "kind": "真实推送",
+      "source": "手动",
+      "detail": "liuchuancong/pure_live_TV 当前版本 v3.0.7",
+      "wechat": "off",
+      "qq": "success"
+    },
+    {
+      "at": "2026-12-02T09:50:00.452552+00:00",
+      "kind": "真实推送",
+      "source": "手动",
+      "detail": "EEEEhex/RevokeHook 当前版本 v5.2.1",
+      "wechat": "off",
+      "qq": "success"
+    },
+    {
       "at": "2026-12-02T09:22:34.838968+00:00",
       "kind": "自检",
       "source": "手动",
