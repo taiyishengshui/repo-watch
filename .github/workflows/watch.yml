@@ -56,12 +56,14 @@ jobs:
         run: python watch.py
 
       - name: Generate dashboard data
-        if: ${{ steps.check.outputs.skipped != 'true' }}
+        # 检查失败（如推送渠道故障）也要生成数据，否则页面缺记录、状态不落盘导致下次重复推送
+        if: ${{ always() && steps.check.outputs.skipped != 'true' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python gen_data.py
 
       - name: Persist state and data
+        if: ${{ always() }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
