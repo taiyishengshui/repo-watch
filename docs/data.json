@@ -2,16 +2,6 @@
   "updated_at": "2026-12-03T03:01:12.214763+00:00",
   "items": [
     {
-      "name": "yetone/magpie-releases",
-      "cn_name": "",
-      "tag": "v0.1.5453",
-      "published_at": "2026-12-03T02:54:38Z",
-      "prerelease": false,
-      "url": "https://github.com/yetone/magpie-releases/releases/tag/v0.1.5453",
-      "repo_url": "https://github.com/yetone/magpie-releases",
-      "body": "## Bug Fixes\n- Deleting a session now also removes its associated tab count and gateway record.\n\n### Install\n\nDownload from [usemagpie.ai](https://usemagpie.ai), or `curl -fsSL https://usemagpie.ai/install.sh | sh`. An installed magpie updates itself.\n\n- **macOS (Apple Silicon):** `magpie-darwin-arm64.dmg`\n- **macOS (Intel):** `magpie-darwin-amd64.dmg`\n- **Windows:** `magpie-windows-amd64.exe` (ARM: `magpie-windows-arm64.exe`)\n- **Linux:** `magpie-linux-amd64` / `magpie-linux-arm64` (needs GTK 3 and WebKitGTK 4.1)\n- **Terminal only:** `magpie-cli-<os>-<arch>`\n\nThanks to handy, whose reports and code went into this release. Everyone who helped: [contributors](https://usemagpie.ai/docs/contributors).\n\n<!-- lang:zh -->\n\n## Bug Fixes\n- 删除会话现在也会移除其关联的标签页计数和网关记录。\n\n### 安装\n\n从 [usemagpie.ai](https://usemagpie.ai) 下载，或运行 `curl -fsSL https://usemagpie.ai/install.sh | sh`。已安装的 magpie 会自动更新。\n\n感谢 handy：这次更新里有你的反馈与代码。所有贡献者见[贡献墙](https://usemagpie.ai/docs/zh/contributors)。\n"
-    },
-    {
       "name": "CrazyFigure/NoteBoard",
       "cn_name": "NoteBoard 笔记看板",
       "tag": "v0.9.7",
