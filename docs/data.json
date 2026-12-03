@@ -1,6 +1,16 @@
 {
-  "updated_at": "2026-12-03T02:01:20.486141+00:00",
+  "updated_at": "2026-12-03T03:01:12.214763+00:00",
   "items": [
+    {
+      "name": "yetone/magpie-releases",
+      "cn_name": "",
+      "tag": "v0.1.5453",
+      "published_at": "2026-12-03T02:54:38Z",
+      "prerelease": false,
+      "url": "https://github.com/yetone/magpie-releases/releases/tag/v0.1.5453",
+      "repo_url": "https://github.com/yetone/magpie-releases",
+      "body": "## Bug Fixes\n- Deleting a session now also removes its associated tab count and gateway record.\n\n### Install\n\nDownload from [usemagpie.ai](https://usemagpie.ai), or `curl -fsSL https://usemagpie.ai/install.sh | sh`. An installed magpie updates itself.\n\n- **macOS (Apple Silicon):** `magpie-darwin-arm64.dmg`\n- **macOS (Intel):** `magpie-darwin-amd64.dmg`\n- **Windows:** `magpie-windows-amd64.exe` (ARM: `magpie-windows-arm64.exe`)\n- **Linux:** `magpie-linux-amd64` / `magpie-linux-arm64` (needs GTK 3 and WebKitGTK 4.1)\n- **Terminal only:** `magpie-cli-<os>-<arch>`\n\nThanks to handy, whose reports and code went into this release. Everyone who helped: [contributors](https://usemagpie.ai/docs/contributors).\n\n<!-- lang:zh -->\n\n## Bug Fixes\n- 删除会话现在也会移除其关联的标签页计数和网关记录。\n\n### 安装\n\n从 [usemagpie.ai](https://usemagpie.ai) 下载，或运行 `curl -fsSL https://usemagpie.ai/install.sh | sh`。已安装的 magpie 会自动更新。\n\n感谢 handy：这次更新里有你的反馈与代码。所有贡献者见[贡献墙](https://usemagpie.ai/docs/zh/contributors)。\n"
+    },
     {
       "name": "CrazyFigure/NoteBoard",
       "cn_name": "NoteBoard 笔记看板",
@@ -10,16 +20,6 @@
       "url": "https://github.com/CrazyFigure/NoteBoard/releases/tag/v0.9.7",
       "repo_url": "https://github.com/CrazyFigure/NoteBoard",
       "body": "优化：\r\n\r\n📦 为笔记导入增加文件写入进度条与阶段提示，并在单篇/文件夹 ZIP 导出过程中提供持续加载反馈。\r\n\r\n修复：\r\n\r\n📊 修复图表源码选区与全屏/分屏预览的视口自适应缩放，统一块级节点（Mermaid、PlantUML、Infographic、代码块与 HTML 块）的编辑/预览高度同步，并优化 PDF 导出时的图表、代码块与宽屏内嵌思维导图自适应排版。\r\n\r\n📱 修复移动端关闭当前文档后未返回首页的问题，关闭后直接回到首页并避免误加载相邻恢复草稿。\r\n"
-    },
-    {
-      "name": "yetone/magpie-releases",
-      "cn_name": "",
-      "tag": "v0.1.5452",
-      "published_at": "2026-12-03T01:38:06Z",
-      "prerelease": false,
-      "url": "https://github.com/yetone/magpie-releases/releases/tag/v0.1.5452",
-      "repo_url": "https://github.com/yetone/magpie-releases",
-      "body": "## Features\n- Added a new plugin partner, Dots, to the Plugins and Discover section in the sidebar.\n\n### Install\n\nDownload from [usemagpie.ai](https://usemagpie.ai), or `curl -fsSL https://usemagpie.ai/install.sh | sh`. An installed magpie updates itself.\n\n- **macOS (Apple Silicon):** `magpie-darwin-arm64.dmg`\n- **macOS (Intel):** `magpie-darwin-amd64.dmg`\n- **Windows:** `magpie-windows-amd64.exe` (ARM: `magpie-windows-arm64.exe`)\n- **Linux:** `magpie-linux-amd64` / `magpie-linux-arm64` (needs GTK 3 and WebKitGTK 4.1)\n- **Terminal only:** `magpie-cli-<os>-<arch>`\n\n<!-- lang:zh -->\n\n## 功能\n- 在侧边栏的 Plugins and Discover 部分新增了一个插件合作伙伴 Dots。\n\n### 安装\n\n从 [usemagpie.ai](https://usemagpie.ai) 下载，或运行 `curl -fsSL https://usemagpie.ai/install.sh | sh`。已安装的 magpie 会自动更新。\n"
     },
     {
       "name": "SubtitleEdit/subtitleedit",
@@ -93,6 +93,14 @@
     }
   ],
   "push_log": [
+    {
+      "at": "2026-12-03T03:01:07.669792+00:00",
+      "kind": "版本",
+      "source": "自动",
+      "detail": "yetone/magpie-releases v0.1.5452→v0.1.5453",
+      "wechat": "success",
+      "qq": "success"
+    },
     {
       "at": "2026-12-03T02:01:16.355852+00:00",
       "kind": "版本",
@@ -367,6 +375,24 @@
     }
   ],
   "run_log": [
+    {
+      "at": "2026-12-03T03:01:07.669820+00:00",
+      "source": "自动",
+      "kind": "检查",
+      "result": "检查 9 个仓库，1 个新版本",
+      "ok": true,
+      "repos": [
+        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
+        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
+        "xinggaoya/sing-box-windows 无新版本（v2.4.0）",
+        "Huanshere/VideoLingo 无新版本（v3.2.0）",
+        "SubtitleEdit/subtitleedit 无新版本（v5.5.0-beta18）",
+        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
+        "index-tts/index-tts 无新版本（v2.5.0）",
+        "CrazyFigure/NoteBoard 无新版本（v0.9.7）",
+        "yetone/magpie-releases v0.1.5452 → v0.1.5453"
+      ]
+    },
     {
       "at": "2026-12-03T02:01:16.355887+00:00",
       "source": "自动",
