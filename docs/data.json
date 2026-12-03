@@ -1,6 +1,16 @@
 {
-  "updated_at": "2026-12-03T05:01:08.441421+00:00",
+  "updated_at": "2026-12-03T06:01:15.269418+00:00",
   "items": [
+    {
+      "name": "SubtitleEdit/subtitleedit",
+      "cn_name": "SubtitleEdit 字幕编辑器",
+      "tag": "v5.5.0-beta19",
+      "published_at": "2026-12-03T05:46:38Z",
+      "prerelease": true,
+      "url": "https://github.com/SubtitleEdit/subtitleedit/releases/tag/v5.5.0-beta19",
+      "repo_url": "https://github.com/SubtitleEdit/subtitleedit",
+      "body": "**Build Configuration:** Release\n**Build Date:** 2026-12-03 05:46:32 UTC\n\n### Downloads\n- **Windows x64 installer (Inno Setup):** [SubtitleEdit-Windows-x64-Setup.exe](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-beta19/SubtitleEdit-Windows-x64-Setup.exe)\n- **Windows x64:** [SubtitleEdit-Windows-x64.zip](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-beta19/SubtitleEdit-Windows-x64.zip)\n- **Windows ARM64:** [SubtitleEdit-Windows-ARM64.zip](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-beta19/SubtitleEdit-Windows-ARM64.zip)\n- **macOS ARM64 (Apple Silicon - M1/M2/M3/M4/M5 architecture):** [SubtitleEdit-macOS-ARM64.dmg](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-beta19/SubtitleEdit-macOS-ARM64.dmg)\n- **macOS x64 (Intel 64-bit):** [SubtitleEdit-macOS-x64.dmg](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-beta19/SubtitleEdit-macOS-x64.dmg)\n- **Linux x64 (tarball):** [SubtitleEdit-Linux-x64.tar.gz](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-beta19/SubtitleEdit-Linux-x64.tar.gz)\n- **Linux ARM64 (tarball, aarch64):** [SubtitleEdit-Linux-ARM64.tar.gz](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-beta19/SubtitleEdit-Linux-ARM64.tar.gz)\n- **Linux x64 (Flatpak):** [SubtitleEdit-linux-x64.flatpak](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-beta19/SubtitleEdit-linux-x64.flatpak)\n\n### Installation\n1. Read and fix requirements, please see [System Requirements](https://github.com/SubtitleEdit/subtitleedit#-system-requirements)\n2. Download the appropriate package for your platform\n3. Extract the archive (or use installer if available)\n4. Run the executable (on macOS, the app is signed and notarized by Apple - just drag it to Applications and open it).\n\n### Change Log\nSee the full [Change Log](https://raw.githubusercontent.com/SubtitleEdit/subtitleedit/refs/heads/main/change-log.txt) for details.\n\n*This is an automated build from the GitHub Actions workflow.*\n"
+    },
     {
       "name": "CrazyFigure/NoteBoard",
       "cn_name": "NoteBoard 笔记看板",
@@ -10,16 +20,6 @@
       "url": "https://github.com/CrazyFigure/NoteBoard/releases/tag/v0.9.7",
       "repo_url": "https://github.com/CrazyFigure/NoteBoard",
       "body": "优化：\r\n\r\n📦 为笔记导入增加文件写入进度条与阶段提示，并在单篇/文件夹 ZIP 导出过程中提供持续加载反馈。\r\n\r\n修复：\r\n\r\n📊 修复图表源码选区与全屏/分屏预览的视口自适应缩放，统一块级节点（Mermaid、PlantUML、Infographic、代码块与 HTML 块）的编辑/预览高度同步，并优化 PDF 导出时的图表、代码块与宽屏内嵌思维导图自适应排版。\r\n\r\n📱 修复移动端关闭当前文档后未返回首页的问题，关闭后直接回到首页并避免误加载相邻恢复草稿。\r\n"
-    },
-    {
-      "name": "SubtitleEdit/subtitleedit",
-      "cn_name": "SubtitleEdit 字幕编辑器",
-      "tag": "v5.5.0-beta18",
-      "published_at": "2026-12-02T08:45:08Z",
-      "prerelease": true,
-      "url": "https://github.com/SubtitleEdit/subtitleedit/releases/tag/v5.5.0-beta18",
-      "repo_url": "https://github.com/SubtitleEdit/subtitleedit",
-      "body": "**Build Configuration:** Release\n**Build Date:** 2026-12-02 08:45:03 UTC\n\n### Downloads\n- **Windows x64 installer (Inno Setup):** [SubtitleEdit-Windows-x64-Setup.exe](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-beta18/SubtitleEdit-Windows-x64-Setup.exe)\n- **Windows x64:** [SubtitleEdit-Windows-x64.zip](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-beta18/SubtitleEdit-Windows-x64.zip)\n- **Windows ARM64:** [SubtitleEdit-Windows-ARM64.zip](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-beta18/SubtitleEdit-Windows-ARM64.zip)\n- **macOS ARM64 (Apple Silicon - M1/M2/M3/M4/M5 architecture):** [SubtitleEdit-macOS-ARM64.dmg](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-beta18/SubtitleEdit-macOS-ARM64.dmg)\n- **macOS x64 (Intel 64-bit):** [SubtitleEdit-macOS-x64.dmg](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-beta18/SubtitleEdit-macOS-x64.dmg)\n- **Linux x64 (tarball):** [SubtitleEdit-Linux-x64.tar.gz](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-beta18/SubtitleEdit-Linux-x64.tar.gz)\n- **Linux ARM64 (tarball, aarch64):** [SubtitleEdit-Linux-ARM64.tar.gz](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-beta18/SubtitleEdit-Linux-ARM64.tar.gz)\n- **Linux x64 (Flatpak):** [SubtitleEdit-linux-x64.flatpak](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-beta18/SubtitleEdit-linux-x64.flatpak)\n\n### Installation\n1. Read and fix requirements, please see [System Requirements](https://github.com/SubtitleEdit/subtitleedit#-system-requirements)\n2. Download the appropriate package for your platform\n3. Extract the archive (or use installer if available)\n4. Run the executable (on macOS, the app is signed and notarized by Apple - just drag it to Applications and open it).\n\n### Change Log\nSee the full [Change Log](https://raw.githubusercontent.com/SubtitleEdit/subtitleedit/refs/heads/main/change-log.txt) for details.\n\n*This is an automated build from the GitHub Actions workflow.*\n"
     },
     {
       "name": "ggml-org/whisper.cpp",
@@ -83,6 +83,14 @@
     }
   ],
   "push_log": [
+    {
+      "at": "2026-12-03T06:01:06.484523+00:00",
+      "kind": "版本",
+      "source": "自动",
+      "detail": "SubtitleEdit/subtitleedit v5.5.0-beta18→v5.5.0-beta19",
+      "wechat": "success",
+      "qq": "success"
+    },
     {
       "at": "2026-12-03T03:01:07.669792+00:00",
       "kind": "版本",
@@ -365,6 +373,23 @@
     }
   ],
   "run_log": [
+    {
+      "at": "2026-12-03T06:01:08.297370+00:00",
+      "source": "自动",
+      "kind": "检查",
+      "result": "检查 8 个仓库，1 个新版本",
+      "ok": true,
+      "repos": [
+        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
+        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
+        "xinggaoya/sing-box-windows 无新版本（v2.4.0）",
+        "Huanshere/VideoLingo 无新版本（v3.2.0）",
+        "SubtitleEdit/subtitleedit v5.5.0-beta18 → v5.5.0-beta19",
+        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
+        "index-tts/index-tts 无新版本（v2.5.0）",
+        "CrazyFigure/NoteBoard 无新版本（v0.9.7）"
+      ]
+    },
     {
       "at": "2026-12-03T05:01:03.159994+00:00",
       "source": "自动",
