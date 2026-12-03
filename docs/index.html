@@ -55,9 +55,9 @@
   /* 两行紧凑布局：第一行 项目名 ⟷ 版本，第二行 中文名 ⟷ 时间 */
   .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
   .row + .row { margin-top: 4px; }
-  .name { font-size: 15px; font-weight: 600; color: var(--text); text-decoration: none; word-break: break-all; min-width: 0; }
+  .name { font-size: 15px; font-weight: 600; color: var(--text); text-decoration: none; overflow-wrap: anywhere; min-width: 0; }
   .name:hover { color: var(--accent); }
-  .cn { font-size: 13px; color: #525a66; min-width: 0; word-break: break-all; }
+  .cn { font-size: 13px; color: #525a66; min-width: 0; overflow-wrap: anywhere; }
   .date, .tag {
     flex-shrink: 0; font-size: 12px; font-weight: 600; padding: 3px 9px;
     border-radius: 6px; border: 1px solid transparent; white-space: nowrap;
@@ -168,7 +168,7 @@
     .run-time, .run-result { font-size: 11px; }
     .log-head, .log-row { grid-template-columns: 1fr 0.6fr 0.6fr 1.5fr 0.9fr; gap: 8px; padding: 10px 12px; }
     .log-time, .log-way { font-size: 11px; }
-    .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+    .grid { grid-template-columns: 1fr; gap: 10px; }
   }
 </style>
 </head>
