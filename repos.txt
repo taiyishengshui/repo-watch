@@ -7,4 +7,3 @@ SubtitleEdit/subtitleedit
 ggml-org/whisper.cpp
 index-tts/index-tts
 CrazyFigure/NoteBoard
-yetone/magpie-releases
