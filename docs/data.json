@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T19:01:11.593286+00:00",
+  "updated_at": "2026-12-03T20:01:09.834305+00:00",
   "items": [
     {
       "name": "SubtitleEdit/subtitleedit",
@@ -373,6 +373,23 @@
     }
   ],
   "run_log": [
+    {
+      "at": "2026-12-03T20:01:04.470606+00:00",
+      "source": "自动",
+      "kind": "检查",
+      "result": "检查 8 个仓库，0 个新版本",
+      "ok": true,
+      "repos": [
+        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
+        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
+        "xinggaoya/sing-box-windows 无新版本（v2.4.0）",
+        "Huanshere/VideoLingo 无新版本（v3.2.0）",
+        "SubtitleEdit/subtitleedit 无新版本（v5.5.0-beta19）",
+        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
+        "index-tts/index-tts 无新版本（v2.5.0）",
+        "CrazyFigure/NoteBoard 无新版本（v0.9.7）"
+      ]
+    },
     {
       "at": "2026-12-03T19:01:06.170583+00:00",
       "source": "自动",
