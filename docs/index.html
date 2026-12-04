@@ -40,14 +40,15 @@
     padding: 2px 10px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   }
   .sub { color: var(--muted); font-size: 13px; margin: 0; }
-  /* 自适应卡片网格：按容器宽度自动排列，列宽不小于 230px（桌面约 4-5 列，窄屏自动降列） */
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; align-items: start; }
+  /* 自适应卡片网格：按容器宽度自动排列，列宽不小于 230px（桌面约 4-5 列，窄屏自动降列）；同行卡片拉伸等高 */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
   .card {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 14px 16px;
     box-shadow: var(--shadow);
+    display: flex; flex-direction: column; /* 内容顶对齐，更新日志按钮贴底 */
     min-width: 0;
   }
   /* 展开时卡片跨整行，更新说明铺满宽度易读 */
@@ -73,8 +74,10 @@
   .tag.pre-tag { background: #f3e8ff; color: #7e22ce; border-color: #e9d5ff; }
   .tag.pre-tag:hover { background: #e9d5ff; }
   .toggle {
-    margin-top: 12px; font-size: 13px; color: var(--accent);
+    margin-top: auto; padding-top: 12px; /* 贴卡片底部，同行按钮对齐 */
+    font-size: 13px; color: var(--accent);
     cursor: pointer; user-select: none; display: inline-flex; align-items: center; gap: 5px;
+    align-self: flex-start;
   }
   .toggle:hover { text-decoration: underline; }
   .arrow { display: inline-block; transition: transform .18s ease; font-size: 11px; }
