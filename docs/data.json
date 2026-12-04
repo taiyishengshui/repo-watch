@@ -23,7 +23,7 @@
     },
     {
       "name": "concord-net/FlClash",
-      "cn_name": "",
+      "cn_name": "FlClash客户端",
       "tag": "v0.9.5",
       "published_at": "2026-11-26T08:31:49Z",
       "prerelease": false,
