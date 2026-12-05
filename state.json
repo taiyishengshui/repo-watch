@@ -335,6 +335,24 @@
   ],
   "_run_log": [
     {
+      "at": "2026-12-05T09:01:02.368301+00:00",
+      "source": "自动",
+      "kind": "检查",
+      "result": "检查 9 个仓库，0 个新版本，1 个仓库检查失败",
+      "ok": false,
+      "repos": [
+        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
+        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
+        "xinggaoya/sing-box-windows 无新版本（v2.4.0）",
+        "Huanshere/VideoLingo 无新版本（v3.2.0）",
+        "SubtitleEdit/subtitleedit 检查失败：HTTP Error 502: Bad Gateway",
+        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
+        "index-tts/index-tts 无新版本（v2.5.0）",
+        "CrazyFigure/NoteBoard 无新版本（v0.9.7）",
+        "concord-net/FlClash 无新版本（v0.9.5）"
+      ]
+    },
+    {
       "at": "2026-12-05T08:01:04.385802+00:00",
       "source": "自动",
       "kind": "检查",
@@ -1578,23 +1596,6 @@
         "xinggaoya/sing-box-windows 无新版本（v2.4.0）",
         "Huanshere/VideoLingo 无新版本（v3.2.0）",
         "SubtitleEdit/subtitleedit 无新版本（v5.5.0-beta18）",
-        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
-        "index-tts/index-tts 无新版本（v2.5.0）",
-        "CrazyFigure/NoteBoard 无新版本（v0.9.6）"
-      ]
-    },
-    {
-      "at": "2026-12-02T09:01:11.213360+00:00",
-      "source": "自动",
-      "kind": "检查",
-      "result": "检查 8 个仓库，1 个新版本",
-      "ok": true,
-      "repos": [
-        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
-        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
-        "xinggaoya/sing-box-windows 无新版本（v2.4.0）",
-        "Huanshere/VideoLingo 无新版本（v3.2.0）",
-        "SubtitleEdit/subtitleedit v5.5.0-beta17 → v5.5.0-beta18",
         "ggml-org/whisper.cpp 无新版本（v1.9.6）",
         "index-tts/index-tts 无新版本（v2.5.0）",
         "CrazyFigure/NoteBoard 无新版本（v0.9.6）"
