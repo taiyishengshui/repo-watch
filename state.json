@@ -42,7 +42,7 @@
     "published_at": "2026-11-23T17:51:11Z"
   },
   "_last_manual_at": "2026-11-30T08:57:32.832917+00:00",
-  "_last_auto_at": "2026-12-09T01:01:05.294695+00:00",
+  "_last_auto_at": "2026-12-09T02:01:02.985846+00:00",
   "_push_log": [
     {
       "at": "2026-12-08T06:01:05.120349+00:00",
@@ -358,6 +358,24 @@
     }
   ],
   "_run_log": [
+    {
+      "at": "2026-12-09T02:01:02.985818+00:00",
+      "source": "自动",
+      "kind": "检查",
+      "result": "检查 9 个仓库，0 个新版本",
+      "ok": true,
+      "repos": [
+        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
+        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
+        "xinggaoya/sing-box-windows 无新版本（v2.4.0）",
+        "Huanshere/VideoLingo 无新版本（v3.2.0）",
+        "SubtitleEdit/subtitleedit 无新版本（v5.5.0-rc1）",
+        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
+        "index-tts/index-tts 无新版本（v2.5.0）",
+        "CrazyFigure/NoteBoard 无新版本（v0.9.7）",
+        "concord-net/FlClash 无新版本（v0.9.5）"
+      ]
+    },
     {
       "at": "2026-12-09T01:01:05.294671+00:00",
       "source": "自动",
@@ -1620,24 +1638,6 @@
     },
     {
       "at": "2026-12-06T03:01:05.983253+00:00",
-      "source": "自动",
-      "kind": "检查",
-      "result": "检查 9 个仓库，0 个新版本",
-      "ok": true,
-      "repos": [
-        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
-        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
-        "xinggaoya/sing-box-windows 无新版本（v2.4.0）",
-        "Huanshere/VideoLingo 无新版本（v3.2.0）",
-        "SubtitleEdit/subtitleedit 无新版本（v5.5.0-beta20）",
-        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
-        "index-tts/index-tts 无新版本（v2.5.0）",
-        "CrazyFigure/NoteBoard 无新版本（v0.9.7）",
-        "concord-net/FlClash 无新版本（v0.9.5）"
-      ]
-    },
-    {
-      "at": "2026-12-06T02:01:02.375857+00:00",
       "source": "自动",
       "kind": "检查",
       "result": "检查 9 个仓库，0 个新版本",
