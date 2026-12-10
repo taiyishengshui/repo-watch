@@ -1,6 +1,16 @@
 {
-  "updated_at": "2026-12-10T17:01:15.773051+00:00",
+  "updated_at": "2026-12-10T18:01:15.980485+00:00",
   "items": [
+    {
+      "name": "SubtitleEdit/subtitleedit",
+      "cn_name": "SubtitleEdit 字幕编辑器",
+      "tag": "v5.5.0-rc2",
+      "published_at": "2026-12-10T17:46:20Z",
+      "prerelease": true,
+      "url": "https://github.com/SubtitleEdit/subtitleedit/releases/tag/v5.5.0-rc2",
+      "repo_url": "https://github.com/SubtitleEdit/subtitleedit",
+      "body": "**Build Configuration:** Release\n**Build Date:** 2026-12-10 17:46:14 UTC\n\n### Downloads\n- **Windows x64 installer (Inno Setup):** [SubtitleEdit-Windows-x64-Setup.exe](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-rc2/SubtitleEdit-Windows-x64-Setup.exe)\n- **Windows x64:** [SubtitleEdit-Windows-x64.zip](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-rc2/SubtitleEdit-Windows-x64.zip)\n- **Windows ARM64:** [SubtitleEdit-Windows-ARM64.zip](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-rc2/SubtitleEdit-Windows-ARM64.zip)\n- **macOS ARM64 (Apple Silicon - M1/M2/M3/M4/M5 architecture):** [SubtitleEdit-macOS-ARM64.dmg](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-rc2/SubtitleEdit-macOS-ARM64.dmg)\n- **macOS x64 (Intel 64-bit):** [SubtitleEdit-macOS-x64.dmg](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-rc2/SubtitleEdit-macOS-x64.dmg)\n- **Linux x64 (tarball):** [SubtitleEdit-Linux-x64.tar.gz](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-rc2/SubtitleEdit-Linux-x64.tar.gz)\n- **Linux ARM64 (tarball, aarch64):** [SubtitleEdit-Linux-ARM64.tar.gz](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-rc2/SubtitleEdit-Linux-ARM64.tar.gz)\n- **Linux x64 (Flatpak):** [SubtitleEdit-linux-x64.flatpak](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-rc2/SubtitleEdit-linux-x64.flatpak)\n\n### Installation\n1. Read and fix requirements, please see [System Requirements](https://github.com/SubtitleEdit/subtitleedit#-system-requirements)\n2. Download the appropriate package for your platform\n3. Extract the archive (or use installer if available)\n4. Run the executable (on macOS, the app is signed and notarized by Apple - just drag it to Applications and open it).\n\n### Change Log\nSee the full [Change Log](https://raw.githubusercontent.com/SubtitleEdit/subtitleedit/refs/heads/main/change-log.txt) for details.\n\n*This is an automated build from the GitHub Actions workflow.*\n"
+    },
     {
       "name": "CrazyFigure/NoteBoard",
       "cn_name": "NoteBoard 笔记看板",
@@ -20,16 +30,6 @@
       "url": "https://github.com/concord-net/FlClash/releases/tag/v0.9.6-pre.2",
       "repo_url": "https://github.com/concord-net/FlClash",
       "body": "<!-- flclash:changelog:begin -->\n### Features\n- **concord** TUN mode on macOS drops fewer packets under heavy load\n- **concord** An override module that fails to compile no longer holds back the other modules\n- **concord** MITM scripts that return from their top level run\n- **concord** A subscription with a line that is not valid UTF-8 imports instead of failing\n- **concord** Process rules match apps whose traffic arrives through the system proxy again\n- **usage** The traffic statistics page remembers whether you last looked at the day, week or month\n- **helper** Register the Windows service from a copy under Program Files\n- **icons,site** Refreshed app and tray icons\n- **app** A new orange-red default accent, dashboard cards that rearrange in place, smoother sheets and page transitions, and starting without a profile sends all traffic direct\n- **proxies,profiles** Delay tests show each node's result as soon as it arrives, and large proxy lists sort, filter and search faster\n- **dashboard** The outbound IP gets a purity score, a second status card shows run time, profile and mode, and the start button has a new animation\n- **usage** A traffic statistics page with totals, the proxied share and rankings by app, domain and node, and an optional dashboard card for today's usage\n- **requests** The Requests page shows each connection's rule, chain and timeline, and orders connections by traffic or speed\n- **mitm** HTTPS decryption modules in the Surge, Loon and Quantumult X formats, with each module's hosts and changes shown on their pages\n- **tailscale** Join a tailnet with Tailscale from its own settings page, with live status\n- **core** Built on the new Concord core, with NaiveProxy, OpenVPN and Tailscale proxies, smart groups, inbound listeners from profiles, and profiles of hundreds of thousands of nodes\n\n### Bug Fixes\n- **tray** The macOS menu bar \"view all in app\" entry opens the proxies page\n- **proxies** The proxies page recovers from repeated data errors within one Core session\n- **profile** A subscription whose server sends a malformed file name header no longer fails to import\n- **profile** Keep a subscription's dns.listen instead of closing it\n- **mitm** Show a map local Content-Type once when its headers already set it\n- **dashboard** Preview config warnings that still change behaviour\n- **navigation** Keep the proxies item until the core reports groups\n- **dashboard** Close an added row in place so a second tap cannot reach the row below\n- **core** Force-stop the desktop Core at exit when a plain stop cannot confirm it\n- **profile** Stage the files the Core validates inside its home directory\n- **a11y** Reach dashboard badges, add rows, live status and chip remove by screen reader tap\n- **config** Settings offer only the TUN stacks, congestion controls and keys the core actually uses\n- **desktop,helper** The desktop Helper reports its service state correctly, macOS and Windows stop mistaking idle network activity for a change, and the Linux tray icon and system proxy work on more desktops\n- **android** Restarting or stopping the VPN while it starts or restarts now ends in the state you asked for, and the dashboard no longer rechecks a network that did not change\n\n<!-- flclash:changelog:end -->\n\n<!-- flclash:changelog:json\n{\"schemaVersion\":2,\"versions\":[{\"version\":\"0.9.6\",\"tag\":\"v0.9.6\",\"date\":\"2026-12-10\",\"prerelease\":true,\"groups\":[{\"type\":\"feat\",\"entries\":[{\"id\":\"3da2701\",\"scope\":\"concord\",\"text\":\"TUN mode on macOS drops fewer packets under heavy load\"},{\"id\":\"7720f2f\",\"scope\":\"concord\",\"text\":\"An override module that fails to compile no longer holds back the other modules\"},{\"id\":\"787e262\",\"scope\":\"concord\",\"text\":\"MITM scripts that return from their top level run\"},{\"id\":\"aa03fd3\",\"scope\":\"concord\",\"text\":\"A subscription with a line that is not valid UTF-8 imports instead of failing\"},{\"id\":\"09e8dba\",\"scope\":\"concord\",\"text\":\"Process rules match apps whose traffic arrives through the system proxy again\"},{\"id\":\"dd7d664\",\"scope\":\"usage\",\"text\":\"The traffic statistics page remembers whether you last looked at the day, week or month\"},{\"id\":\"623c935\",\"scope\":\"helper\",\"text\":\"Register the Windows service from a copy under Program Files\"},{\"id\":\"f2fb770\",\"scope\":\"icons,site\",\"text\":\"Refreshed app and tray icons\"},{\"id\":\"a9569c1\",\"scope\":\"app\",\"text\":\"A new orange-red default accent, dashboard cards that rearrange in place, smoother sheets and page transitions, and starting without a profile sends all traffic direct\"},{\"id\":\"1fab1c9\",\"scope\":\"proxies,profiles\",\"text\":\"Delay tests show each node's result as soon as it arrives, and large proxy lists sort, filter and search faster\"},{\"id\":\"b6f3312\",\"scope\":\"dashboard\",\"text\":\"The outbound IP gets a purity score, a second status card shows run time, profile and mode, and the start button has a new animation\"},{\"id\":\"cf96603\",\"scope\":\"usage\",\"text\":\"A traffic statistics page with totals, the proxied share and rankings by app, domain and node, and an optional dashboard card for today's usage\"},{\"id\":\"0c6ca26\",\"scope\":\"requests\",\"text\":\"The Requests page shows each connection's rule, chain and timeline, and orders connections by traffic or speed\"},{\"id\":\"b23874d\",\"scope\":\"mitm\",\"text\":\"HTTPS decryption modules in the Surge, Loon and Quantumult X formats, with each module's hosts and changes shown on their pages\"},{\"id\":\"261f84a\",\"scope\":\"tailscale\",\"text\":\"Join a tailnet with Tailscale from its own settings page, with live status\"},{\"id\":\"362e321\",\"scope\":\"core\",\"text\":\"Built on the new Concord core, with NaiveProxy, OpenVPN and Tailscale proxies, smart groups, inbound listeners from profiles, and profiles of hundreds of thousands of nodes\"}]},{\"type\":\"fix\",\"entries\":[{\"id\":\"14b015b\",\"scope\":\"tray\",\"text\":\"The macOS menu bar \\\"view all in app\\\" entry opens the proxies page\"},{\"id\":\"13dfadb\",\"scope\":\"proxies\",\"text\":\"The proxies page recovers from repeated data errors within one Core session\"},{\"id\":\"3aa9739\",\"scope\":\"profile\",\"text\":\"A subscription whose server sends a malformed file name header no longer fails to import\"},{\"id\":\"18e7b70\",\"scope\":\"profile\",\"text\":\"Keep a subscription's dns.listen instead of closing it\"},{\"id\":\"66a55f4\",\"scope\":\"mitm\",\"text\":\"Show a map local Content-Type once when its headers already set it\"},{\"id\":\"64ab6b9\",\"scope\":\"dashboard\",\"text\":\"Preview config warnings that still change behaviour\"},{\"id\":\"2abb4c0\",\"scope\":\"navigation\",\"text\":\"Keep the proxies item until the core reports groups\"},{\"id\":\"10ed038\",\"scope\":\"dashboard\",\"text\":\"Close an added row in place so a second tap cannot reach the row below\"},{\"id\":\"2175758\",\"scope\":\"core\",\"text\":\"Force-stop the desktop Core at exit when a plain stop cannot confirm it\"},{\"id\":\"d395179\",\"scope\":\"profile\",\"text\":\"Stage the files the Core validates inside its home directory\"},{\"id\":\"cc396f7\",\"scope\":\"a11y\",\"text\":\"Reach dashboard badges, add rows, live status and chip remove by screen reader tap\"},{\"id\":\"e224c17\",\"scope\":\"config\",\"text\":\"Settings offer only the TUN stacks, congestion controls and keys the core actually uses\"},{\"id\":\"0d2be41\",\"scope\":\"desktop,helper\",\"text\":\"The desktop Helper reports its service state correctly, macOS and Windows stop mistaking idle network activity for a change, and the Linux tray icon and system proxy work on more desktops\"},{\"id\":\"177de01\",\"scope\":\"android\",\"text\":\"Restarting or stopping the VPN while it starts or restarts now ends in the state you asked for, and the dashboard no longer rechecks a network that did not change\"}]}]}]}\n-->\n<div align=center>\n\n[![Release Downloads](https://img.shields.io/github/downloads/concord-net/FlClash/v0.9.6-pre.2/total?style=flat-square&logo=github)](https://img.shields.io/github/downloads/concord-net/FlClash/v0.9.6-pre.2/)\n\n</div>\n\n**Download based on your OS:**\n\n<div align=left>\n<table>\n    <thead align=left>\n        <tr>\n            <th>OS</th>\n            <th>Download</th>\n        </tr>\n    </thead>\n    <tbody align=left>\n        <tr>\n        <td>Android</td>\n            <td>\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6-pre.2/FlClash-0.9.6-pre.2-android-arm64.apk\"><img src=\"https://img.shields.io/badge/APK-ARMv8-168039.svg?logo=android\"></a><br>\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6-pre.2/FlClash-0.9.6-pre.2-android-armv7.apk\"><img src=\"https://img.shields.io/badge/APK-ARMv7-45bf55.svg?logo=android\"></a><br>\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6-pre.2/FlClash-0.9.6-pre.2-android-amd64.apk\"><img src=\"https://img.shields.io/badge/APK-x64-96ed89.svg?logo=android\"></a>\n            </td>\n        </tr>\n        <tr>\n            <td>Windows</td>\n            <td>\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6-pre.2/FlClash-0.9.6-pre.2-windows-amd64-setup.exe\"><img src=\"https://img.shields.io/badge/Setup-x64-2d7d9a.svg?logo=windows\"></a><br>\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6-pre.2/FlClash-0.9.6-pre.2-windows-amd64-portable.zip\"><img src=\"https://img.shields.io/badge/Portable-x64-67b7d1.svg?logo=windows\"></a><br>\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6-pre.2/FlClash-0.9.6-pre.2-windows-arm64-setup.exe\"><img src=\"https://img.shields.io/badge/Setup-ARM64-2d7d9a.svg?logo=windows\"></a><br>\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6-pre.2/FlClash-0.9.6-pre.2-windows-arm64-portable.zip\"><img src=\"https://img.shields.io/badge/Portable-ARM64-67b7d1.svg?logo=windows\"></a>\n            </td>\n        </tr>\n        <tr>\n            <td>macOS</td>\n            <td>\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6-pre.2/FlClash-0.9.6-pre.2-macos-arm64.dmg\"><img src=\"https://img.shields.io/badge/DMG-Apple%20Silicon-%23000000.svg?logo=apple\"></a><br>\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6-pre.2/FlClash-0.9.6-pre.2-macos-amd64.dmg\"><img src=\"https://img.shields.io/badge/DMG-Intel%20X64-%2300A9E0.svg?logo=apple\"></a><br>\n            </td>\n        </tr>\n        <tr>\n            <td>Linux</td>\n            <td>\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6-pre.2/FlClash-0.9.6-pre.2-linux-amd64.AppImage\"><img src=\"https://img.shields.io/badge/AppImage-x64-f84e29.svg?logo=linux\"> </a><br>\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6-pre.2/FlClash-0.9.6-pre.2-linux-amd64.deb\"><img src=\"https://img.shields.io/badge/DebPackage-x64-FF9966.svg?logo=debian\"> </a><br>\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6-pre.2/FlClash-0.9.6-pre.2-linux-amd64.rpm\"><img src=\"https://img.shields.io/badge/RpmPackage-x64-F1B42F.svg?logo=redhat\"> </a><br>\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6-pre.2/FlClash-0.9.6-pre.2-linux-arm64.AppImage\"><img src=\"https://img.shields.io/badge/AppImage-ARM64-f84e29.svg?logo=linux\"> </a><br>\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6-pre.2/FlClash-0.9.6-pre.2-linux-arm64.deb\"><img src=\"https://img.shields.io/badge/DebPackage-ARM64-FF9966.svg?logo=debian\"> </a><br>\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6-pre.2/FlClash-0.9.6-pre.2-linux-arm64.rpm\"><img src=\"https://img.shields.io/badge/RpmPackage-ARM64-F1B42F.svg?logo=redhat\"> </a>\n            </td>\n        </tr>\n    </tbody>\n</table>\n\n\n</div>\n\n<div dir=\"ltr\">\n\n**List of all changes:** [ChangeLog](https://github.com/concord-net/FlClash/blob/main/CHANGELOG.md)\n\n</div>"
-    },
-    {
-      "name": "SubtitleEdit/subtitleedit",
-      "cn_name": "SubtitleEdit 字幕编辑器",
-      "tag": "v5.5.0-rc1",
-      "published_at": "2026-12-08T05:37:42Z",
-      "prerelease": true,
-      "url": "https://github.com/SubtitleEdit/subtitleedit/releases/tag/v5.5.0-rc1",
-      "repo_url": "https://github.com/SubtitleEdit/subtitleedit",
-      "body": "**Build Configuration:** Release\n**Build Date:** 2026-12-08 05:37:36 UTC\n\n### Downloads\n- **Windows x64 installer (Inno Setup):** [SubtitleEdit-Windows-x64-Setup.exe](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-rc1/SubtitleEdit-Windows-x64-Setup.exe)\n- **Windows x64:** [SubtitleEdit-Windows-x64.zip](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-rc1/SubtitleEdit-Windows-x64.zip)\n- **Windows ARM64:** [SubtitleEdit-Windows-ARM64.zip](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-rc1/SubtitleEdit-Windows-ARM64.zip)\n- **macOS ARM64 (Apple Silicon - M1/M2/M3/M4/M5 architecture):** [SubtitleEdit-macOS-ARM64.dmg](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-rc1/SubtitleEdit-macOS-ARM64.dmg)\n- **macOS x64 (Intel 64-bit):** [SubtitleEdit-macOS-x64.dmg](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-rc1/SubtitleEdit-macOS-x64.dmg)\n- **Linux x64 (tarball):** [SubtitleEdit-Linux-x64.tar.gz](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-rc1/SubtitleEdit-Linux-x64.tar.gz)\n- **Linux ARM64 (tarball, aarch64):** [SubtitleEdit-Linux-ARM64.tar.gz](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-rc1/SubtitleEdit-Linux-ARM64.tar.gz)\n- **Linux x64 (Flatpak):** [SubtitleEdit-linux-x64.flatpak](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-rc1/SubtitleEdit-linux-x64.flatpak)\n\n### Installation\n1. Read and fix requirements, please see [System Requirements](https://github.com/SubtitleEdit/subtitleedit#-system-requirements)\n2. Download the appropriate package for your platform\n3. Extract the archive (or use installer if available)\n4. Run the executable (on macOS, the app is signed and notarized by Apple - just drag it to Applications and open it).\n\n### Change Log\nSee the full [Change Log](https://raw.githubusercontent.com/SubtitleEdit/subtitleedit/refs/heads/main/change-log.txt) for details.\n\n*This is an automated build from the GitHub Actions workflow.*\n"
     },
     {
       "name": "ggml-org/whisper.cpp",
@@ -93,6 +93,14 @@
     }
   ],
   "push_log": [
+    {
+      "at": "2026-12-10T18:01:07.787535+00:00",
+      "kind": "版本",
+      "source": "自动",
+      "detail": "SubtitleEdit/subtitleedit v5.5.0-rc1→v5.5.0-rc2",
+      "wechat": "success",
+      "qq": "success"
+    },
     {
       "at": "2026-12-10T10:01:08.724217+00:00",
       "kind": "版本",
@@ -431,6 +439,24 @@
     }
   ],
   "run_log": [
+    {
+      "at": "2026-12-10T18:01:10.187904+00:00",
+      "source": "自动",
+      "kind": "检查",
+      "result": "检查 9 个仓库，1 个新版本",
+      "ok": true,
+      "repos": [
+        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
+        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
+        "xinggaoya/sing-box-windows 无新版本（v2.4.0）",
+        "Huanshere/VideoLingo 无新版本（v3.2.0）",
+        "SubtitleEdit/subtitleedit v5.5.0-rc1 → v5.5.0-rc2",
+        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
+        "index-tts/index-tts 无新版本（v2.5.0）",
+        "CrazyFigure/NoteBoard 无新版本（v0.9.8）",
+        "concord-net/FlClash 无新版本（v0.9.6-pre.2）"
+      ]
+    },
     {
       "at": "2026-12-10T17:01:08.502175+00:00",
       "source": "自动",
@@ -1693,24 +1719,6 @@
     },
     {
       "at": "2026-12-07T19:01:04.318121+00:00",
-      "source": "自动",
-      "kind": "检查",
-      "result": "检查 9 个仓库，0 个新版本",
-      "ok": true,
-      "repos": [
-        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
-        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
-        "xinggaoya/sing-box-windows 无新版本（v2.4.0）",
-        "Huanshere/VideoLingo 无新版本（v3.2.0）",
-        "SubtitleEdit/subtitleedit 无新版本（v5.5.0-beta21）",
-        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
-        "index-tts/index-tts 无新版本（v2.5.0）",
-        "CrazyFigure/NoteBoard 无新版本（v0.9.7）",
-        "concord-net/FlClash 无新版本（v0.9.5）"
-      ]
-    },
-    {
-      "at": "2026-12-07T18:01:07.469223+00:00",
       "source": "自动",
       "kind": "检查",
       "result": "检查 9 个仓库，0 个新版本",
