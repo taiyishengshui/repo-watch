@@ -1,6 +1,16 @@
 {
-  "updated_at": "2026-12-10T09:01:09.629679+00:00",
+  "updated_at": "2026-12-10T10:01:16.786231+00:00",
   "items": [
+    {
+      "name": "CrazyFigure/NoteBoard",
+      "cn_name": "NoteBoard 笔记看板",
+      "tag": "v0.9.8",
+      "published_at": "2026-12-10T09:43:05Z",
+      "prerelease": false,
+      "url": "https://github.com/CrazyFigure/NoteBoard/releases/tag/v0.9.8",
+      "repo_url": "https://github.com/CrazyFigure/NoteBoard",
+      "body": "新增：\r\n\r\n🔄 全新更新中心统一检查软件、已安装插件和字体包，支持切换 GitHub 与 CNB 更新源。批量更新会先更新组件，再安装软件。\r\n\r\n优化：\r\n\r\n⌨️ 快捷键徽标和已设置的全局唤起快捷键统一使用浅主题色。\r\n"
+    },
     {
       "name": "concord-net/FlClash",
       "cn_name": "Fclash客户端",
@@ -20,16 +30,6 @@
       "url": "https://github.com/SubtitleEdit/subtitleedit/releases/tag/v5.5.0-rc1",
       "repo_url": "https://github.com/SubtitleEdit/subtitleedit",
       "body": "**Build Configuration:** Release\n**Build Date:** 2026-12-08 05:37:36 UTC\n\n### Downloads\n- **Windows x64 installer (Inno Setup):** [SubtitleEdit-Windows-x64-Setup.exe](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-rc1/SubtitleEdit-Windows-x64-Setup.exe)\n- **Windows x64:** [SubtitleEdit-Windows-x64.zip](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-rc1/SubtitleEdit-Windows-x64.zip)\n- **Windows ARM64:** [SubtitleEdit-Windows-ARM64.zip](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-rc1/SubtitleEdit-Windows-ARM64.zip)\n- **macOS ARM64 (Apple Silicon - M1/M2/M3/M4/M5 architecture):** [SubtitleEdit-macOS-ARM64.dmg](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-rc1/SubtitleEdit-macOS-ARM64.dmg)\n- **macOS x64 (Intel 64-bit):** [SubtitleEdit-macOS-x64.dmg](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-rc1/SubtitleEdit-macOS-x64.dmg)\n- **Linux x64 (tarball):** [SubtitleEdit-Linux-x64.tar.gz](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-rc1/SubtitleEdit-Linux-x64.tar.gz)\n- **Linux ARM64 (tarball, aarch64):** [SubtitleEdit-Linux-ARM64.tar.gz](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-rc1/SubtitleEdit-Linux-ARM64.tar.gz)\n- **Linux x64 (Flatpak):** [SubtitleEdit-linux-x64.flatpak](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.5.0-rc1/SubtitleEdit-linux-x64.flatpak)\n\n### Installation\n1. Read and fix requirements, please see [System Requirements](https://github.com/SubtitleEdit/subtitleedit#-system-requirements)\n2. Download the appropriate package for your platform\n3. Extract the archive (or use installer if available)\n4. Run the executable (on macOS, the app is signed and notarized by Apple - just drag it to Applications and open it).\n\n### Change Log\nSee the full [Change Log](https://raw.githubusercontent.com/SubtitleEdit/subtitleedit/refs/heads/main/change-log.txt) for details.\n\n*This is an automated build from the GitHub Actions workflow.*\n"
-    },
-    {
-      "name": "CrazyFigure/NoteBoard",
-      "cn_name": "NoteBoard 笔记看板",
-      "tag": "v0.9.7",
-      "published_at": "2026-12-03T01:45:59Z",
-      "prerelease": false,
-      "url": "https://github.com/CrazyFigure/NoteBoard/releases/tag/v0.9.7",
-      "repo_url": "https://github.com/CrazyFigure/NoteBoard",
-      "body": "优化：\r\n\r\n📦 为笔记导入增加文件写入进度条与阶段提示，并在单篇/文件夹 ZIP 导出过程中提供持续加载反馈。\r\n\r\n修复：\r\n\r\n📊 修复图表源码选区与全屏/分屏预览的视口自适应缩放，统一块级节点（Mermaid、PlantUML、Infographic、代码块与 HTML 块）的编辑/预览高度同步，并优化 PDF 导出时的图表、代码块与宽屏内嵌思维导图自适应排版。\r\n\r\n📱 修复移动端关闭当前文档后未返回首页的问题，关闭后直接回到首页并避免误加载相邻恢复草稿。\r\n"
     },
     {
       "name": "ggml-org/whisper.cpp",
@@ -93,6 +93,14 @@
     }
   ],
   "push_log": [
+    {
+      "at": "2026-12-10T10:01:08.724217+00:00",
+      "kind": "版本",
+      "source": "自动",
+      "detail": "CrazyFigure/NoteBoard v0.9.7→v0.9.8",
+      "wechat": "success",
+      "qq": "success"
+    },
     {
       "at": "2026-12-10T04:01:09.019290+00:00",
       "kind": "版本",
@@ -423,6 +431,24 @@
     }
   ],
   "run_log": [
+    {
+      "at": "2026-12-10T10:01:09.840917+00:00",
+      "source": "自动",
+      "kind": "检查",
+      "result": "检查 9 个仓库，1 个新版本",
+      "ok": true,
+      "repos": [
+        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
+        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
+        "xinggaoya/sing-box-windows 无新版本（v2.4.0）",
+        "Huanshere/VideoLingo 无新版本（v3.2.0）",
+        "SubtitleEdit/subtitleedit 无新版本（v5.5.0-rc1）",
+        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
+        "index-tts/index-tts 无新版本（v2.5.0）",
+        "CrazyFigure/NoteBoard v0.9.7 → v0.9.8",
+        "concord-net/FlClash 无新版本（v0.9.6-pre.2）"
+      ]
+    },
     {
       "at": "2026-12-10T09:01:04.556395+00:00",
       "source": "自动",
@@ -1685,24 +1711,6 @@
     },
     {
       "at": "2026-12-07T11:01:02.790992+00:00",
-      "source": "自动",
-      "kind": "检查",
-      "result": "检查 9 个仓库，0 个新版本",
-      "ok": true,
-      "repos": [
-        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
-        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
-        "xinggaoya/sing-box-windows 无新版本（v2.4.0）",
-        "Huanshere/VideoLingo 无新版本（v3.2.0）",
-        "SubtitleEdit/subtitleedit 无新版本（v5.5.0-beta21）",
-        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
-        "index-tts/index-tts 无新版本（v2.5.0）",
-        "CrazyFigure/NoteBoard 无新版本（v0.9.7）",
-        "concord-net/FlClash 无新版本（v0.9.5）"
-      ]
-    },
-    {
-      "at": "2026-12-07T10:01:06.418040+00:00",
       "source": "自动",
       "kind": "检查",
       "result": "检查 9 个仓库，0 个新版本",
