@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T10:01:10.117418+00:00",
+  "updated_at": "2026-12-11T11:01:10.604385+00:00",
   "items": [
     {
       "name": "SubtitleEdit/subtitleedit",
@@ -439,6 +439,24 @@
     }
   ],
   "run_log": [
+    {
+      "at": "2026-12-11T11:01:06.203338+00:00",
+      "source": "自动",
+      "kind": "检查",
+      "result": "检查 9 个仓库，0 个新版本",
+      "ok": true,
+      "repos": [
+        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
+        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
+        "xinggaoya/sing-box-windows 无新版本（v2.4.0）",
+        "Huanshere/VideoLingo 无新版本（v3.2.0）",
+        "SubtitleEdit/subtitleedit 无新版本（v5.5.0-rc2）",
+        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
+        "index-tts/index-tts 无新版本（v2.5.0）",
+        "CrazyFigure/NoteBoard 无新版本（v0.9.8）",
+        "concord-net/FlClash 无新版本（v0.9.6-pre.2）"
+      ]
+    },
     {
       "at": "2026-12-11T10:01:04.251680+00:00",
       "source": "自动",
@@ -1701,24 +1719,6 @@
     },
     {
       "at": "2026-12-08T12:01:03.394310+00:00",
-      "source": "自动",
-      "kind": "检查",
-      "result": "检查 9 个仓库，0 个新版本",
-      "ok": true,
-      "repos": [
-        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
-        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
-        "xinggaoya/sing-box-windows 无新版本（v2.4.0）",
-        "Huanshere/VideoLingo 无新版本（v3.2.0）",
-        "SubtitleEdit/subtitleedit 无新版本（v5.5.0-rc1）",
-        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
-        "index-tts/index-tts 无新版本（v2.5.0）",
-        "CrazyFigure/NoteBoard 无新版本（v0.9.7）",
-        "concord-net/FlClash 无新版本（v0.9.5）"
-      ]
-    },
-    {
-      "at": "2026-12-08T11:01:06.574808+00:00",
       "source": "自动",
       "kind": "检查",
       "result": "检查 9 个仓库，0 个新版本",
