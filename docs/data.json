@@ -1,6 +1,16 @@
 {
-  "updated_at": "2026-12-15T10:01:23.457227+00:00",
+  "updated_at": "2026-12-15T11:01:17.723541+00:00",
   "items": [
+    {
+      "name": "concord-net/FlClash",
+      "cn_name": "Fclash客户端",
+      "tag": "v0.9.6",
+      "published_at": "2026-12-15T10:39:25Z",
+      "prerelease": false,
+      "url": "https://github.com/concord-net/FlClash/releases/tag/v0.9.6",
+      "repo_url": "https://github.com/concord-net/FlClash",
+      "body": "FlClash now runs on Concord, a proxy core written in Rust, in place of the Go Clash.Meta core. It reads your existing Clash profiles and, in published benchmarks against mihomo and sing-box, uses about 31% less CPU and 56% less memory for the same traffic ([how it is measured](https://github.com/concord-net/concord/blob/main/docs/performance.md)). A node or option Concord does not support is set aside with a warning instead of failing the whole profile ([compatibility](https://github.com/concord-net/concord/blob/main/docs/compatibility.md)).\r\n\r\n<!-- flclash:changelog:begin -->\r\n### Breaking Changes\r\n- **core** The Go core is gone. Profiles that use the relay group (use dialer-proxy instead), Shadowsocks ciphers only sing-shadowsocks2 has, or a smart group's LightGBM options load with a warning, and those items are skipped\r\n- **core** External dashboards can no longer restart or upgrade the core: /restart and /upgrade are not served\r\n\r\n### Features\r\n- **core** FlClash now runs on the Concord core, with smart groups, faster rule loading and a built-in Rust TUN stack on every platform\r\n- **tailscale** Join a tailnet from the app, see its status, and pick an upstream for each profile\r\n- **mitm** Import Surge, Loon and Quantumult X modules to rewrite and script HTTPS traffic\r\n- **requests** Inspect each request's route and timeline, and filter captured traffic on desktop\r\n- **usage** Traffic statistics show totals and rank apps, domains and nodes by day, week or month, with the proxy share on a ring\r\n- **proxies** Search large proxy groups, and delay results appear as they arrive\r\n- **profiles** Import editable configuration templates, and subscription updates no longer overwrite unsaved changes\r\n- **dashboard** The dashboard shows outbound quality, memory history and a simpler traffic usage card\r\n- **ui** Refreshed navigation, icons, text selection and accessibility\r\n\r\n### Bug Fixes\r\n- **android** The VPN starts and restarts in step with your settings and app selection\r\n- **desktop** The desktop service starts, stops and answers the tray more reliably\r\n\r\n<!-- flclash:changelog:end -->\r\n\r\n<!-- flclash:changelog:json\r\n{\"schemaVersion\":2,\"versions\":[{\"version\":\"0.9.6\",\"tag\":\"v0.9.6\",\"date\":\"2026-12-15\",\"prerelease\":false,\"groups\":[{\"type\":\"breaking\",\"entries\":[{\"id\":\"5e1d1d5\",\"scope\":\"core\",\"text\":\"The Go core is gone. Profiles that use the relay group (use dialer-proxy instead), Shadowsocks ciphers only sing-shadowsocks2 has, or a smart group's LightGBM options load with a warning, and those items are skipped\"},{\"id\":\"5e1d1d5\",\"scope\":\"core\",\"text\":\"External dashboards can no longer restart or upgrade the core: /restart and /upgrade are not served\"}]},{\"type\":\"feat\",\"entries\":[{\"id\":\"5e1d1d5\",\"scope\":\"core\",\"text\":\"FlClash now runs on the Concord core, with smart groups, faster rule loading and a built-in Rust TUN stack on every platform\"},{\"id\":\"503bd17\",\"scope\":\"tailscale\",\"text\":\"Join a tailnet from the app, see its status, and pick an upstream for each profile\",\"merges\":[\"8e74096\"]},{\"id\":\"6542230\",\"scope\":\"mitm\",\"text\":\"Import Surge, Loon and Quantumult X modules to rewrite and script HTTPS traffic\"},{\"id\":\"11a3170\",\"scope\":\"requests\",\"text\":\"Inspect each request's route and timeline, and filter captured traffic on desktop\",\"merges\":[\"6a35ac0\"]},{\"id\":\"58bf395\",\"scope\":\"usage\",\"text\":\"Traffic statistics show totals and rank apps, domains and nodes by day, week or month, with the proxy share on a ring\",\"merges\":[\"2cc4f11\"]},{\"id\":\"bf11949\",\"scope\":\"proxies\",\"text\":\"Search large proxy groups, and delay results appear as they arrive\",\"merges\":[\"8cd5c45\"]},{\"id\":\"7e648b0\",\"scope\":\"profiles\",\"text\":\"Import editable configuration templates, and subscription updates no longer overwrite unsaved changes\"},{\"id\":\"c7b2777\",\"scope\":\"dashboard\",\"text\":\"The dashboard shows outbound quality, memory history and a simpler traffic usage card\",\"merges\":[\"4cd3f6c\",\"6abb849\"]},{\"id\":\"0fd5a45\",\"scope\":\"ui\",\"text\":\"Refreshed navigation, icons, text selection and accessibility\"}]},{\"type\":\"fix\",\"entries\":[{\"id\":\"474c59c\",\"scope\":\"android\",\"text\":\"The VPN starts and restarts in step with your settings and app selection\"},{\"id\":\"e64db21\",\"scope\":\"desktop\",\"text\":\"The desktop service starts, stops and answers the tray more reliably\"}]}]}]}\r\n-->\r\n<div align=center>\r\n\r\n[![Release Downloads](https://img.shields.io/github/downloads/concord-net/FlClash/v0.9.6/total?style=flat-square&logo=github)](https://img.shields.io/github/downloads/concord-net/FlClash/v0.9.6/)\r\n\r\n</div>\r\n\r\n**Download based on your OS:**\r\n\r\n<div align=left>\r\n<table>\r\n    <thead align=left>\r\n        <tr>\r\n            <th>OS</th>\r\n            <th>Download</th>\r\n        </tr>\r\n    </thead>\r\n    <tbody align=left>\r\n        <tr>\r\n        <td>Android</td>\r\n            <td>\r\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-android-arm64.apk\"><img src=\"https://img.shields.io/badge/APK-ARMv8-168039.svg?logo=android\"></a><br>\r\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-android-armv7.apk\"><img src=\"https://img.shields.io/badge/APK-ARMv7-45bf55.svg?logo=android\"></a><br>\r\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-android-amd64.apk\"><img src=\"https://img.shields.io/badge/APK-x64-96ed89.svg?logo=android\"></a>\r\n            </td>\r\n        </tr>\r\n        <tr>\r\n            <td>Windows</td>\r\n            <td>\r\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-windows-amd64-setup.exe\"><img src=\"https://img.shields.io/badge/Setup-x64-2d7d9a.svg?logo=windows\"></a><br>\r\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-windows-amd64-portable.zip\"><img src=\"https://img.shields.io/badge/Portable-x64-67b7d1.svg?logo=windows\"></a><br>\r\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-windows-arm64-setup.exe\"><img src=\"https://img.shields.io/badge/Setup-ARM64-2d7d9a.svg?logo=windows\"></a><br>\r\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-windows-arm64-portable.zip\"><img src=\"https://img.shields.io/badge/Portable-ARM64-67b7d1.svg?logo=windows\"></a>\r\n            </td>\r\n        </tr>\r\n        <tr>\r\n            <td>macOS</td>\r\n            <td>\r\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-macos-arm64.dmg\"><img src=\"https://img.shields.io/badge/DMG-Apple%20Silicon-%23000000.svg?logo=apple\"></a><br>\r\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-macos-amd64.dmg\"><img src=\"https://img.shields.io/badge/DMG-Intel%20X64-%2300A9E0.svg?logo=apple\"></a><br>\r\n            </td>\r\n        </tr>\r\n        <tr>\r\n            <td>Linux</td>\r\n            <td>\r\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-linux-amd64.AppImage\"><img src=\"https://img.shields.io/badge/AppImage-x64-f84e29.svg?logo=linux\"> </a><br>\r\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-linux-amd64.deb\"><img src=\"https://img.shields.io/badge/DebPackage-x64-FF9966.svg?logo=debian\"> </a><br>\r\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-linux-amd64.rpm\"><img src=\"https://img.shields.io/badge/RpmPackage-x64-F1B42F.svg?logo=redhat\"> </a><br>\r\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-linux-arm64.AppImage\"><img src=\"https://img.shields.io/badge/AppImage-ARM64-f84e29.svg?logo=linux\"> </a><br>\r\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-linux-arm64.deb\"><img src=\"https://img.shields.io/badge/DebPackage-ARM64-FF9966.svg?logo=debian\"> </a><br>\r\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-linux-arm64.rpm\"><img src=\"https://img.shields.io/badge/RpmPackage-ARM64-F1B42F.svg?logo=redhat\"> </a>\r\n            </td>\r\n        </tr>\r\n    </tbody>\r\n</table>\r\n\r\n\r\n</div>\r\n\r\n<div dir=\"ltr\">\r\n\r\n**List of all changes:** [ChangeLog](https://github.com/concord-net/FlClash/blob/main/CHANGELOG.md)\r\n\r\n</div>\r\n"
+    },
     {
       "name": "SubtitleEdit/subtitleedit",
       "cn_name": "SubtitleEdit 字幕编辑器",
@@ -30,16 +40,6 @@
       "url": "https://github.com/xinggaoya/sing-box-windows/releases/tag/v2.6.2",
       "repo_url": "https://github.com/xinggaoya/sing-box-windows",
       "body": "## [v2.6.2] - 2026-12-15\n\n### 🐛 修复\n\n- **桌面端（Windows）程序运行在托盘时双击桌面图标打开窗口卡死、托盘也无响应**：轻量模式下主窗口已销毁，第二次启动经 single-instance 插件的 `WM_COPYDATA` 回调在主线程同步重建窗口时，WebView2 创建卡死在跨进程 `SendMessage` 处理栈的嵌套消息泵上。现在 single-instance 回调只把恢复窗口投递到事件循环任务队列并立即返回，窗口由事件循环正常重建或唤起。"
-    },
-    {
-      "name": "concord-net/FlClash",
-      "cn_name": "Fclash客户端",
-      "tag": "v0.9.6-pre.4",
-      "published_at": "2026-12-14T11:58:50Z",
-      "prerelease": true,
-      "url": "https://github.com/concord-net/FlClash/releases/tag/v0.9.6-pre.4",
-      "repo_url": "https://github.com/concord-net/FlClash",
-      "body": "<!-- flclash:changelog:begin -->\n### Features\n- **concord** Delay tests report a timeout when dialing fails at the deadline\n- **dashboard** Explore outbound quality and memory history on the dashboard\n- **ui** Refresh navigation, icons, text selection and accessibility\n- **profiles** Import editable templates and protect unsaved profile changes\n- **proxies** Search large groups and see delay results as they arrive\n- **usage** Explore traffic totals and rankings by time period\n- **requests** Inspect routes and filter captured requests on desktop\n- **mitm** Import Surge, Loon and Quantumult X modules\n- **tailscale** Join a tailnet and choose an upstream per profile\n- **core** Run on Concord with smart groups and faster rule loading\n\n### Bug Fixes\n- **desktop** Improve desktop service startup, shutdown and tray controls\n- **android** Keep VPN startup and restarts in sync with settings\n\n<!-- flclash:changelog:end -->\n\n<!-- flclash:changelog:json\n{\"schemaVersion\":2,\"versions\":[{\"version\":\"0.9.6\",\"tag\":\"v0.9.6\",\"date\":\"2026-12-14\",\"prerelease\":true,\"groups\":[{\"type\":\"feat\",\"entries\":[{\"id\":\"8cd5c45\",\"scope\":\"concord\",\"text\":\"Delay tests report a timeout when dialing fails at the deadline\"},{\"id\":\"c7b2777\",\"scope\":\"dashboard\",\"text\":\"Explore outbound quality and memory history on the dashboard\"},{\"id\":\"0fd5a45\",\"scope\":\"ui\",\"text\":\"Refresh navigation, icons, text selection and accessibility\"},{\"id\":\"7e648b0\",\"scope\":\"profiles\",\"text\":\"Import editable templates and protect unsaved profile changes\"},{\"id\":\"bf11949\",\"scope\":\"proxies\",\"text\":\"Search large groups and see delay results as they arrive\"},{\"id\":\"58bf395\",\"scope\":\"usage\",\"text\":\"Explore traffic totals and rankings by time period\"},{\"id\":\"11a3170\",\"scope\":\"requests\",\"text\":\"Inspect routes and filter captured requests on desktop\"},{\"id\":\"6542230\",\"scope\":\"mitm\",\"text\":\"Import Surge, Loon and Quantumult X modules\"},{\"id\":\"503bd17\",\"scope\":\"tailscale\",\"text\":\"Join a tailnet and choose an upstream per profile\"},{\"id\":\"5e1d1d5\",\"scope\":\"core\",\"text\":\"Run on Concord with smart groups and faster rule loading\"}]},{\"type\":\"fix\",\"entries\":[{\"id\":\"e64db21\",\"scope\":\"desktop\",\"text\":\"Improve desktop service startup, shutdown and tray controls\"},{\"id\":\"474c59c\",\"scope\":\"android\",\"text\":\"Keep VPN startup and restarts in sync with settings\"}]}]}]}\n-->\n<div align=center>\n\n[![Release Downloads](https://img.shields.io/github/downloads/concord-net/FlClash/v0.9.6-pre.4/total?style=flat-square&logo=github)](https://img.shields.io/github/downloads/concord-net/FlClash/v0.9.6-pre.4/)\n\n</div>\n\n**Download based on your OS:**\n\n<div align=left>\n<table>\n    <thead align=left>\n        <tr>\n            <th>OS</th>\n            <th>Download</th>\n        </tr>\n    </thead>\n    <tbody align=left>\n        <tr>\n        <td>Android</td>\n            <td>\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6-pre.4/FlClash-0.9.6-pre.4-android-arm64.apk\"><img src=\"https://img.shields.io/badge/APK-ARMv8-168039.svg?logo=android\"></a><br>\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6-pre.4/FlClash-0.9.6-pre.4-android-armv7.apk\"><img src=\"https://img.shields.io/badge/APK-ARMv7-45bf55.svg?logo=android\"></a><br>\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6-pre.4/FlClash-0.9.6-pre.4-android-amd64.apk\"><img src=\"https://img.shields.io/badge/APK-x64-96ed89.svg?logo=android\"></a>\n            </td>\n        </tr>\n        <tr>\n            <td>Windows</td>\n            <td>\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6-pre.4/FlClash-0.9.6-pre.4-windows-amd64-setup.exe\"><img src=\"https://img.shields.io/badge/Setup-x64-2d7d9a.svg?logo=windows\"></a><br>\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6-pre.4/FlClash-0.9.6-pre.4-windows-amd64-portable.zip\"><img src=\"https://img.shields.io/badge/Portable-x64-67b7d1.svg?logo=windows\"></a><br>\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6-pre.4/FlClash-0.9.6-pre.4-windows-arm64-setup.exe\"><img src=\"https://img.shields.io/badge/Setup-ARM64-2d7d9a.svg?logo=windows\"></a><br>\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6-pre.4/FlClash-0.9.6-pre.4-windows-arm64-portable.zip\"><img src=\"https://img.shields.io/badge/Portable-ARM64-67b7d1.svg?logo=windows\"></a>\n            </td>\n        </tr>\n        <tr>\n            <td>macOS</td>\n            <td>\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6-pre.4/FlClash-0.9.6-pre.4-macos-arm64.dmg\"><img src=\"https://img.shields.io/badge/DMG-Apple%20Silicon-%23000000.svg?logo=apple\"></a><br>\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6-pre.4/FlClash-0.9.6-pre.4-macos-amd64.dmg\"><img src=\"https://img.shields.io/badge/DMG-Intel%20X64-%2300A9E0.svg?logo=apple\"></a><br>\n            </td>\n        </tr>\n        <tr>\n            <td>Linux</td>\n            <td>\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6-pre.4/FlClash-0.9.6-pre.4-linux-amd64.AppImage\"><img src=\"https://img.shields.io/badge/AppImage-x64-f84e29.svg?logo=linux\"> </a><br>\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6-pre.4/FlClash-0.9.6-pre.4-linux-amd64.deb\"><img src=\"https://img.shields.io/badge/DebPackage-x64-FF9966.svg?logo=debian\"> </a><br>\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6-pre.4/FlClash-0.9.6-pre.4-linux-amd64.rpm\"><img src=\"https://img.shields.io/badge/RpmPackage-x64-F1B42F.svg?logo=redhat\"> </a><br>\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6-pre.4/FlClash-0.9.6-pre.4-linux-arm64.AppImage\"><img src=\"https://img.shields.io/badge/AppImage-ARM64-f84e29.svg?logo=linux\"> </a><br>\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6-pre.4/FlClash-0.9.6-pre.4-linux-arm64.deb\"><img src=\"https://img.shields.io/badge/DebPackage-ARM64-FF9966.svg?logo=debian\"> </a><br>\n                <a href=\"https://github.com/concord-net/FlClash/releases/download/v0.9.6-pre.4/FlClash-0.9.6-pre.4-linux-arm64.rpm\"><img src=\"https://img.shields.io/badge/RpmPackage-ARM64-F1B42F.svg?logo=redhat\"> </a>\n            </td>\n        </tr>\n    </tbody>\n</table>\n\n\n</div>\n\n<div dir=\"ltr\">\n\n**List of all changes:** [ChangeLog](https://github.com/concord-net/FlClash/blob/main/CHANGELOG.md)\n\n</div>"
     },
     {
       "name": "ggml-org/whisper.cpp",
@@ -93,6 +93,14 @@
     }
   ],
   "push_log": [
+    {
+      "at": "2026-12-15T11:01:10.227743+00:00",
+      "kind": "版本",
+      "source": "自动",
+      "detail": "concord-net/FlClash v0.9.6-pre.4→v0.9.6",
+      "wechat": "success",
+      "qq": "success"
+    },
     {
       "at": "2026-12-15T10:01:15.214141+00:00",
       "kind": "版本",
@@ -527,6 +535,24 @@
     }
   ],
   "run_log": [
+    {
+      "at": "2026-12-15T11:01:10.227781+00:00",
+      "source": "自动",
+      "kind": "检查",
+      "result": "检查 9 个仓库，1 个新版本",
+      "ok": true,
+      "repos": [
+        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
+        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
+        "xinggaoya/sing-box-windows 无新版本（v2.6.2）",
+        "Huanshere/VideoLingo 无新版本（v3.2.0）",
+        "SubtitleEdit/subtitleedit 无新版本（v5.5.0-rc6）",
+        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
+        "index-tts/index-tts 无新版本（v2.5.0）",
+        "CrazyFigure/NoteBoard 无新版本（v0.9.9）",
+        "concord-net/FlClash v0.9.6-pre.4 → v0.9.6"
+      ]
+    },
     {
       "at": "2026-12-15T10:01:17.943930+00:00",
       "source": "自动",
@@ -1789,24 +1815,6 @@
     },
     {
       "at": "2026-12-12T12:01:09.213310+00:00",
-      "source": "自动",
-      "kind": "检查",
-      "result": "检查 9 个仓库，0 个新版本",
-      "ok": true,
-      "repos": [
-        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
-        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
-        "xinggaoya/sing-box-windows 无新版本（v2.5.0）",
-        "Huanshere/VideoLingo 无新版本（v3.2.0）",
-        "SubtitleEdit/subtitleedit 无新版本（v5.5.0-rc3）",
-        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
-        "index-tts/index-tts 无新版本（v2.5.0）",
-        "CrazyFigure/NoteBoard 无新版本（v0.9.8）",
-        "concord-net/FlClash 无新版本（v0.9.6-pre.3+1）"
-      ]
-    },
-    {
-      "at": "2026-12-12T11:01:05.882002+00:00",
       "source": "自动",
       "kind": "检查",
       "result": "检查 9 个仓库，0 个新版本",
