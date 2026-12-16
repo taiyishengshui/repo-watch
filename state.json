@@ -14,10 +14,10 @@
     "published_at": "2026-09-27T14:51:35Z"
   },
   "xinggaoya/sing-box-windows": {
-    "tag": "v2.6.2",
-    "name": "[Pre-release] v2.6.2",
-    "url": "https://github.com/xinggaoya/sing-box-windows/releases/tag/v2.6.2",
-    "published_at": "2026-12-15T02:02:57Z",
+    "tag": "v2.6.3",
+    "name": "[Pre-release] v2.6.3",
+    "url": "https://github.com/xinggaoya/sing-box-windows/releases/tag/v2.6.3",
+    "published_at": "2026-12-16T01:36:59Z",
     "cn_name": "sing-box Windows 客户端"
   },
   "Huanshere/VideoLingo": {
@@ -42,8 +42,16 @@
     "published_at": "2026-11-23T17:51:11Z"
   },
   "_last_manual_at": "2026-11-30T08:57:32.832917+00:00",
-  "_last_auto_at": "2026-12-16T01:01:02.822275+00:00",
+  "_last_auto_at": "2026-12-16T02:01:07.077343+00:00",
   "_push_log": [
+    {
+      "at": "2026-12-16T02:01:03.911215+00:00",
+      "kind": "版本",
+      "source": "自动",
+      "detail": "xinggaoya/sing-box-windows v2.6.2→v2.6.3",
+      "wechat": "success",
+      "qq": "success"
+    },
     {
       "at": "2026-12-15T11:01:10.227743+00:00",
       "kind": "版本",
@@ -486,6 +494,24 @@
     }
   ],
   "_run_log": [
+    {
+      "at": "2026-12-16T02:01:07.077304+00:00",
+      "source": "自动",
+      "kind": "检查",
+      "result": "检查 9 个仓库，1 个新版本",
+      "ok": true,
+      "repos": [
+        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
+        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
+        "xinggaoya/sing-box-windows v2.6.2 → v2.6.3",
+        "Huanshere/VideoLingo 无新版本（v3.2.0）",
+        "SubtitleEdit/subtitleedit 无新版本（v5.5.0-rc6）",
+        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
+        "index-tts/index-tts 无新版本（v2.5.0）",
+        "CrazyFigure/NoteBoard 无新版本（v0.9.9）",
+        "concord-net/FlClash 无新版本（v0.9.6）"
+      ]
+    },
     {
       "at": "2026-12-16T01:01:02.822250+00:00",
       "source": "自动",
@@ -1748,24 +1774,6 @@
     },
     {
       "at": "2026-12-13T03:01:03.919987+00:00",
-      "source": "自动",
-      "kind": "检查",
-      "result": "检查 9 个仓库，0 个新版本",
-      "ok": true,
-      "repos": [
-        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
-        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
-        "xinggaoya/sing-box-windows 无新版本（v2.5.0）",
-        "Huanshere/VideoLingo 无新版本（v3.2.0）",
-        "SubtitleEdit/subtitleedit 无新版本（v5.5.0-rc3）",
-        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
-        "index-tts/index-tts 无新版本（v2.5.0）",
-        "CrazyFigure/NoteBoard 无新版本（v0.9.8）",
-        "concord-net/FlClash 无新版本（v0.9.6-pre.3+1）"
-      ]
-    },
-    {
-      "at": "2026-12-13T02:01:05.384293+00:00",
       "source": "自动",
       "kind": "检查",
       "result": "检查 9 个仓库，0 个新版本",

@@ -1,6 +1,16 @@
 {
-  "updated_at": "2026-12-16T01:01:07.999292+00:00",
+  "updated_at": "2026-12-16T02:01:12.021406+00:00",
   "items": [
+    {
+      "name": "xinggaoya/sing-box-windows",
+      "cn_name": "sing-box Windows 客户端",
+      "tag": "v2.6.3",
+      "published_at": "2026-12-16T01:36:59Z",
+      "prerelease": true,
+      "url": "https://github.com/xinggaoya/sing-box-windows/releases/tag/v2.6.3",
+      "repo_url": "https://github.com/xinggaoya/sing-box-windows",
+      "body": "## [v2.6.3] - 2026-12-16\n\n### 🐛 修复\n\n- **设置页「开机自启」开关点击后提示保存失败**：桌面能力配置 `capabilities/desktop.json` 在插件权限搬迁后缺少 `windows` 作用域。Tauri 2.13 的 ACL 不会把未声明 `windows` / `webviews` 的 capability 应用到任何窗口，导致 `autostart` 插件的 `is_enabled` / `enable` / `disable` 命令全部被拒绝（启动同步静默失败、手动开关弹「保存失败」）。已为主窗口补上作用域，并为安卓 capability 一并补齐；新增守护测试，要求每个 capability 显式绑定窗口或 webview。"
+    },
     {
       "name": "concord-net/FlClash",
       "cn_name": "Fclash客户端",
@@ -30,16 +40,6 @@
       "url": "https://github.com/CrazyFigure/NoteBoard/releases/tag/v0.9.9",
       "repo_url": "https://github.com/CrazyFigure/NoteBoard",
       "body": "新增：\r\n\r\n⌨️ 支持使用快捷键切换标签页（Ctrl + ← / →）及跨文件回退/前进光标位置（Ctrl + Alt + ← / →），并在设置「快捷键一览」中为各方向提供独立开关（关闭后交还编辑器原按键行为）。\r\n\r\n修复：\r\n\r\n📝 修复 Markdown 编辑器左下角悬浮模式切换按钮遮挡正文的问题：靠近正文或操作时自动避让隐藏并预留底部滚动余量，同时支持在编辑器设置中关闭该悬浮按钮（仍可通过状态栏切换）。\r\n"
-    },
-    {
-      "name": "xinggaoya/sing-box-windows",
-      "cn_name": "sing-box Windows 客户端",
-      "tag": "v2.6.2",
-      "published_at": "2026-12-15T02:02:57Z",
-      "prerelease": true,
-      "url": "https://github.com/xinggaoya/sing-box-windows/releases/tag/v2.6.2",
-      "repo_url": "https://github.com/xinggaoya/sing-box-windows",
-      "body": "## [v2.6.2] - 2026-12-15\n\n### 🐛 修复\n\n- **桌面端（Windows）程序运行在托盘时双击桌面图标打开窗口卡死、托盘也无响应**：轻量模式下主窗口已销毁，第二次启动经 single-instance 插件的 `WM_COPYDATA` 回调在主线程同步重建窗口时，WebView2 创建卡死在跨进程 `SendMessage` 处理栈的嵌套消息泵上。现在 single-instance 回调只把恢复窗口投递到事件循环任务队列并立即返回，窗口由事件循环正常重建或唤起。"
     },
     {
       "name": "ggml-org/whisper.cpp",
@@ -93,6 +93,14 @@
     }
   ],
   "push_log": [
+    {
+      "at": "2026-12-16T02:01:03.911215+00:00",
+      "kind": "版本",
+      "source": "自动",
+      "detail": "xinggaoya/sing-box-windows v2.6.2→v2.6.3",
+      "wechat": "success",
+      "qq": "success"
+    },
     {
       "at": "2026-12-15T11:01:10.227743+00:00",
       "kind": "版本",
@@ -535,6 +543,24 @@
     }
   ],
   "run_log": [
+    {
+      "at": "2026-12-16T02:01:07.077304+00:00",
+      "source": "自动",
+      "kind": "检查",
+      "result": "检查 9 个仓库，1 个新版本",
+      "ok": true,
+      "repos": [
+        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
+        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
+        "xinggaoya/sing-box-windows v2.6.2 → v2.6.3",
+        "Huanshere/VideoLingo 无新版本（v3.2.0）",
+        "SubtitleEdit/subtitleedit 无新版本（v5.5.0-rc6）",
+        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
+        "index-tts/index-tts 无新版本（v2.5.0）",
+        "CrazyFigure/NoteBoard 无新版本（v0.9.9）",
+        "concord-net/FlClash 无新版本（v0.9.6）"
+      ]
+    },
     {
       "at": "2026-12-16T01:01:02.822250+00:00",
       "source": "自动",
@@ -1797,24 +1823,6 @@
     },
     {
       "at": "2026-12-13T03:01:03.919987+00:00",
-      "source": "自动",
-      "kind": "检查",
-      "result": "检查 9 个仓库，0 个新版本",
-      "ok": true,
-      "repos": [
-        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
-        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
-        "xinggaoya/sing-box-windows 无新版本（v2.5.0）",
-        "Huanshere/VideoLingo 无新版本（v3.2.0）",
-        "SubtitleEdit/subtitleedit 无新版本（v5.5.0-rc3）",
-        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
-        "index-tts/index-tts 无新版本（v2.5.0）",
-        "CrazyFigure/NoteBoard 无新版本（v0.9.8）",
-        "concord-net/FlClash 无新版本（v0.9.6-pre.3+1）"
-      ]
-    },
-    {
-      "at": "2026-12-13T02:01:05.384293+00:00",
       "source": "自动",
       "kind": "检查",
       "result": "检查 9 个仓库，0 个新版本",
