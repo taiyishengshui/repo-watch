@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-16T11:01:08.160742+00:00",
+  "updated_at": "2026-12-16T12:01:18.854184+00:00",
   "items": [
     {
       "name": "dsh-tauri/deepseek-harness-desktop",
       "cn_name": "",
-      "tag": "v0.38.0",
-      "published_at": "2026-12-16T07:08:21Z",
+      "tag": "v0.38.1",
+      "published_at": "2026-12-16T11:08:28Z",
       "prerelease": false,
-      "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/tag/v0.38.0",
+      "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/tag/v0.38.1",
       "repo_url": "https://github.com/dsh-tauri/deepseek-harness-desktop",
-      "body": "### &nbsp;&nbsp;&nbsp;🚀 Features\n\n- **desktop**:\n  - Show DS Harness Remote devices in machine switcher &nbsp;-&nbsp; by @hairyfbot [<samp>(3364e)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/3364eb14)\n  - 在独立窗口打开 Remote 设备并保留原会话 &nbsp;-&nbsp; by @hairyfbot [<samp>(77765)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/777659ae)\n  - 统一路径复制组件并优化设置页交互 &nbsp;-&nbsp; by @hairyf [<samp>(67b94)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/67b94f29)\n  - Replace DSH Ops preset with DSH Niubash &nbsp;-&nbsp; by @hairyf [<samp>(0d0ac)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/0d0ac5c6)\n  - 移除 dsh-market 预设并启用官方插件市场 &nbsp;-&nbsp; by @hairyfbot [<samp>(19451)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/19451c7b)\n- **extension**:\n  - Support skill and repository bulk management &nbsp;-&nbsp; by @hairyf [<samp>(73e20)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/73e2079b)\n- **skills**:\n  - Add isolated Electron verification and screenshot workflow &nbsp;-&nbsp; by @hairyf [<samp>(24487)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/244875d4)\n\n### &nbsp;&nbsp;&nbsp;🐞 Bug Fixes\n\n- Update skills-lock.json to version 2 and add missing computed hashes &nbsp;-&nbsp; by @hairyf [<samp>(2eeb4)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/2eeb4040)\n- **ci**:\n  - Remove the blank line blocking the unit test lint step &nbsp;-&nbsp; by @hairyfbot [<samp>(322aa)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/322aabc6)\n- **desktop**:\n  - Keep remote sessions open on account refresh errors &nbsp;-&nbsp; by @hairyfbot [<samp>(562c4)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/562c4e98)\n  - List Remote devices below local and show their online status &nbsp;-&nbsp; by @hairyfbot [<samp>(89b20)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/89b20cf9)\n  - Show the startup loader and sync the selected Remote view theme &nbsp;-&nbsp; by @hairyfbot [<samp>(a0e59)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/a0e59500)\n  - Refresh Remote device labels in place and wait for initial theme &nbsp;-&nbsp; by @hairyfbot [<samp>(ddb37)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/ddb37070)\n  - Sync theme changes made while a Remote page loads &nbsp;-&nbsp; by @hairyfbot [<samp>(74a35)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/74a35432)\n  - Use Globe for Remote devices and the active machine &nbsp;-&nbsp; by @hairyfbot [<samp>(10424)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/10424561)\n  - Simplify internal plugin startup progress &nbsp;-&nbsp; by @hairyfbot [<samp>(96bcd)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/96bcd9db)\n  - Keep loading progress in English without locale overrides &nbsp;-&nbsp; by @hairyfbot [<samp>(8a2d6)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/8a2d6e21)\n  - Switch devices through the authenticated Remote plugin &nbsp;-&nbsp; by @hairyfbot [<samp>(8cb3a)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/8cb3aca9)\n  - Show plugin version mismatches on the startup error page &nbsp;-&nbsp; by @hairyfbot [<samp>(095d2)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/095d2be9)\n  - Route startup failures to plugin recovery and offer compatible upgrades &nbsp;-&nbsp; by @hairyfbot [<samp>(8653b)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/8653b508)\n  - Show Loading core on the core settings page &nbsp;-&nbsp; by @hairyfbot [<samp>(29e54)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/29e54121)\n  - 在独立全屏窗口恢复当前会话的右侧栏标签 &nbsp;-&nbsp; by @hairyfbot [<samp>(cf9c6)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/cf9c68ff)\n  - 仅在原生壳层识别 Remote 独立窗口 &nbsp;-&nbsp; by @hairyfbot [<samp>(4f445)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/4f4457c3)\n  - 为窗口 URL 读取错误补上命令错误码 &nbsp;-&nbsp; by @hairyfbot [<samp>(e7ac9)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/e7ac95b0)\n  - 默认安装插件时选择内核兼容版本 &nbsp;-&nbsp; by @hairyfbot [<samp>(f7c5a)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/f7c5a2e1)\n  - Keep remote new-window action keyboard accessible &nbsp;-&nbsp; by @hairyf [<samp>(0856e)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/0856efd1)\n  - 让兼容版本解析响应取消并与内核快照一致 &nbsp;-&nbsp; by @hairyfbot [<samp>(6a83e)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/6a83ea63)\n  - Allow device switching while device windows are open &nbsp;-&nbsp; by @hairyf [<samp>(a2a18)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/a2a18e23)\n  - 核心切换后重试失败的插件版本解析 &nbsp;-&nbsp; by @hairyfbot [<samp>(99ceb)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/99ceb8fc)\n  - 修复 npm shim 定位并收拢 Node/npm/pnpm 工具链接管 &nbsp;-&nbsp; by @hairyf [<samp>(8a43d)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/8a43dfb8)\n  - 修正 Linux 下工具链测试与 pnpm shim 断言 &nbsp;-&nbsp; by @hairyf [<samp>(7cf70)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/7cf70728)\n  - 重设计环境页工具链接管布局 &nbsp;-&nbsp; by @hairyf [<samp>(c7e65)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/c7e65424)\n  - 环境页改为平铺分隔行布局 &nbsp;-&nbsp; by @hairyf [<samp>(ee7f2)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/ee7f2f4a)\n  - 对齐环境页信息图标并统一行间距 &nbsp;-&nbsp; by @hairyf [<samp>(5bc48)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/5bc48605)\n  - Preserve English loading labels across locales &nbsp;-&nbsp; by @hairyf [<samp>(0ac34)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/0ac347f9)\n  - 修复工具链集成与 shim 所有权首轮评审问题 &nbsp;-&nbsp; by @hairyf [<samp>(6335d)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/6335d4f2)\n  - Limit startup splash to Remote device windows &nbsp;-&nbsp; by @hairyf [<samp>(1bf0a)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/1bf0a924)\n  - 修复第 2 轮评审的设置回滚与 shim 细节 &nbsp;-&nbsp; by @hairyf [<samp>(21f29)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/21f29da8)\n  - 修复第 3 轮评审的 shim 与 rc 归属问题 &nbsp;-&nbsp; by @hairyf [<samp>(949ca)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/949caf28)\n  - 移除启动时的独立 Node Runtime 下载 &nbsp;-&nbsp; by @hairyf [<samp>(421f9)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/421f9a6d)\n  - 本地环境识别兼容的用户 Node/npm &nbsp;-&nbsp; by @hairyf [<samp>(7738a)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/7738a9ce)\n  - Tighten config settings layout and loading labels &nbsp;-&nbsp; by @hairyf [<samp>(c7916)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/c7916338)\n  - Tighten path hover and show repository descriptions &nbsp;-&nbsp; by @hairyf [<samp>(e0e7c)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/e0e7c3ae)\n  - Preserve DSH Market preset and repair plugin installs &nbsp;-&nbsp; by @hairyf [<samp>(0aab4)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/0aab4b03)\n  - Defer core format switch until version selection &nbsp;-&nbsp; by @hairyf [<samp>(ac718)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/ac718724)\n- **extension**:\n  - Restore compact skill card layout and link actions &nbsp;-&nbsp; by @hairyf [<samp>(9bd84)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/9bd8456f)\n  - Use background selection and share PathValue &nbsp;-&nbsp; by @hairyf [<samp>(5f500)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/5f500512)\n  - Unify card typography and mark selected items &nbsp;-&nbsp; by @hairyf [<samp>(38976)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/38976f13)\n- **plugin**:\n  - Deselect disabled bundles and reconcile legacy state &nbsp;-&nbsp; by @hairyfbot [<samp>(e51e2)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/e51e2da0)\n  - Preserve user patch inserts and effective disable state &nbsp;-&nbsp; by @hairyfbot [<samp>(1ba10)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/1ba1009d)\n  - Separate entry disable state and lock reconciliation &nbsp;-&nbsp; by @hairyfbot [<samp>(be527)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/be527b1b)\n  - Hold process lock while reconciling bundles &nbsp;-&nbsp; by @hairyfbot [<samp>(88e88)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/88e882c0)\n- **sidebar**:\n  - Keep desktop plugin settings accessible without a menu &nbsp;-&nbsp; by @hairyfbot [<samp>(bf195)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/bf195107)\n  - Diagnose plugin load state and recover selected plugins &nbsp;-&nbsp; by @hairyfbot [<samp>(e24da)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/e24da0d7)\n- **skills**:\n  - Show source tags only for bundled skills &nbsp;-&nbsp; by @hairyfbot [<samp>(54f76)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/54f76245)\n  - Isolate Electron verification paths and ports on Windows &nbsp;-&nbsp; by @hairyf [<samp>(34b1b)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/34b1b9a2)\n  - Reuse shared Electron download cache &nbsp;-&nbsp; by @hairyf [<samp>(11834)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/11834039)\n\n##### &nbsp;&nbsp;&nbsp;&nbsp;[View changes on GitHub](https://github.com/dsh-tauri/deepseek-harness-desktop/compare/v0.37.3...v0.38.0)\n\n### 📦 Artifacts\n- **macOS (Apple Silicon)**: 下载 `aarch64.dmg`\n- **macOS (Intel)**: 下载 `x64.dmg`\n- **Windows (x64)**: 下载 `_x64-setup.exe`\n- **Windows (ARM64)**: 下载 `_arm64-setup.exe`\n- **Linux (x64)**: 下载 `.AppImage` 或 `.deb`（基于 Ubuntu 22.04 构建）\n- **Linux (ARM64)**: 下载 `aarch64.AppImage` 或 `arm64.deb`（基于 Ubuntu 22.04 构建，GLIBC 符号上限 2.35）\n- **Linux (x64, UOS 20 / Debian 10)**: 下载 `_amd64-glibc228.deb`（glibc 2.28 兼容构建，仅 x64）\n\n> 文件名带 `_Bundle` 后缀的是**离线捆绑包**：安装包里已内置 npm、pnpm 与打包好的\n> dsh 内核（Node 由应用自带的 Electron 运行时提供），首次启动无需联网即可直接运行。不带该后缀的是常规安装包，\n> 首次启动时按需下载运行时依赖。\n\n> `_amd64-glibc228.deb` 面向统信 UOS 20 / Debian 10（glibc 2.28、OpenSSL 1.1）：\n> 只按 glibc 2.28 基线重编桌面壳，Electron 运行时与前端资源同常规安装包。\n> 该构建关闭了应用内自动更新，升级时请重新下载同名兼容包。\n"
+      "body": "### &nbsp;&nbsp;&nbsp;🐞 Bug Fixes\n\n- **desktop**:\n  - Format download log names and drop startup log border &nbsp;-&nbsp; by @hairyf [<samp>(245a8)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/245a8e7b)\n- **extension**:\n  - Allow selecting custom skills and show checks only when selected &nbsp;-&nbsp; by @hairyf [<samp>(be1af)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/be1afed7)\n  - Normalize stored custom root separators &nbsp;-&nbsp; by @hairyf [<samp>(276d9)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/276d9319)\n\n##### &nbsp;&nbsp;&nbsp;&nbsp;[View changes on GitHub](https://github.com/dsh-tauri/deepseek-harness-desktop/compare/v0.38.0...v0.38.1)\n\n### 📦 Artifacts\n- **macOS (Apple Silicon)**: 下载 `aarch64.dmg`\n- **macOS (Intel)**: 下载 `x64.dmg`\n- **Windows (x64)**: 下载 `_x64-setup.exe`\n- **Windows (ARM64)**: 下载 `_arm64-setup.exe`\n- **Linux (x64)**: 下载 `.AppImage` 或 `.deb`（基于 Ubuntu 22.04 构建）\n- **Linux (ARM64)**: 下载 `aarch64.AppImage` 或 `arm64.deb`（基于 Ubuntu 22.04 构建，GLIBC 符号上限 2.35）\n- **Linux (x64, UOS 20 / Debian 10)**: 下载 `_amd64-glibc228.deb`（glibc 2.28 兼容构建，仅 x64）\n\n> 文件名带 `_Bundle` 后缀的是**离线捆绑包**：安装包里已内置 npm、pnpm 与打包好的\n> dsh 内核（Node 由应用自带的 Electron 运行时提供），首次启动无需联网即可直接运行。不带该后缀的是常规安装包，\n> 首次启动时按需下载运行时依赖。\n\n> `_amd64-glibc228.deb` 面向统信 UOS 20 / Debian 10（glibc 2.28、OpenSSL 1.1）：\n> 只按 glibc 2.28 基线重编桌面壳，Electron 运行时与前端资源同常规安装包。\n> 该构建关闭了应用内自动更新，升级时请重新下载同名兼容包。\n"
     },
     {
       "name": "SubtitleEdit/subtitleedit",
@@ -93,6 +93,14 @@
     }
   ],
   "push_log": [
+    {
+      "at": "2026-12-16T12:01:12.715610+00:00",
+      "kind": "版本",
+      "source": "自动",
+      "detail": "dsh-tauri/deepseek-harness-desktop v0.38.0→v0.38.1",
+      "wechat": "success",
+      "qq": "success"
+    },
     {
       "at": "2026-12-16T07:01:10.509065+00:00",
       "kind": "版本",
@@ -551,6 +559,24 @@
     }
   ],
   "run_log": [
+    {
+      "at": "2026-12-16T12:01:12.715648+00:00",
+      "source": "自动",
+      "kind": "检查",
+      "result": "检查 9 个仓库，1 个新版本",
+      "ok": true,
+      "repos": [
+        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
+        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
+        "xinggaoya/sing-box-windows 无新版本（v2.6.3）",
+        "Huanshere/VideoLingo 无新版本（v3.2.0）",
+        "SubtitleEdit/subtitleedit 无新版本（v5.5.0-rc7）",
+        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
+        "index-tts/index-tts 无新版本（v2.5.0）",
+        "CrazyFigure/NoteBoard 无新版本（v0.9.9）",
+        "dsh-tauri/deepseek-harness-desktop v0.38.0 → v0.38.1"
+      ]
+    },
     {
       "at": "2026-12-16T11:01:03.322847+00:00",
       "source": "自动",
@@ -1813,24 +1839,6 @@
     },
     {
       "at": "2026-12-13T13:01:03.210529+00:00",
-      "source": "自动",
-      "kind": "检查",
-      "result": "检查 9 个仓库，0 个新版本",
-      "ok": true,
-      "repos": [
-        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
-        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
-        "xinggaoya/sing-box-windows 无新版本（v2.5.0）",
-        "Huanshere/VideoLingo 无新版本（v3.2.0）",
-        "SubtitleEdit/subtitleedit 无新版本（v5.5.0-rc4）",
-        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
-        "index-tts/index-tts 无新版本（v2.5.0）",
-        "CrazyFigure/NoteBoard 无新版本（v0.9.8）",
-        "concord-net/FlClash 无新版本（v0.9.6-pre.3+1）"
-      ]
-    },
-    {
-      "at": "2026-12-13T12:01:06.565120+00:00",
       "source": "自动",
       "kind": "检查",
       "result": "检查 9 个仓库，0 个新版本",
