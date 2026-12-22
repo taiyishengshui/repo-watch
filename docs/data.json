@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-22T05:01:19.832776+00:00",
+  "updated_at": "2026-12-22T06:01:11.381231+00:00",
   "items": [
     {
       "name": "dsh-tauri/deepseek-harness-desktop",
       "cn_name": "",
-      "tag": "v0.39.0-beta.1",
-      "published_at": "2026-12-22T02:12:32Z",
-      "prerelease": true,
-      "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/tag/v0.39.0-beta.1",
+      "tag": "v0.39.0",
+      "published_at": "2026-12-22T05:13:11Z",
+      "prerelease": false,
+      "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/tag/v0.39.0",
       "repo_url": "https://github.com/dsh-tauri/deepseek-harness-desktop",
-      "body": "> [!WARNING]\n> 🚨 当前版本为预发布版本（pre-release），功能与稳定性可能不足。\n> 🚨 该版本可能存在未知缺陷，请谨慎升级，勿直接用于生产环境。\n> 🚨 建议升级前备份配置与数据，如遇异常请回退至上一正式版本。\n\n### &nbsp;&nbsp;&nbsp;🚀 Features\n\n- **desktop**: Bundle unified plugins and remove builtin extension &nbsp;-&nbsp; by @hairyf [<samp>(1be3b)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/1be3bf65)\n\n### &nbsp;&nbsp;&nbsp;🐞 Bug Fixes\n\n- **build**:\n  - Tolerate stale subpath exports on transitive plugins &nbsp;-&nbsp; by @hairyf [<samp>(1986d)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/1986df7a)\n  - Align bundled plugins and remote sync with 0.3.0-rc.1 &nbsp;-&nbsp; by @hairyf [<samp>(ef759)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/ef759d21)\n- **ci**:\n  - Bootstrap Node before pnpm in Debian 10 compat build &nbsp;-&nbsp; by @hairyf [<samp>(016d2)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/016d2711)\n- **deps**:\n  - Use catalog entries for unified builtin plugins &nbsp;-&nbsp; by @hairyf [<samp>(47161)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/471619df)\n- **desktop**:\n  - Keep Harness alive across Linux UI loss and adopt it on restart &nbsp;-&nbsp; by @hairyf [<samp>(9c779)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/9c779f34)\n  - Keep macOS settings back entry clear of window controls &nbsp;-&nbsp; by @hairyf [<samp>(13411)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/1341110a)\n  - 补齐浏览器配对入口并让跳转携带有效登录令牌 &nbsp;-&nbsp; by @hairyfbot [<samp>(4d1b5)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/4d1b55cb)\n  - 保留 X11 剪贴板所有权并收紧登录链接边界 &nbsp;-&nbsp; by @hairyfbot [<samp>(2d675)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/2d6754cc)\n  - Align plugin compatibility with official installer &nbsp;-&nbsp; by @hairyf in https://github.com/dsh-tauri/deepseek-harness-desktop/issues/1813 [<samp>(6f6f2)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/6f6f211b)\n  - 阻止剪贴板回读登录凭据并重试 X11 所有者初始化 &nbsp;-&nbsp; by @hairyfbot [<samp>(00a53)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/00a53692)\n  - 累积保护已复制的登录凭据 &nbsp;-&nbsp; by @hairyfbot [<samp>(e1d49)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/e1d496b5)\n  - Align plugin range parsing with node-semver 7.8.5 &nbsp;-&nbsp; by @hairyf in https://github.com/dsh-tauri/deepseek-harness-desktop/issues/1813 [<samp>(4c089)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/4c089780)\n  - Bound plugin ranges to safe integers and align bare-spec preflight &nbsp;-&nbsp; by @hairyf in https://github.com/dsh-tauri/deepseek-harness-desktop/issues/1813 [<samp>(7dca5)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/7dca59a8)\n  - Keep macOS rail clearance across shell and plugin versions &nbsp;-&nbsp; by @hairyf [<samp>(5a542)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/5a542c43)\n- **remote**:\n  - Preserve seeding order and minimize lockfile updates &nbsp;-&nbsp; by @hairyf [<samp>(6963c)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/6963c125)\n  - Preserve legacy plugins across tree swaps and align bundle version floor &nbsp;-&nbsp; by @hairyf [<samp>(a5014)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/a501401e)\n  - Protect user installs and trace nested legacy dependencies &nbsp;-&nbsp; by @hairyf [<samp>(ca8cd)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/ca8cdb11)\n- **tauri**:\n  - Preserve OpenCode session header for pi-ai requests &nbsp;-&nbsp; by @hairyf [<samp>(a0052)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/a0052fbf)\n- **ui**:\n  - Render plugin settings section icons in desktop sidebar &nbsp;-&nbsp; by @hairyf [<samp>(de567)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/de567532)\n\n##### &nbsp;&nbsp;&nbsp;&nbsp;[View changes on GitHub](https://github.com/dsh-tauri/deepseek-harness-desktop/compare/nightly-20261219...v0.39.0-beta.1)\n\n### 📦 Artifacts\n- **macOS (Apple Silicon)**: 下载 `aarch64.dmg`\n- **macOS (Intel)**: 下载 `x64.dmg`\n- **Windows (x64)**: 下载 `_x64-setup.exe`\n- **Windows (ARM64)**: 下载 `_arm64-setup.exe`\n- **Linux (x64)**: 下载 `.AppImage` 或 `.deb`（基于 Ubuntu 22.04 构建）\n- **Linux (ARM64)**: 下载 `aarch64.AppImage` 或 `arm64.deb`（基于 Ubuntu 22.04 构建，GLIBC 符号上限 2.35）\n- **Linux (x64, UOS 20 / Debian 10)**: 下载 `_amd64-glibc228.deb`（glibc 2.28 兼容构建，仅 x64）\n\n> 文件名带 `_Bundle` 后缀的是**离线捆绑包**：安装包里已内置 npm、pnpm 与打包好的\n> dsh 内核（Node 由应用自带的 Electron 运行时提供），首次启动无需联网即可直接运行。不带该后缀的是常规安装包，\n> 首次启动时按需下载运行时依赖。\n\n> `_amd64-glibc228.deb` 面向统信 UOS 20 / Debian 10（glibc 2.28、OpenSSL 1.1）：\n> 只按 glibc 2.28 基线重编桌面壳，Electron 运行时与前端资源同常规安装包。\n> 该构建关闭了应用内自动更新，升级时请重新下载同名兼容包。\n\n"
+      "body": "### &nbsp;&nbsp;&nbsp;🚀 Features\n\n- **desktop**:\n  - Switch NPM registry on first core download and install npm cores with pnpm &nbsp;-&nbsp; by @hairyfbot [<samp>(287b0)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/287b033f)\n  - Localize preset descriptions and mark new presets &nbsp;-&nbsp; by @hairyf [<samp>(609cb)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/609cbc12)\n  - Bundle unified plugins and remove builtin extension &nbsp;-&nbsp; by @hairyf [<samp>(1be3b)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/1be3bf65)\n\n### &nbsp;&nbsp;&nbsp;🐞 Bug Fixes\n\n- **build**:\n  - Tolerate stale subpath exports on transitive plugins &nbsp;-&nbsp; by @hairyf [<samp>(1986d)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/1986df7a)\n  - Align bundled plugins and remote sync with 0.3.0-rc.1 &nbsp;-&nbsp; by @hairyf [<samp>(ef759)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/ef759d21)\n- **bundle**:\n  - Remove dsh-unified-model from built-in plugins and update provider to 0.1.5 &nbsp;-&nbsp; by @hairyf [<samp>(84ac5)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/84ac5b67)\n- **ci**:\n  - Bootstrap Node before pnpm in Debian 10 compat build &nbsp;-&nbsp; by @hairyf [<samp>(016d2)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/016d2711)\n- **core**:\n  - Keep in-place asar core selectable after switching away &nbsp;-&nbsp; by @hairyfbot [<samp>(759c5)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/759c5d07)\n  - Harden npm core install and switching flows &nbsp;-&nbsp; by @hairyfbot [<samp>(4b862)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/4b862c31)\n  - Isolate node shim temp dir and reject overlapping migration roots &nbsp;-&nbsp; by **hairyfbot** [<samp>(887dd)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/887dd224)\n  - Bind update prompts and npm installs to their channel &nbsp;-&nbsp; by @hairyfbot [<samp>(64935)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/6493565a)\n  - Restore baseline ASAR switch and install npm core when ASAR is off &nbsp;-&nbsp; by @hairyfbot [<samp>(0a4f2)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/0a4f2421)\n  - Only shim node when no compatible system Node exists &nbsp;-&nbsp; by @hairyfbot [<samp>(5a746)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/5a74629e)\n  - Guard Windows node lookup for non-Windows builds &nbsp;-&nbsp; by @hairyfbot [<samp>(46c0a)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/46c0a571)\n  - Detect pnpm 11+ local cores and keep local install state &nbsp;-&nbsp; by @hairyfbot [<samp>(eb641)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/eb6416a3)\n- **core-panel**:\n  - Restore baseline ASAR UI and limit new flow to npm channel &nbsp;-&nbsp; by @hairyfbot [<samp>(b0d2b)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/b0d2b997)\n- **deps**:\n  - Use catalog entries for unified builtin plugins &nbsp;-&nbsp; by @hairyf [<samp>(47161)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/471619df)\n- **desktop**:\n  - Keep npm core task identity and guard switches &nbsp;-&nbsp; by @hairyfbot [<samp>(66394)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/66394d27)\n  - Guard core row actions and expire stale npm tasks &nbsp;-&nbsp; by @hairyfbot [<samp>(293b8)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/293b81d1)\n  - Sync core settings and serialize update and activation actions &nbsp;-&nbsp; by @hairyfbot [<samp>(7ad61)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/7ad61779)\n  - Refresh third-kernel preset and reorder office preset &nbsp;-&nbsp; by @hairyf [<samp>(03a8a)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/03a8aa52)\n  - Keep Harness alive across Linux UI loss and adopt it on restart &nbsp;-&nbsp; by @hairyf [<samp>(9c779)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/9c779f34)\n  - Keep macOS settings back entry clear of window controls &nbsp;-&nbsp; by @hairyf [<samp>(13411)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/1341110a)\n  - 补齐浏览器配对入口并让跳转携带有效登录令牌 &nbsp;-&nbsp; by @hairyfbot [<samp>(4d1b5)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/4d1b55cb)\n  - 保留 X11 剪贴板所有权并收紧登录链接边界 &nbsp;-&nbsp; by @hairyfbot [<samp>(2d675)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/2d6754cc)\n  - Align plugin compatibility with official installer &nbsp;-&nbsp; by @hairyf in https://github.com/dsh-tauri/deepseek-harness-desktop/issues/1813 [<samp>(6f6f2)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/6f6f211b)\n  - 阻止剪贴板回读登录凭据并重试 X11 所有者初始化 &nbsp;-&nbsp; by @hairyfbot [<samp>(00a53)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/00a53692)\n  - 累积保护已复制的登录凭据 &nbsp;-&nbsp; by @hairyfbot [<samp>(e1d49)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/e1d496b5)\n  - Align plugin range parsing with node-semver 7.8.5 &nbsp;-&nbsp; by @hairyf in https://github.com/dsh-tauri/deepseek-harness-desktop/issues/1813 [<samp>(4c089)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/4c089780)\n  - Bound plugin ranges to safe integers and align bare-spec preflight &nbsp;-&nbsp; by @hairyf in https://github.com/dsh-tauri/deepseek-harness-desktop/issues/1813 [<samp>(7dca5)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/7dca59a8)\n  - Keep macOS rail clearance across shell and plugin versions &nbsp;-&nbsp; by @hairyf [<samp>(5a542)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/5a542c43)\n- **extension**:\n  - Place selected check icon in card title flow &nbsp;-&nbsp; by @hairyf [<samp>(9be8e)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/9be8eb55)\n  - Space selected check icon from title tags &nbsp;-&nbsp; by @hairyf [<samp>(e0e81)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/e0e81bec)\n  - Hide switch and edit actions while selecting &nbsp;-&nbsp; by @hairyf [<samp>(eb85d)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/eb85d242)\n- **plugin**:\n  - Use bundled pnpm for internal plugin reinstall &nbsp;-&nbsp; by @hairyfbot [<samp>(3d254)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/3d254689)\n  - Harden shim writes and pnpm failure classification &nbsp;-&nbsp; by @hairyfbot [<samp>(28123)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/28123c96)\n  - Lock offline manifest writes and set shim mode before replace &nbsp;-&nbsp; by @hairyfbot [<samp>(f325e)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/f325efa4)\n  - Validate offline takeover targets and shim fallback &nbsp;-&nbsp; by @hairyfbot [<samp>(c87e8)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/c87e8b1c)\n- **remote**:\n  - Preserve seeding order and minimize lockfile updates &nbsp;-&nbsp; by @hairyf [<samp>(6963c)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/6963c125)\n  - Preserve legacy plugins across tree swaps and align bundle version floor &nbsp;-&nbsp; by @hairyf [<samp>(a5014)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/a501401e)\n  - Protect user installs and trace nested legacy dependencies &nbsp;-&nbsp; by @hairyf [<samp>(ca8cd)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/ca8cdb11)\n- **setup**:\n  - Limit npm source switch to npm channel and drop hint &nbsp;-&nbsp; by @hairyfbot [<samp>(72ff2)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/72ff28f4)\n- **tauri**:\n  - Preserve OpenCode session header for pi-ai requests &nbsp;-&nbsp; by @hairyf [<samp>(a0052)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/a0052fbf)\n- **ui**:\n  - Restore sidebar account triggerRow anchor &nbsp;-&nbsp; by @hairyf [<samp>(d384b)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/d384b174)\n  - Restore external browser icon in link context menu &nbsp;-&nbsp; by @hairyfbot [<samp>(6f1a8)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/6f1a81c3)\n  - Render plugin settings section icons in desktop sidebar &nbsp;-&nbsp; by @hairyf [<samp>(de567)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/de567532)\n\n##### &nbsp;&nbsp;&nbsp;&nbsp;[View changes on GitHub](https://github.com/dsh-tauri/deepseek-harness-desktop/compare/v0.38.1...v0.39.0)\n\n### 📦 Artifacts\n- **macOS (Apple Silicon)**: 下载 `aarch64.dmg`\n- **macOS (Intel)**: 下载 `x64.dmg`\n- **Windows (x64)**: 下载 `_x64-setup.exe`\n- **Windows (ARM64)**: 下载 `_arm64-setup.exe`\n- **Linux (x64)**: 下载 `.AppImage` 或 `.deb`（基于 Ubuntu 22.04 构建）\n- **Linux (ARM64)**: 下载 `aarch64.AppImage` 或 `arm64.deb`（基于 Ubuntu 22.04 构建，GLIBC 符号上限 2.35）\n- **Linux (x64, UOS 20 / Debian 10)**: 下载 `_amd64-glibc228.deb`（glibc 2.28 兼容构建，仅 x64）\n\n> 文件名带 `_Bundle` 后缀的是**离线捆绑包**：安装包里已内置 npm、pnpm 与打包好的\n> dsh 内核（Node 由应用自带的 Electron 运行时提供），首次启动无需联网即可直接运行。不带该后缀的是常规安装包，\n> 首次启动时按需下载运行时依赖。\n\n> `_amd64-glibc228.deb` 面向统信 UOS 20 / Debian 10（glibc 2.28、OpenSSL 1.1）：\n> 只按 glibc 2.28 基线重编桌面壳，Electron 运行时与前端资源同常规安装包。\n> 该构建关闭了应用内自动更新，升级时请重新下载同名兼容包。\n"
     },
     {
       "name": "CrazyFigure/NoteBoard",
@@ -93,6 +93,14 @@
     }
   ],
   "push_log": [
+    {
+      "at": "2026-12-22T06:01:07.642022+00:00",
+      "kind": "版本",
+      "source": "自动",
+      "detail": "dsh-tauri/deepseek-harness-desktop v0.39.0-beta.1→v0.39.0",
+      "wechat": "success",
+      "qq": "success"
+    },
     {
       "at": "2026-12-22T03:01:11.809279+00:00",
       "kind": "版本",
@@ -631,6 +639,24 @@
     }
   ],
   "run_log": [
+    {
+      "at": "2026-12-22T06:01:07.642061+00:00",
+      "source": "自动",
+      "kind": "检查",
+      "result": "检查 9 个仓库，1 个新版本",
+      "ok": true,
+      "repos": [
+        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
+        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
+        "xinggaoya/sing-box-windows 无新版本（v2.6.3）",
+        "Huanshere/VideoLingo 无新版本（v3.2.0）",
+        "SubtitleEdit/subtitleedit 无新版本（v5.5.0）",
+        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
+        "index-tts/index-tts 无新版本（v2.5.0）",
+        "CrazyFigure/NoteBoard 无新版本（v0.9.13）",
+        "dsh-tauri/deepseek-harness-desktop v0.39.0-beta.1 → v0.39.0"
+      ]
+    },
     {
       "at": "2026-12-22T05:01:15.962781+00:00",
       "source": "自动",
@@ -1893,24 +1919,6 @@
     },
     {
       "at": "2026-12-19T07:01:12.108705+00:00",
-      "source": "自动",
-      "kind": "检查",
-      "result": "检查 9 个仓库，0 个新版本",
-      "ok": true,
-      "repos": [
-        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
-        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
-        "xinggaoya/sing-box-windows 无新版本（v2.6.3）",
-        "Huanshere/VideoLingo 无新版本（v3.2.0）",
-        "SubtitleEdit/subtitleedit 无新版本（v5.5.0-rc8）",
-        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
-        "index-tts/index-tts 无新版本（v2.5.0）",
-        "CrazyFigure/NoteBoard 无新版本（v0.9.12）",
-        "dsh-tauri/deepseek-harness-desktop 无新版本（nightly-20261218）"
-      ]
-    },
-    {
-      "at": "2026-12-19T06:01:05.350261+00:00",
       "source": "自动",
       "kind": "检查",
       "result": "检查 9 个仓库，0 个新版本",
