@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T02:01:10.736415+00:00",
+  "updated_at": "2026-12-25T03:01:11.606244+00:00",
   "items": [
     {
       "name": "SubtitleEdit/subtitleedit",
@@ -671,6 +671,24 @@
     }
   ],
   "run_log": [
+    {
+      "at": "2026-12-25T03:01:07.163212+00:00",
+      "source": "自动",
+      "kind": "检查",
+      "result": "检查 9 个仓库，0 个新版本",
+      "ok": true,
+      "repos": [
+        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
+        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
+        "xinggaoya/sing-box-windows 无新版本（v2.6.3）",
+        "Huanshere/VideoLingo 无新版本（v3.2.0）",
+        "SubtitleEdit/subtitleedit 无新版本（v5.6.0-beta3）",
+        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
+        "index-tts/index-tts 无新版本（v2.5.0）",
+        "CrazyFigure/NoteBoard 无新版本（v0.9.16）",
+        "dsh-tauri/deepseek-harness-desktop 无新版本（v0.39.2）"
+      ]
+    },
     {
       "at": "2026-12-25T02:01:05.617517+00:00",
       "source": "自动",
@@ -1947,24 +1965,6 @@
         "index-tts/index-tts 无新版本（v2.5.0）",
         "CrazyFigure/NoteBoard 无新版本（v0.9.13）",
         "dsh-tauri/deepseek-harness-desktop nightly-20261219 → v0.39.0-beta.1"
-      ]
-    },
-    {
-      "at": "2026-12-22T02:01:15.664928+00:00",
-      "source": "自动",
-      "kind": "检查",
-      "result": "检查 9 个仓库，1 个新版本",
-      "ok": true,
-      "repos": [
-        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
-        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
-        "xinggaoya/sing-box-windows 无新版本（v2.6.3）",
-        "Huanshere/VideoLingo 无新版本（v3.2.0）",
-        "SubtitleEdit/subtitleedit 无新版本（v5.5.0）",
-        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
-        "index-tts/index-tts 无新版本（v2.5.0）",
-        "CrazyFigure/NoteBoard v0.9.12 → v0.9.13",
-        "dsh-tauri/deepseek-harness-desktop 无新版本（nightly-20261219）"
       ]
     }
   ]
