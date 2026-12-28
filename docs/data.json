@@ -1,6 +1,26 @@
 {
-  "updated_at": "2026-12-28T06:01:13.759624+00:00",
+  "updated_at": "2026-12-28T07:01:21.162876+00:00",
   "items": [
+    {
+      "name": "CrazyFigure/NoteBoard",
+      "cn_name": "NoteBoard 笔记看板",
+      "tag": "v0.9.17",
+      "published_at": "2026-12-28T06:40:17Z",
+      "prerelease": false,
+      "url": "https://github.com/CrazyFigure/NoteBoard/releases/tag/v0.9.17",
+      "repo_url": "https://github.com/CrazyFigure/NoteBoard",
+      "body": "修复：\r\n\r\n🖥️ 修复保存桌面文档时替换原文件导致桌面图标移位的问题。\r\n⌨️ 修复多维表格剪贴板代理阻断顶部标签切换快捷键的问题。\r\n"
+    },
+    {
+      "name": "SubtitleEdit/subtitleedit",
+      "cn_name": "SubtitleEdit 字幕编辑器",
+      "tag": "v5.6.0-beta5",
+      "published_at": "2026-12-28T06:21:20Z",
+      "prerelease": true,
+      "url": "https://github.com/SubtitleEdit/subtitleedit/releases/tag/v5.6.0-beta5",
+      "repo_url": "https://github.com/SubtitleEdit/subtitleedit",
+      "body": "**Build Configuration:** Release\n**Build Date:** 2026-12-28 06:21:15 UTC\n\n### Downloads\n- **Windows x64 installer (Inno Setup):** [SubtitleEdit-Windows-x64-Setup.exe](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.6.0-beta5/SubtitleEdit-Windows-x64-Setup.exe)\n- **Windows x64:** [SubtitleEdit-Windows-x64.zip](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.6.0-beta5/SubtitleEdit-Windows-x64.zip)\n- **Windows ARM64:** [SubtitleEdit-Windows-ARM64.zip](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.6.0-beta5/SubtitleEdit-Windows-ARM64.zip)\n- **macOS ARM64 (Apple Silicon - M1/M2/M3/M4/M5 architecture):** [SubtitleEdit-macOS-ARM64.dmg](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.6.0-beta5/SubtitleEdit-macOS-ARM64.dmg)\n- **macOS x64 (Intel 64-bit):** [SubtitleEdit-macOS-x64.dmg](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.6.0-beta5/SubtitleEdit-macOS-x64.dmg)\n- **Linux x64 (tarball):** [SubtitleEdit-Linux-x64.tar.gz](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.6.0-beta5/SubtitleEdit-Linux-x64.tar.gz)\n- **Linux ARM64 (tarball, aarch64):** [SubtitleEdit-Linux-ARM64.tar.gz](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.6.0-beta5/SubtitleEdit-Linux-ARM64.tar.gz)\n- **Linux x64 (Flatpak):** [SubtitleEdit-linux-x64.flatpak](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.6.0-beta5/SubtitleEdit-linux-x64.flatpak)\n\n### Installation\n1. Read and fix requirements, please see [System Requirements](https://github.com/SubtitleEdit/subtitleedit#-system-requirements)\n2. Download the appropriate package for your platform\n3. Extract the archive (or use installer if available)\n4. Run the executable (on macOS, the app is signed and notarized by Apple - just drag it to Applications and open it).\n\n### Change Log\nSee the full [Change Log](https://raw.githubusercontent.com/SubtitleEdit/subtitleedit/refs/heads/main/change-log.txt) for details.\n\n*This is an automated build from the GitHub Actions workflow.*\n"
+    },
     {
       "name": "Huanshere/VideoLingo",
       "cn_name": "VideoLingo 一键视频翻译配音",
@@ -10,26 +30,6 @@
       "url": "https://github.com/Huanshere/VideoLingo/releases/tag/v3.3.0",
       "repo_url": "https://github.com/Huanshere/VideoLingo",
       "body": "# VideoLingo v3.3.0 🎙️ Remix your dub without generating speech again\n\nWant to hear a little of the original speaker under the translation? Set **Original voice volume in dubbed video** to **15%** in Dubbing Settings, then click **Remix and export video**. Try another level as often as you like. VideoLingo reuses the existing dub, so you don’t pay for another round of speech synthesis.\n\n### 🎚️ Dubbing and subtitles\n\n- **Choose how much of the original voice to keep.** The slider runs from 0 to 100% and defaults to 0%. With separate vocal and background tracks, it changes only the original voice. Without separation, it adjusts the entire original soundtrack, including music. The setting applies to the exported video only. A failed remix leaves the previous video intact. [#661](https://github.com/Huanshere/VideoLingo/pull/661)\n- **Better sync on long videos.** Subtitle timestamps retain millisecond precision. Rounding errors no longer build up across the dub, and a missing clip won’t pull later lines forward. We also fixed a case where splitting long subtitles more than once paired translations with the wrong source lines. [#657](https://github.com/Huanshere/VideoLingo/pull/657) · [#659](https://github.com/Huanshere/VideoLingo/pull/659) · [#665](https://github.com/Huanshere/VideoLingo/pull/665)\n- **Faster audio merging.** VideoLingo now joins the clips before encoding the final MP3. In a contributor’s Windows benchmark, merging 400 synthetic clips took **1.2 seconds**, down from **35.4 seconds**. This measures the merge step alone. WAV duration checks and LLM logging also take less time. [#665](https://github.com/Huanshere/VideoLingo/pull/665)\n- **OpenRouter speech preset.** Choose OpenRouter in Dubbing Settings to use Gemini 2.5 Flash TTS with the Kore voice and a separate API key. [#654](https://github.com/Huanshere/VideoLingo/pull/654)\n\n### ⚡ Recognition, setup and settings\n\n- **Qwen3-ASR retries shorter clips.** If a transcript loops or appears to miss speech, VideoLingo retries in clips of up to 30 seconds and checks unusually short results individually. The first pass is unchanged. [#656](https://github.com/Huanshere/VideoLingo/pull/656) · [#660](https://github.com/Huanshere/VideoLingo/pull/660)\n- **Faster setup on slow connections.** The installer uses uv for packages, falls back to pip, and can compare download sources. FFmpeg and ffprobe are cached across installations. Model downloads use your Hugging Face credentials only on the official Hub. [#663](https://github.com/Huanshere/VideoLingo/pull/663)\n- **A more responsive sidebar.** Search the models offered by your provider or type a custom name. Switching accounts or endpoints clears the old list. Settings are read again only when the configuration file changes. [#664](https://github.com/Huanshere/VideoLingo/pull/664)\n- Added an [Arabic README](https://github.com/Huanshere/VideoLingo/blob/v3.3.0/translations/README.ar.md) and clearer yt-dlp update errors. [#649](https://github.com/Huanshere/VideoLingo/pull/649) · [#655](https://github.com/Huanshere/VideoLingo/pull/655)\n\n### ⚠️ Before upgrading\n\n- Keep your `config.yaml`. On Windows, double-click `OneKeyStart.bat`. From the project directory, run `uv run start.py` to install the updated dependencies and launch the app.\n- If you previously used `~/.venvs/videolingo`, run `uv run start.py --shared` to keep using it. The launcher now prefers the project’s own `.venv`. The first launch may need to download packages and FFmpeg again.\n- Custom `HF_ENDPOINT` servers receive anonymous model requests. For models that require your Hugging Face login, use the official Hub.\n\n### ✅ Release validation\n\nOn Apple Silicon with Python 3.12 and the installer’s FFmpeg, **957 tests passed and 29 were skipped**. We also checked a fresh installation, offline transcription and word alignment with Qwen3-ASR 1.7B, and remixing a video with existing speech. The paid translation and speech APIs were not part of this run.\n\n---\n\n# VideoLingo v3.3.0 🎙️ 调整原声音量，不用重新配音\n\n想让观众在译音下面听见一点原讲话者的声音？在「配音设置」里把「配音时保留的原声音量」调到 **15%**，点击「重新混音并导出视频」。效果不满意就再调一次。每次都复用已有配音，不会重复产生语音合成费用。\n\n### 🎚️ 配音与字幕\n\n- **原声音量可调。** 范围为 0% 到 100%，默认 0%。人声和背景声已分离时，滑杆只调整原始人声。未分离时，音乐等背景声也会一起变化。这个设置只影响导出的视频，重新混音失败会保留上一版成片。[#661](https://github.com/Huanshere/VideoLingo/pull/661)\n- **长视频的配音和字幕更同步。** 字幕时间戳保留到毫秒，逐句取整造成的误差不再累积。中间缺一段配音时，后面的台词也不会整体提前。还修复了长字幕多次切分后译文与原文错位的问题。[#657](https://github.com/Huanshere/VideoLingo/pull/657) · [#659](https://github.com/Huanshere/VideoLingo/pull/659) · [#665](https://github.com/Huanshere/VideoLingo/pull/665)\n- **配音合并更快。** 现在先拼接音频，最后统一编码成 MP3。贡献者在 Windows 上用 400 段合成音频测试，合并这一步从 **35.4 秒缩短到 1.2 秒**。读取 WAV 时长和写入大模型日志也更快了。[#665](https://github.com/Huanshere/VideoLingo/pull/665)\n- **新增 OpenRouter 配音预设。** 在配音设置中选择 OpenRouter，填入独立的 API Key，即可使用 Gemini 2.5 Flash TTS 和 Kore 音色。[#654](https://github.com/Huanshere/VideoLingo/pull/654)\n\n### ⚡ 识别、安装与设置\n\n- **Qwen3-ASR 识别异常时会分段重试。** 遇到重复输出或疑似漏识别时，会按最长 30 秒重新切段，并单独检查文字异常少的片段。首次识别流程保持不变。[#656](https://github.com/Huanshere/VideoLingo/pull/656) · [#660](https://github.com/Huanshere/VideoLingo/pull/660)\n- **改善慢网络下的安装体验。** 优先用 uv 安装依赖，失败后回退到 pip，可测速选择下载源。多个项目目录可以复用已下载的 FFmpeg 和 ffprobe。下载模型时，只有 Hugging Face 官方源会收到登录凭据。[#663](https://github.com/Huanshere/VideoLingo/pull/663)\n- **设置页响应更快。** 可以搜索服务商提供的模型，也可以直接输入模型名。切换账号或服务地址后会清空旧列表，配置文件有变化时才重新读取。[#664](https://github.com/Huanshere/VideoLingo/pull/664)\n- 新增[阿拉伯语 README](https://github.com/Huanshere/VideoLingo/blob/v3.3.0/translations/README.ar.md)，yt-dlp 更新失败时会显示具体原因。[#649](https://github.com/Huanshere/VideoLingo/pull/649) · [#655](https://github.com/Huanshere/VideoLingo/pull/655)\n\n### ⚠️ 升级前留意\n\n- 保留原有的 `config.yaml`。Windows 用户可双击 `OneKeyStart.bat`，也可以在项目目录运行 `uv run start.py`，自动补齐依赖并启动。\n- 如果以前使用的是 `~/.venvs/videolingo` 共享环境，请运行 `uv run start.py --shared` 继续使用。新版默认优先使用项目内的 `.venv`，首次启动可能需要重新下载部分依赖和 FFmpeg。\n- 自定义 `HF_ENDPOINT` 会匿名下载模型。需要登录权限的模型请使用 Hugging Face 官方源。\n\n### ✅ 发布验证\n\n在 Apple Silicon、Python 3.12 和安装器提供的 FFmpeg 环境下，**957 项测试通过，29 项跳过**。另验证了全新安装、Qwen3-ASR 1.7B 离线转录与逐词对齐，以及复用已有配音重新导出视频。本轮未调用付费翻译或语音合成 API。\n\n---\n\n**Thanks to our contributors / 感谢本次贡献者**\n\n@lazyalex616 · @farisbasha · @leo-chen-ai · @huarunkai · @luxiaoyu070 · @emaliahiggins · @younesbag · @JayPokale\n\nFull Changelog / 完整改动：[v3.2.0...v3.3.0](https://github.com/Huanshere/VideoLingo/compare/v3.2.0...v3.3.0)\n"
-    },
-    {
-      "name": "SubtitleEdit/subtitleedit",
-      "cn_name": "SubtitleEdit 字幕编辑器",
-      "tag": "v5.6.0-beta4",
-      "published_at": "2026-12-26T12:23:51Z",
-      "prerelease": true,
-      "url": "https://github.com/SubtitleEdit/subtitleedit/releases/tag/v5.6.0-beta4",
-      "repo_url": "https://github.com/SubtitleEdit/subtitleedit",
-      "body": "**Build Configuration:** Release\n**Build Date:** 2026-12-26 12:23:46 UTC\n\n### Downloads\n- **Windows x64 installer (Inno Setup):** [SubtitleEdit-Windows-x64-Setup.exe](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.6.0-beta4/SubtitleEdit-Windows-x64-Setup.exe)\n- **Windows x64:** [SubtitleEdit-Windows-x64.zip](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.6.0-beta4/SubtitleEdit-Windows-x64.zip)\n- **Windows ARM64:** [SubtitleEdit-Windows-ARM64.zip](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.6.0-beta4/SubtitleEdit-Windows-ARM64.zip)\n- **macOS ARM64 (Apple Silicon - M1/M2/M3/M4/M5 architecture):** [SubtitleEdit-macOS-ARM64.dmg](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.6.0-beta4/SubtitleEdit-macOS-ARM64.dmg)\n- **macOS x64 (Intel 64-bit):** [SubtitleEdit-macOS-x64.dmg](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.6.0-beta4/SubtitleEdit-macOS-x64.dmg)\n- **Linux x64 (tarball):** [SubtitleEdit-Linux-x64.tar.gz](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.6.0-beta4/SubtitleEdit-Linux-x64.tar.gz)\n- **Linux ARM64 (tarball, aarch64):** [SubtitleEdit-Linux-ARM64.tar.gz](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.6.0-beta4/SubtitleEdit-Linux-ARM64.tar.gz)\n- **Linux x64 (Flatpak):** [SubtitleEdit-linux-x64.flatpak](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.6.0-beta4/SubtitleEdit-linux-x64.flatpak)\n\n### Installation\n1. Read and fix requirements, please see [System Requirements](https://github.com/SubtitleEdit/subtitleedit#-system-requirements)\n2. Download the appropriate package for your platform\n3. Extract the archive (or use installer if available)\n4. Run the executable (on macOS, the app is signed and notarized by Apple - just drag it to Applications and open it).\n\n### Change Log\nSee the full [Change Log](https://raw.githubusercontent.com/SubtitleEdit/subtitleedit/refs/heads/main/change-log.txt) for details.\n\n*This is an automated build from the GitHub Actions workflow.*\n"
-    },
-    {
-      "name": "CrazyFigure/NoteBoard",
-      "cn_name": "NoteBoard 笔记看板",
-      "tag": "v0.9.16",
-      "published_at": "2026-12-23T08:26:40Z",
-      "prerelease": false,
-      "url": "https://github.com/CrazyFigure/NoteBoard/releases/tag/v0.9.16",
-      "repo_url": "https://github.com/CrazyFigure/NoteBoard",
-      "body": "修复：\r\n\r\n⌨️ 统一触屏软键盘唤起规则，避免选词、换色、菜单、搜索导航及各编辑区误弹或重复唤起键盘。\r\n📝 修复 Markdown 空段排版与粘贴生成 &nbsp;、中文组字行内表情偏移，以及悬浮模式按钮首次点击失效。\r\n📱 修复移动端 Markdown 更多菜单分隔线被撑高的问题。\r\n\r\n优化：\r\n\r\n📁 文件树和标签栏省略长文件名时保留扩展名。\r\n⚡ 优化安装包构建流程，Windows 与安卓并行打包并复用跨平台依赖缓存。\r\n"
     },
     {
       "name": "dsh-tauri/deepseek-harness-desktop",
@@ -93,6 +93,22 @@
     }
   ],
   "push_log": [
+    {
+      "at": "2026-12-28T07:01:16.263259+00:00",
+      "kind": "版本",
+      "source": "自动",
+      "detail": "CrazyFigure/NoteBoard v0.9.16→v0.9.17",
+      "wechat": "success",
+      "qq": "success"
+    },
+    {
+      "at": "2026-12-28T07:01:11.406723+00:00",
+      "kind": "版本",
+      "source": "自动",
+      "detail": "SubtitleEdit/subtitleedit v5.6.0-beta4→v5.6.0-beta5",
+      "wechat": "success",
+      "qq": "success"
+    },
     {
       "at": "2026-12-27T10:01:07.062216+00:00",
       "kind": "版本",
@@ -652,25 +668,27 @@
       "detail": "xinggaoya/sing-box-windows 当前版本 v2.4.0",
       "wechat": "off",
       "qq": "success"
-    },
-    {
-      "at": "2026-12-02T09:50:03.869760+00:00",
-      "kind": "真实推送",
-      "source": "手动",
-      "detail": "liuchuancong/pure_live_TV 当前版本 v3.0.7",
-      "wechat": "off",
-      "qq": "success"
-    },
-    {
-      "at": "2026-12-02T09:50:00.452552+00:00",
-      "kind": "真实推送",
-      "source": "手动",
-      "detail": "EEEEhex/RevokeHook 当前版本 v5.2.1",
-      "wechat": "off",
-      "qq": "success"
     }
   ],
   "run_log": [
+    {
+      "at": "2026-12-28T07:01:16.885668+00:00",
+      "source": "自动",
+      "kind": "检查",
+      "result": "检查 9 个仓库，2 个新版本",
+      "ok": true,
+      "repos": [
+        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
+        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
+        "xinggaoya/sing-box-windows 无新版本（v2.6.3）",
+        "Huanshere/VideoLingo 无新版本（v3.3.0）",
+        "SubtitleEdit/subtitleedit v5.6.0-beta4 → v5.6.0-beta5",
+        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
+        "index-tts/index-tts 无新版本（v2.5.0）",
+        "CrazyFigure/NoteBoard v0.9.16 → v0.9.17",
+        "dsh-tauri/deepseek-harness-desktop 无新版本（v0.39.2）"
+      ]
+    },
     {
       "at": "2026-12-28T06:01:08.985096+00:00",
       "source": "自动",
@@ -1933,24 +1951,6 @@
     },
     {
       "at": "2026-12-25T08:01:10.922434+00:00",
-      "source": "自动",
-      "kind": "检查",
-      "result": "检查 9 个仓库，0 个新版本",
-      "ok": true,
-      "repos": [
-        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
-        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
-        "xinggaoya/sing-box-windows 无新版本（v2.6.3）",
-        "Huanshere/VideoLingo 无新版本（v3.2.0）",
-        "SubtitleEdit/subtitleedit 无新版本（v5.6.0-beta3）",
-        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
-        "index-tts/index-tts 无新版本（v2.5.0）",
-        "CrazyFigure/NoteBoard 无新版本（v0.9.16）",
-        "dsh-tauri/deepseek-harness-desktop 无新版本（v0.39.2）"
-      ]
-    },
-    {
-      "at": "2026-12-25T07:01:06.315095+00:00",
       "source": "自动",
       "kind": "检查",
       "result": "检查 9 个仓库，0 个新版本",
