@@ -1,6 +1,16 @@
 {
-  "updated_at": "2026-12-29T02:01:09.616542+00:00",
+  "updated_at": "2026-12-29T03:01:16.165900+00:00",
   "items": [
+    {
+      "name": "dsh-tauri/deepseek-harness-desktop",
+      "cn_name": "",
+      "tag": "nightly-20261229",
+      "published_at": "2026-12-29T02:04:34Z",
+      "prerelease": true,
+      "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/tag/nightly-20261229",
+      "repo_url": "https://github.com/dsh-tauri/deepseek-harness-desktop",
+      "body": "### ⚠️重要通知\n这是专为测试目的创建的**开发构建版本**。请注意:\n\n- 此版本**不适用于**生产环境\n- 功能可能不完整或不稳定\n- 仅用于在桌面环境中验证 PR 更改\n- 可能包含尚未经过全面审查的实验性代码\n- 不提供任何稳定性或可靠性方面的保证\n\n### 预期用途\n- 针对 PR 变更进行重点测试\n- 验证桌面特定行为\n- 桌面平台上的 UI/UX 验证\n- 在目标设备上进行性能测试\n\n---\n\n\n### &nbsp;&nbsp;&nbsp;🚀 Features\n\n- **core**:\n  - Add package manager preference and local pnpm core switch &nbsp;-&nbsp; by @hairyfbot and @hairyf [<samp>(15b9e)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/15b9e5aa)\n  - Add package manager preference and local pnpm core switch&quot; &nbsp;-&nbsp; by @hairyf [<samp>(7ee97)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/7ee97966)\n- **desktop**:\n  - Add package manager preference &nbsp;-&nbsp; by @hairyfbot [<samp>(e9cf9)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/e9cf976f)\n\n### &nbsp;&nbsp;&nbsp;🐞 Bug Fixes\n\n- **core**:\n  - Harden package manager preference and local pnpm switch &nbsp;-&nbsp; by @hairyfbot and @hairyf [<samp>(d4f7b)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/d4f7b5cc)\n  - Address second review round for package manager preference &nbsp;-&nbsp; by @hairyfbot and @hairyf [<samp>(47cdc)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/47cdc971)\n  - Restore previous engine on failed local pnpm switch &nbsp;-&nbsp; by @hairyfbot and @hairyf [<samp>(81610)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/8161043d)\n  - Bind local pnpm switch to confirmed core and refresh shims &nbsp;-&nbsp; by @hairyfbot and @hairyf [<samp>(48cd0)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/48cd0436)\n  - Consume pkg directory payload for Linux cores &nbsp;-&nbsp; by @hairyfbot [<samp>(9f676)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/9f676e36)\n  - Trigger startup repair for legacy Linux npm cores &nbsp;-&nbsp; by @hairyfbot [<samp>(16185)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/161857cb)\n  - Gate Linux directory core repair on available pkg release &nbsp;-&nbsp; by @hairyfbot [<samp>(3b332)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/3b33262e)\n  - Harden Linux pkg directory repair and update flow &nbsp;-&nbsp; by @hairyfbot [<samp>(56341)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/5634148d)\n  - Serialize pkg directory commits and recover offline &nbsp;-&nbsp; by @hairyfbot [<samp>(0c5f6)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/0c5f6b37)\n  - Preserve a runnable core across update and repair failures &nbsp;-&nbsp; by @hairyfbot [<samp>(79073)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/79073c75)\n  - Restore failed updates under the core transition guard &nbsp;-&nbsp; by @hairyfbot [<samp>(85334)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/85334d39)\n- **desktop**:\n  - 为 Linux systemd-run scope 注入 asar-native 预加载 &nbsp;-&nbsp; by @hairyfbot in https://github.com/dsh-tauri/deepseek-harness-desktop/issues/1836 [<samp>(d9f74)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/d9f7416a)\n  - 注销时恢复 node-pty 包装并稳定 scope 回归用例 &nbsp;-&nbsp; by @hairyfbot [<samp>(3a4f8)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/3a4f8c8e)\n  - 从缓存副本读取 node-pty 入口 manifest &nbsp;-&nbsp; by @hairyfbot [<samp>(0af19)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/0af192fb)\n  - Node-pty scope 同时匹配缓存字面与真实路径 &nbsp;-&nbsp; by @hairyfbot [<samp>(2f3c8)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/2f3c8855)\n  - 支持通过 Notification.close() 撤回插件通知 &nbsp;-&nbsp; by @idealclover in https://github.com/dsh-tauri/deepseek-harness-desktop/issues/1846 [<samp>(5411f)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/5411fe4a)\n  - Recover main window after renderer clean-exit &nbsp;-&nbsp; by @hairyfbot in https://github.com/dsh-tauri/deepseek-harness-desktop/issues/1835 [<samp>(3a5de)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/3a5de850)\n  - Unify load-state hooks and harden renderer recovery &nbsp;-&nbsp; by @hairyfbot [<samp>(5214f)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/5214fc09)\n  - Localize recovery page actions with injected locale &nbsp;-&nbsp; by @hairyfbot [<samp>(264d8)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/264d8105)\n  - Harden recovery identity and add tray reload entry &nbsp;-&nbsp; by @hairyfbot [<samp>(c949f)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/c949f829)\n  - Keep tray reload on remembered document &nbsp;-&nbsp; by @hairyfbot [<samp>(64f99)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/64f9950e)\n  - Degrade hook failures and re-enable recovery retry &nbsp;-&nbsp; by @hairyfbot [<samp>(58676)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/58676622)\n  - Diagnose Electron UI exits and bound recovery after unexpected loss &nbsp;-&nbsp; by @hairyfbot in https://github.com/dsh-tauri/deepseek-harness-desktop/issues/1831 [<samp>(2629a)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/2629aabb)\n  - Persist recovery budget before relaunch and harden stderr redaction &nbsp;-&nbsp; by @hairyfbot [<samp>(87c2f)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/87c2f4d2)\n  - Close stderr redaction gaps and disable AppImage auto-relaunch &nbsp;-&nbsp; by @hairyfbot [<samp>(4fa2e)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/4fa2e56c)\n  - Make recovery budget fsync durable and keep old state on write failure &nbsp;-&nbsp; by @hairyfbot [<samp>(718f0)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/718f053f)\n- **plugin**:\n  - Resolve linked pnpm core anchors in patch preflight &nbsp;-&nbsp; by @hairyfbot [<samp>(c905d)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/c905deea)\n  - Resolve linked pnpm core anchors in patch preflight&quot; &nbsp;-&nbsp; by @hairyf [<samp>(6845d)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/6845d982)\n  - Resolve linked pnpm core anchors in patch preflight&quot;&quot; &nbsp;-&nbsp; by @hairyf [<samp>(25bf7)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/25bf7183)\n\n##### &nbsp;&nbsp;&nbsp;&nbsp;[View changes on GitHub](https://github.com/dsh-tauri/deepseek-harness-desktop/compare/nightly-20261223...nightly-20261229)\n### 📦 Artifacts\n- **macOS (Apple Silicon)**: 下载 `aarch64.dmg`\n- **macOS (Intel)**: 下载 `x64.dmg`\n- **Windows (x64)**: 下载 `_x64-setup.exe`\n- **Windows (ARM64)**: 下载 `_arm64-setup.exe`\n- **Linux (x64)**: 下载 `.AppImage` 或 `.deb`（基于 Ubuntu 22.04 构建）\n- **Linux (ARM64)**: 下载 `aarch64.AppImage` 或 `arm64.deb`（基于 Ubuntu 22.04 构建，GLIBC 符号上限 2.35）\n\n> 文件名带 `_Bundle` 后缀的是**离线捆绑包**：安装包里已内置 npm、pnpm\n> 与打包好的 dsh 内核，首次启动无需联网即可直接运行。不带该后缀的是常规安装包，\n> 首次启动时按需下载运行时依赖。\n\n提交 `a0a4ad15ef5c4c406d795dc37a8dc544ab545660` · 构建时间 2026-12-29 02:04 UTC\n\n<!-- nightly-sha:a0a4ad15ef5c4c406d795dc37a8dc544ab545660 -->\n"
+    },
     {
       "name": "CrazyFigure/NoteBoard",
       "cn_name": "NoteBoard 笔记看板",
@@ -30,16 +40,6 @@
       "url": "https://github.com/Huanshere/VideoLingo/releases/tag/v3.3.0",
       "repo_url": "https://github.com/Huanshere/VideoLingo",
       "body": "# VideoLingo v3.3.0 🎙️ Remix your dub without generating speech again\n\nWant to hear a little of the original speaker under the translation? Set **Original voice volume in dubbed video** to **15%** in Dubbing Settings, then click **Remix and export video**. Try another level as often as you like. VideoLingo reuses the existing dub, so you don’t pay for another round of speech synthesis.\n\n### 🎚️ Dubbing and subtitles\n\n- **Choose how much of the original voice to keep.** The slider runs from 0 to 100% and defaults to 0%. With separate vocal and background tracks, it changes only the original voice. Without separation, it adjusts the entire original soundtrack, including music. The setting applies to the exported video only. A failed remix leaves the previous video intact. [#661](https://github.com/Huanshere/VideoLingo/pull/661)\n- **Better sync on long videos.** Subtitle timestamps retain millisecond precision. Rounding errors no longer build up across the dub, and a missing clip won’t pull later lines forward. We also fixed a case where splitting long subtitles more than once paired translations with the wrong source lines. [#657](https://github.com/Huanshere/VideoLingo/pull/657) · [#659](https://github.com/Huanshere/VideoLingo/pull/659) · [#665](https://github.com/Huanshere/VideoLingo/pull/665)\n- **Faster audio merging.** VideoLingo now joins the clips before encoding the final MP3. In a contributor’s Windows benchmark, merging 400 synthetic clips took **1.2 seconds**, down from **35.4 seconds**. This measures the merge step alone. WAV duration checks and LLM logging also take less time. [#665](https://github.com/Huanshere/VideoLingo/pull/665)\n- **OpenRouter speech preset.** Choose OpenRouter in Dubbing Settings to use Gemini 2.5 Flash TTS with the Kore voice and a separate API key. [#654](https://github.com/Huanshere/VideoLingo/pull/654)\n\n### ⚡ Recognition, setup and settings\n\n- **Qwen3-ASR retries shorter clips.** If a transcript loops or appears to miss speech, VideoLingo retries in clips of up to 30 seconds and checks unusually short results individually. The first pass is unchanged. [#656](https://github.com/Huanshere/VideoLingo/pull/656) · [#660](https://github.com/Huanshere/VideoLingo/pull/660)\n- **Faster setup on slow connections.** The installer uses uv for packages, falls back to pip, and can compare download sources. FFmpeg and ffprobe are cached across installations. Model downloads use your Hugging Face credentials only on the official Hub. [#663](https://github.com/Huanshere/VideoLingo/pull/663)\n- **A more responsive sidebar.** Search the models offered by your provider or type a custom name. Switching accounts or endpoints clears the old list. Settings are read again only when the configuration file changes. [#664](https://github.com/Huanshere/VideoLingo/pull/664)\n- Added an [Arabic README](https://github.com/Huanshere/VideoLingo/blob/v3.3.0/translations/README.ar.md) and clearer yt-dlp update errors. [#649](https://github.com/Huanshere/VideoLingo/pull/649) · [#655](https://github.com/Huanshere/VideoLingo/pull/655)\n\n### ⚠️ Before upgrading\n\n- Keep your `config.yaml`. On Windows, double-click `OneKeyStart.bat`. From the project directory, run `uv run start.py` to install the updated dependencies and launch the app.\n- If you previously used `~/.venvs/videolingo`, run `uv run start.py --shared` to keep using it. The launcher now prefers the project’s own `.venv`. The first launch may need to download packages and FFmpeg again.\n- Custom `HF_ENDPOINT` servers receive anonymous model requests. For models that require your Hugging Face login, use the official Hub.\n\n### ✅ Release validation\n\nOn Apple Silicon with Python 3.12 and the installer’s FFmpeg, **957 tests passed and 29 were skipped**. We also checked a fresh installation, offline transcription and word alignment with Qwen3-ASR 1.7B, and remixing a video with existing speech. The paid translation and speech APIs were not part of this run.\n\n---\n\n# VideoLingo v3.3.0 🎙️ 调整原声音量，不用重新配音\n\n想让观众在译音下面听见一点原讲话者的声音？在「配音设置」里把「配音时保留的原声音量」调到 **15%**，点击「重新混音并导出视频」。效果不满意就再调一次。每次都复用已有配音，不会重复产生语音合成费用。\n\n### 🎚️ 配音与字幕\n\n- **原声音量可调。** 范围为 0% 到 100%，默认 0%。人声和背景声已分离时，滑杆只调整原始人声。未分离时，音乐等背景声也会一起变化。这个设置只影响导出的视频，重新混音失败会保留上一版成片。[#661](https://github.com/Huanshere/VideoLingo/pull/661)\n- **长视频的配音和字幕更同步。** 字幕时间戳保留到毫秒，逐句取整造成的误差不再累积。中间缺一段配音时，后面的台词也不会整体提前。还修复了长字幕多次切分后译文与原文错位的问题。[#657](https://github.com/Huanshere/VideoLingo/pull/657) · [#659](https://github.com/Huanshere/VideoLingo/pull/659) · [#665](https://github.com/Huanshere/VideoLingo/pull/665)\n- **配音合并更快。** 现在先拼接音频，最后统一编码成 MP3。贡献者在 Windows 上用 400 段合成音频测试，合并这一步从 **35.4 秒缩短到 1.2 秒**。读取 WAV 时长和写入大模型日志也更快了。[#665](https://github.com/Huanshere/VideoLingo/pull/665)\n- **新增 OpenRouter 配音预设。** 在配音设置中选择 OpenRouter，填入独立的 API Key，即可使用 Gemini 2.5 Flash TTS 和 Kore 音色。[#654](https://github.com/Huanshere/VideoLingo/pull/654)\n\n### ⚡ 识别、安装与设置\n\n- **Qwen3-ASR 识别异常时会分段重试。** 遇到重复输出或疑似漏识别时，会按最长 30 秒重新切段，并单独检查文字异常少的片段。首次识别流程保持不变。[#656](https://github.com/Huanshere/VideoLingo/pull/656) · [#660](https://github.com/Huanshere/VideoLingo/pull/660)\n- **改善慢网络下的安装体验。** 优先用 uv 安装依赖，失败后回退到 pip，可测速选择下载源。多个项目目录可以复用已下载的 FFmpeg 和 ffprobe。下载模型时，只有 Hugging Face 官方源会收到登录凭据。[#663](https://github.com/Huanshere/VideoLingo/pull/663)\n- **设置页响应更快。** 可以搜索服务商提供的模型，也可以直接输入模型名。切换账号或服务地址后会清空旧列表，配置文件有变化时才重新读取。[#664](https://github.com/Huanshere/VideoLingo/pull/664)\n- 新增[阿拉伯语 README](https://github.com/Huanshere/VideoLingo/blob/v3.3.0/translations/README.ar.md)，yt-dlp 更新失败时会显示具体原因。[#649](https://github.com/Huanshere/VideoLingo/pull/649) · [#655](https://github.com/Huanshere/VideoLingo/pull/655)\n\n### ⚠️ 升级前留意\n\n- 保留原有的 `config.yaml`。Windows 用户可双击 `OneKeyStart.bat`，也可以在项目目录运行 `uv run start.py`，自动补齐依赖并启动。\n- 如果以前使用的是 `~/.venvs/videolingo` 共享环境，请运行 `uv run start.py --shared` 继续使用。新版默认优先使用项目内的 `.venv`，首次启动可能需要重新下载部分依赖和 FFmpeg。\n- 自定义 `HF_ENDPOINT` 会匿名下载模型。需要登录权限的模型请使用 Hugging Face 官方源。\n\n### ✅ 发布验证\n\n在 Apple Silicon、Python 3.12 和安装器提供的 FFmpeg 环境下，**957 项测试通过，29 项跳过**。另验证了全新安装、Qwen3-ASR 1.7B 离线转录与逐词对齐，以及复用已有配音重新导出视频。本轮未调用付费翻译或语音合成 API。\n\n---\n\n**Thanks to our contributors / 感谢本次贡献者**\n\n@lazyalex616 · @farisbasha · @leo-chen-ai · @huarunkai · @luxiaoyu070 · @emaliahiggins · @younesbag · @JayPokale\n\nFull Changelog / 完整改动：[v3.2.0...v3.3.0](https://github.com/Huanshere/VideoLingo/compare/v3.2.0...v3.3.0)\n"
-    },
-    {
-      "name": "dsh-tauri/deepseek-harness-desktop",
-      "cn_name": "",
-      "tag": "v0.39.2",
-      "published_at": "2026-12-23T07:51:45Z",
-      "prerelease": false,
-      "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/tag/v0.39.2",
-      "repo_url": "https://github.com/dsh-tauri/deepseek-harness-desktop",
-      "body": "### &nbsp;&nbsp;&nbsp;🐞 Bug Fixes\n\n- **core**: Omit --prefer-online when querying latest version via pnpm &nbsp;-&nbsp; by @hairyf [<samp>(669aa)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/669aac10)\n- **desktop**: Keep official general settings enabled with DS Bot&quot; &nbsp;-&nbsp; by @hairyf [<samp>(bc601)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/bc601729)\n- **plugin**: Keep user local plugins out of internal orphan cleanup &nbsp;-&nbsp; by @hairyf [<samp>(79b2b)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/79b2be42)\n\n##### &nbsp;&nbsp;&nbsp;&nbsp;[View changes on GitHub](https://github.com/dsh-tauri/deepseek-harness-desktop/compare/v0.39.1...v0.39.2)\n\n### 📦 Artifacts\n- **macOS (Apple Silicon)**: 下载 `aarch64.dmg`\n- **macOS (Intel)**: 下载 `x64.dmg`\n- **Windows (x64)**: 下载 `_x64-setup.exe`\n- **Windows (ARM64)**: 下载 `_arm64-setup.exe`\n- **Linux (x64)**: 下载 `.AppImage` 或 `.deb`（基于 Ubuntu 22.04 构建）\n- **Linux (ARM64)**: 下载 `aarch64.AppImage` 或 `arm64.deb`（基于 Ubuntu 22.04 构建，GLIBC 符号上限 2.35）\n- **Linux (x64, UOS 20 / Debian 10)**: 下载 `_amd64-glibc228.deb`（glibc 2.28 兼容构建，仅 x64）\n\n> 文件名带 `_Bundle` 后缀的是**离线捆绑包**：安装包里已内置 npm、pnpm 与打包好的\n> dsh 内核（Node 由应用自带的 Electron 运行时提供），首次启动无需联网即可直接运行。不带该后缀的是常规安装包，\n> 首次启动时按需下载运行时依赖。\n\n> `_amd64-glibc228.deb` 面向统信 UOS 20 / Debian 10（glibc 2.28、OpenSSL 1.1）：\n> 只按 glibc 2.28 基线重编桌面壳，Electron 运行时与前端资源同常规安装包。\n> 该构建关闭了应用内自动更新，升级时请重新下载同名兼容包。\n"
     },
     {
       "name": "xinggaoya/sing-box-windows",
@@ -93,6 +93,14 @@
     }
   ],
   "push_log": [
+    {
+      "at": "2026-12-29T03:01:11.738076+00:00",
+      "kind": "版本",
+      "source": "自动",
+      "detail": "dsh-tauri/deepseek-harness-desktop v0.39.2→nightly-20261229",
+      "wechat": "success",
+      "qq": "success"
+    },
     {
       "at": "2026-12-28T07:01:16.263259+00:00",
       "kind": "版本",
@@ -660,17 +668,27 @@
       "detail": "Huanshere/VideoLingo 当前版本 v3.2.0",
       "wechat": "off",
       "qq": "success"
-    },
-    {
-      "at": "2026-12-02T09:50:07.153382+00:00",
-      "kind": "真实推送",
-      "source": "手动",
-      "detail": "xinggaoya/sing-box-windows 当前版本 v2.4.0",
-      "wechat": "off",
-      "qq": "success"
     }
   ],
   "run_log": [
+    {
+      "at": "2026-12-29T03:01:11.738106+00:00",
+      "source": "自动",
+      "kind": "检查",
+      "result": "检查 9 个仓库，1 个新版本",
+      "ok": true,
+      "repos": [
+        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
+        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
+        "xinggaoya/sing-box-windows 无新版本（v2.6.3）",
+        "Huanshere/VideoLingo 无新版本（v3.3.0）",
+        "SubtitleEdit/subtitleedit 无新版本（v5.6.0-beta5）",
+        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
+        "index-tts/index-tts 无新版本（v2.5.0）",
+        "CrazyFigure/NoteBoard 无新版本（v0.9.17）",
+        "dsh-tauri/deepseek-harness-desktop v0.39.2 → nightly-20261229"
+      ]
+    },
     {
       "at": "2026-12-29T02:01:05.602360+00:00",
       "source": "自动",
@@ -1933,24 +1951,6 @@
     },
     {
       "at": "2026-12-26T04:01:04.981390+00:00",
-      "source": "自动",
-      "kind": "检查",
-      "result": "检查 9 个仓库，0 个新版本",
-      "ok": true,
-      "repos": [
-        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
-        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
-        "xinggaoya/sing-box-windows 无新版本（v2.6.3）",
-        "Huanshere/VideoLingo 无新版本（v3.2.0）",
-        "SubtitleEdit/subtitleedit 无新版本（v5.6.0-beta3）",
-        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
-        "index-tts/index-tts 无新版本（v2.5.0）",
-        "CrazyFigure/NoteBoard 无新版本（v0.9.16）",
-        "dsh-tauri/deepseek-harness-desktop 无新版本（v0.39.2）"
-      ]
-    },
-    {
-      "at": "2026-12-26T03:01:07.539131+00:00",
       "source": "自动",
       "kind": "检查",
       "result": "检查 9 个仓库，0 个新版本",
