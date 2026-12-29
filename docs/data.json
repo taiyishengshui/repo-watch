@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-29T19:01:10.604341+00:00",
+  "updated_at": "2026-12-29T20:01:14.786257+00:00",
   "items": [
     {
       "name": "dsh-tauri/deepseek-harness-desktop",
       "cn_name": "",
-      "tag": "v0.39.3",
-      "published_at": "2026-12-29T14:20:29Z",
+      "tag": "v0.40.0",
+      "published_at": "2026-12-29T19:31:03Z",
       "prerelease": false,
-      "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/tag/v0.39.3",
+      "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/tag/v0.40.0",
       "repo_url": "https://github.com/dsh-tauri/deepseek-harness-desktop",
-      "body": "## DSH Tauri v0.39.3\n\n本版本基于 `main` 提交 `a0a4ad15ef5c4c406d795dc37a8dc544ab545660`，为稳定版更新。\n\n### 已包含的修复与改进\n\n- **desktop / 包管理器偏好（#1857，#1849）**：在既有「运行配置 → 环境」页新增最小包管理器偏好（自动 / npm / pnpm），仅影响本地安装核心的探测、启动与更新；默认保持 `auto`，托管核心仍由 pnpm 安装，不包含 #1843 被撤回的大型改造。\n- **desktop / Linux clean-exit 恢复（#1855，#1835）**：主窗口渲染进程异常退出（`clean-exit`）时由主进程自动重载webview恢复，带退避与次数上限；耗尽后显示本地恢复页，并支持托盘菜单手动重载。\n- **desktop / Electron UI 退出诊断与受控恢复（#1859，关联 #1831）**：补充 Electron 主进程退出码/信号、清理结果与脱敏 stderr 尾部诊断；Linux 意外 UI 退出保留后台 Harness，并按持久化预算受限重启（AppImage 不自动重启内部二进制），失败或超限时通知用户。恢复子进程是否成功取得单实例所有权仍为未验证交接（`handoff=unverified`）。\n- **core / Linux pkg 目录核心消费代码（#1858，关联 #1845）**：Linux 非 ASAR 目录核心改为下载并校验 `deepseek-harness-pkg` 发布的目录产物，而不是直接安装 npm 原包；包含版本目录、暂存校验、原子提交、失败恢复与旧核心修复逻辑。**该改动仅合入 desktop 侧消费代码，并不代表 #1845 已修复或已通过实机验证，详见下方已知未闭环项。**\n- **plugin / linked pnpm 预检修复恢复（#1851；#1844 经 #1848 回退后恢复）**：修复 pnpm 虚拟 store 链接路径下补丁层预检找不到已安装包（`PATCH_LAYER_ENTRY_UNRESOLVED`，关联 #1833）。\n- **desktop / 插件通知关闭（#1847，#1846）**：桌面端注入的 `Notification` 支持 `close()` 撤回，隔离内置通知 ID，失败可重试。\n- **desktop / Linux systemd-run scope 预加载（#1842，#1836）**：为 systemd-run scope 注入 asar-native 预加载，修复 node-pty 入口解析。\n- **desktop / macOS 本地连接重置崩溃（#1841，关联 #1837）**：同步 electron-rs 运行时指针，规避本地后端连接重置时 undici `socket.setTypeOfService` 抛出 `EINVAL` 导致的未捕获异常。\n- **其他**：升级 `dsh-unified-provider` 至 `^0.1.6`；新增 `splitThinkingText` 流式思考文本拆分实现及测试。\n\n### 已知未闭环项与限制（如实披露）\n\n- **#1827 / PR #1856 未纳入本版本**：官方 Computer Use 动画（`dsh-cua-animations`）集成仍是暂停的 draft，未合入 `main`，因此 v0.39.3 **不包含**该功能，也不会出现其动画偏好项。\n- **#1845 未闭环，不宣称已修复**：Linux 桌面端图片附件（sharp）问题仍依赖 `deepseek-harness-pkg` 0.3.0-rc.5 的 pkg 发布资产及真实 Linux Electron 验收（#296 / #297 尚未完成）。v0.39.3 仅包含 #1858 的 desktop 侧消费代码；在 pkg 资产就绪前，rc.5 npm 核心不会自动降级，也不会自动修复为新 pkg 产物。因此 **不能将 #1845 宣告为已修复或已实机验证**。\n- Linux Wayland 硬件上的渲染恢复、各平台系统通知中心等仅由自动化测试/受控探针覆盖，未逐一实机复现。\n\n### 📦 Artifacts\n- **macOS (Apple Silicon)**: 下载 `aarch64.dmg`\n- **macOS (Intel)**: 下载 `x64.dmg`\n- **Windows (x64)**: 下载 `_x64-setup.exe`\n- **Windows (ARM64)**: 下载 `_arm64-setup.exe`\n- **Linux (x64)**: 下载 `.AppImage` 或 `.deb`（基于 Ubuntu 22.04 构建）\n- **Linux (ARM64)**: 下载 `aarch64.AppImage` 或 `arm64.deb`（基于 Ubuntu 22.04 构建，GLIBC 符号上限 2.35）\n- **Linux (x64, UOS 20 / Debian 10)**: 下载 `_amd64-glibc228.deb`（glibc 2.28 兼容构建，仅 x64）\n- **离线捆绑包（`_Bundle` 后缀）**：`Deepseek.Harness.Desktop_Bundle_0.39.3.exe` 与 macOS / Linux 对应 `_Bundle` 安装包；具体以 GitHub Release 实际上传资产为准。\n\n> 文件名带 `_Bundle` 后缀的是**离线捆绑包**：安装包里已内置 npm、pnpm 与打包好的\n> dsh 内核（Node 由应用自带的 Electron 运行时提供），首次启动无需联网即可直接运行。不带该后缀的是常规安装包，\n> 首次启动时按需下载运行时依赖。\n\n> `_amd64-glibc228.deb` 面向统信 UOS 20 / Debian 10（glibc 2.28、OpenSSL 1.1）：\n> 只按 glibc 2.28 基线重编桌面壳，Electron 运行时与前端资源同常规安装包。\n> 该构建关闭了应用内自动更新，升级时请重新下载同名兼容包。\n"
+      "body": "## DSH Tauri v0.40.0\n\n本版本基于 `main` 提交 `4fa5eb379201792359a5887caf816ac888becefa`，为稳定版更新。\n\n### 重要变更与兼容性\n\n- **最低 DSH 基线提升至 `0.4.0-rc.1`（#1861，refs #1838）**：桌面端最低受支持 DSH 内核从 `0.3.0-rc.1` 迁移到 `0.4.0-rc.1`，仅保留 0.4 系列支持，`0.3.x` 及更早内核不再受支持。`0.4.0-rc.1`、同一 `major.minor` 内高于基线的 `0.4.x` 以及解析出的受支持 pkg 发行可通过；`0.3.x`、低于 `0.4.0-rc.1` 的 `0.4` 预发行和 `0.5` 系列不通过。不受支持的发布 tag 不再进入候选，也不会被归一化误判为合法版本。\n- **旧本地核心拒绝与回退边界**：PATH 中存在的本地 `0.3.x` 核心会记录 `CORE_LOCAL_UNSUPPORTED` 并被拒绝，自动回退到受支持的 `0.4.0-rc.1` 内核，不绕过校验伪装兼容；核心设置页会将旧本地核心列入「不兼容版本（1）」，并提示「桌面端仅支持 dsh 0.4 系列（最低 0.4.0-rc.1）」。`set_active(\"local\")` 的拒绝文案同样按当前基线派生。\n- **内置插件与依赖闭包适配 0.4（#1861）**：6 个随包内置插件（archive、model、notification、remote、tauri、ui）的 `engines.dsh` 最低基线同步为 `0.4.0-rc.1`；内置插件适配 0.4 的冒号分隔 Cordis 服务键（`remote:credentials`、`remote:llm`、`remote:models`、`remote:desktopFiles`、`remote:settings`、`remote:account`、`uiSession:sessionStatus`）。DSH 依赖闭包升级至 `0.4.0-rc.1`（Cordis `4.3.0`，loader/group/include `1.3.0`），remote fallback 发行升级为 `dsh-0.4.0-rc.1-52424313973`；外部预设 `dsh-taiwind`、`dsh-unified-provider`、`dsh-h3`（`0.5.0` + `h3` `2.1.2`）同步升级，`dsh-h3` 鉴权补丁迁移到 `patches/dsh-h3@0.5.0.patch`。\n- **发布元数据严格 SemVer（#1861）**：核心发布 tag、离线包候选与 promoted preview 判定按严格 SemVer 解析，拒绝前导零与空标识段（如 `dsh-0.04.0-100` 不再被当作合法的 0.4 候选）；build metadata 仍允许前导零。\n- **社区预设调整（#1866，close #1840）**：在 `plugins.preset` 数组尾部新增并推荐 `dsh-free-search`，`recommended: true`、`checked: false`、`version: \"latest\"`，仓库为 https://github.com/DDDMUC/dsh-free-search 。`recommended` 只显示推荐标记，不代表默认勾选或启用。整条移除 `billion-context` 预设，但不加入下架列表（`plugins.depercated`）；已安装用户的副本、插件配置与本地数据保持不变，不主动卸载，插件管理页仍可看到并按需自行卸载。\n- **DSH Free Search 接入与兼容边界**：继续走现有在线 npm 安装路径，不捆绑第三方插件源码、不保存密钥，不新增静态 `web.searchProvider` 覆盖；插件仅在未设置或仍为官方默认值时运行时接管，用户显式选择其他 provider 时保持不动。其 npm `latest`（核验时 `1.7.4`）的 `engines.dsh` 为 `>=0.2.1-rc.2 <0.5.0-0`，覆盖 `0.4.0-rc.1`，但其 `dsh.compatibility.dshReleases` 仅列到 `0.4.0-alpha.1`，没有显式的 `0.4.0-rc.1` 条目；本次未在真实桌面环境执行首次引导在线安装或截图。\n- **文档与许可证**：五语言 README、`THIRD_PARTY_NOTICES.md` 与各包第三方声明同步到 `0.4.0-rc.1`，并新增 `packages/builtin-plugin-tauri/docs/compatibility-0.4.0-rc.1.md` 兼容记录。\n\n### 已知未闭环项与限制（如实披露）\n\n- **#1845 的关闭状态不等于本版本实机验收**：该 issue 已由维护者于 2026-12-29 关闭；本次 v0.40.0 的改动范围是 0.4 基线迁移与社区预设调整，未新增针对 Linux 图片附件的产品修复，也未在真实 Linux Electron 环境重新完成图片附件链路验收，因此不将其表述为「已修复」或「已实机验证」。\n- **#1827 / PR #1856 未纳入本版本**：官方 Computer Use 动画（`dsh-cua-animations`）集成仍未合入 `main`，v0.40.0 不包含该功能及动画偏好项。\n- **验证边界**：Windows x64 真实应用运行、截图与持久核心缓存 warm run 采集自 #1861 的前轮提交 `6d033491`（`dsh_version=0.4.0-rc.1`，内置插件安装与启动成功）；返工后的严格 SemVer 解析、`set_active(\"local\")` 拒绝文案与注释修正由单测/回归覆盖，未重新拍摄 UI 或重跑 macOS/Linux 真机；未对全部第三方社区插件逐一实机验证。\n- **合并门禁与最终发布提交 CI（不宣称全绿）**：PR #1866 合并时 Unit Tests (vitest)、Ubuntu x64/arm64、Windows x64 已通过，macOS 两项未完成（`macos-26` 被取消、`macos-26-intel` 合并时仍在运行）；CodeRabbit 只余非阻断的测试风格 nit。最终发布提交 `456f8e92` 的 push CI（run #52586660057）为 completed/failure：仅 `macos-26`（arm64）因 GitHub 托管 runner 容量两次未获取而 cancelled（attempt 1 与一次受控重试 attempt 2 均零执行步骤），其余 8 项实际通过（含 `macos-26-intel` 最终通过）；该取消不属于代码失败，也不表述为全绿。正式发布构建由 Build & Release run #52586660322 完成（9 个 job 全部成功）。\n\n### 📦 Artifacts\n- **macOS (Apple Silicon)**: 下载 `aarch64.dmg`\n- **macOS (Intel)**: 下载 `x64.dmg`\n- **Windows (x64)**: 下载 `_x64-setup.exe`\n- **Windows (ARM64)**: 下载 `_arm64-setup.exe`\n- **Linux (x64)**: 下载 `.AppImage` 或 `.deb`（基于 Ubuntu 22.04 构建）\n- **Linux (ARM64)**: 下载 `aarch64.AppImage` 或 `arm64.deb`（基于 Ubuntu 22.04 构建，GLIBC 符号上限 2.35）\n- **Linux (x64, UOS 20 / Debian 10)**: 下载 `_amd64-glibc228.deb`（glibc 2.28 兼容构建，仅 x64）\n- **离线捆绑包（`_Bundle` 后缀）**：`Deepseek.Harness.Desktop_Bundle_0.40.0.exe` 与 macOS / Linux 对应 `_Bundle` 安装包；具体以 GitHub Release 实际上传资产为准。\n\n> 文件名带 `_Bundle` 后缀的是**离线捆绑包**：安装包里已内置 npm、pnpm 与打包好的\n> dsh 内核（Node 由应用自带的 Electron 运行时提供），首次启动无需联网即可直接运行。不带该后缀的是常规安装包，\n> 首次启动时按需下载运行时依赖。\n\n> `_amd64-glibc228.deb` 面向统信 UOS 20 / Debian 10（glibc 2.28、OpenSSL 1.1）：\n> 只按 glibc 2.28 基线重编桌面壳，Electron 运行时与前端资源同常规安装包。\n> 该构建关闭了应用内自动更新，升级时请重新下载同名兼容包。\n"
     },
     {
       "name": "CrazyFigure/NoteBoard",
@@ -93,6 +93,14 @@
     }
   ],
   "push_log": [
+    {
+      "at": "2026-12-29T20:01:09.729408+00:00",
+      "kind": "版本",
+      "source": "自动",
+      "detail": "dsh-tauri/deepseek-harness-desktop v0.39.3→v0.40.0",
+      "wechat": "success",
+      "qq": "success"
+    },
     {
       "at": "2026-12-29T15:01:09.603081+00:00",
       "kind": "版本",
@@ -660,17 +668,27 @@
       "detail": "CrazyFigure/NoteBoard 当前版本 v0.9.6",
       "wechat": "off",
       "qq": "success"
-    },
-    {
-      "at": "2026-12-02T09:50:16.385485+00:00",
-      "kind": "真实推送",
-      "source": "手动",
-      "detail": "index-tts/index-tts 当前版本 v2.5.0",
-      "wechat": "off",
-      "qq": "success"
     }
   ],
   "run_log": [
+    {
+      "at": "2026-12-29T20:01:09.729447+00:00",
+      "source": "自动",
+      "kind": "检查",
+      "result": "检查 9 个仓库，1 个新版本",
+      "ok": true,
+      "repos": [
+        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
+        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
+        "xinggaoya/sing-box-windows 无新版本（v2.6.3）",
+        "Huanshere/VideoLingo 无新版本（v3.3.0）",
+        "SubtitleEdit/subtitleedit 无新版本（v5.6.0-beta5）",
+        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
+        "index-tts/index-tts 无新版本（v2.5.0）",
+        "CrazyFigure/NoteBoard 无新版本（v0.9.19）",
+        "dsh-tauri/deepseek-harness-desktop v0.39.3 → v0.40.0"
+      ]
+    },
     {
       "at": "2026-12-29T19:01:05.983731+00:00",
       "source": "自动",
@@ -1933,24 +1951,6 @@
     },
     {
       "at": "2026-12-26T21:01:06.350840+00:00",
-      "source": "自动",
-      "kind": "检查",
-      "result": "检查 9 个仓库，0 个新版本",
-      "ok": true,
-      "repos": [
-        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
-        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
-        "xinggaoya/sing-box-windows 无新版本（v2.6.3）",
-        "Huanshere/VideoLingo 无新版本（v3.2.0）",
-        "SubtitleEdit/subtitleedit 无新版本（v5.6.0-beta4）",
-        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
-        "index-tts/index-tts 无新版本（v2.5.0）",
-        "CrazyFigure/NoteBoard 无新版本（v0.9.16）",
-        "dsh-tauri/deepseek-harness-desktop 无新版本（v0.39.2）"
-      ]
-    },
-    {
-      "at": "2026-12-26T20:01:06.893196+00:00",
       "source": "自动",
       "kind": "检查",
       "result": "检查 9 个仓库，0 个新版本",
