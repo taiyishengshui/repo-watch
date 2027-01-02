@@ -1,6 +1,16 @@
 {
-  "updated_at": "2027-01-01T23:01:08.836760+00:00",
+  "updated_at": "2027-01-02T00:01:16.586675+00:00",
   "items": [
+    {
+      "name": "dsh-tauri/deepseek-harness-desktop",
+      "cn_name": "",
+      "tag": "nightly-20270101",
+      "published_at": "2027-01-01T23:42:19Z",
+      "prerelease": true,
+      "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/tag/nightly-20270101",
+      "repo_url": "https://github.com/dsh-tauri/deepseek-harness-desktop",
+      "body": "### ⚠️重要通知\n这是专为测试目的创建的**开发构建版本**。请注意:\n\n- 此版本**不适用于**生产环境\n- 功能可能不完整或不稳定\n- 仅用于在桌面环境中验证 PR 更改\n- 可能包含尚未经过全面审查的实验性代码\n- 不提供任何稳定性或可靠性方面的保证\n\n### 预期用途\n- 针对 PR 变更进行重点测试\n- 验证桌面特定行为\n- 桌面平台上的 UI/UX 验证\n- 在目标设备上进行性能测试\n\n---\n\n\n### &nbsp;&nbsp;&nbsp;🐞 Bug Fixes\n\n- **desktop**:\n  - Recover hidden window from tray on Windows &nbsp;-&nbsp; by @hairyfbot [<samp>(aba8e)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/aba8efcb)\n- **model**:\n  - Restore auxiliary model settings in builtin model plugin &nbsp;-&nbsp; by @hairyfbot [<samp>(f5f7b)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/f5f7b4f8)\n  - Guard auxiliary reload generation and stale results &nbsp;-&nbsp; by @hairyfbot [<samp>(33acd)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/33acd0c0)\n  - Separate auxiliary refresh from full load generations &nbsp;-&nbsp; by @hairyfbot [<samp>(93e45)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/93e45a09)\n\n##### &nbsp;&nbsp;&nbsp;&nbsp;[View changes on GitHub](https://github.com/dsh-tauri/deepseek-harness-desktop/compare/nightly-20261231...nightly-20270101)\n### 📦 Artifacts\n- **macOS (Apple Silicon)**: 下载 `aarch64.dmg`\n- **macOS (Intel)**: 下载 `x64.dmg`\n- **Windows (x64)**: 下载 `_x64-setup.exe`\n- **Windows (ARM64)**: 下载 `_arm64-setup.exe`\n- **Linux (x64)**: 下载 `.AppImage` 或 `.deb`（基于 Ubuntu 22.04 构建）\n- **Linux (ARM64)**: 下载 `aarch64.AppImage` 或 `arm64.deb`（基于 Ubuntu 22.04 构建，GLIBC 符号上限 2.35）\n\n> 文件名带 `_Bundle` 后缀的是**离线捆绑包**：安装包里已内置 npm、pnpm\n> 与打包好的 dsh 内核，首次启动无需联网即可直接运行。不带该后缀的是常规安装包，\n> 首次启动时按需下载运行时依赖。\n\n提交 `7869429b1000f1d3776d90686d48715be9bdc22e` · 构建时间 2027-01-01 23:42 UTC\n\n<!-- nightly-sha:7869429b1000f1d3776d90686d48715be9bdc22e -->\n"
+    },
     {
       "name": "SubtitleEdit/subtitleedit",
       "cn_name": "SubtitleEdit 字幕编辑器",
@@ -10,16 +20,6 @@
       "url": "https://github.com/SubtitleEdit/subtitleedit/releases/tag/v5.6.0-beta9",
       "repo_url": "https://github.com/SubtitleEdit/subtitleedit",
       "body": "**Build Configuration:** Release\n**Build Date:** 2027-01-01 16:18:40 UTC\n\n### Downloads\n- **Windows x64 installer (Inno Setup):** [SubtitleEdit-Windows-x64-Setup.exe](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.6.0-beta9/SubtitleEdit-Windows-x64-Setup.exe)\n- **Windows x64:** [SubtitleEdit-Windows-x64.zip](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.6.0-beta9/SubtitleEdit-Windows-x64.zip)\n- **Windows ARM64:** [SubtitleEdit-Windows-ARM64.zip](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.6.0-beta9/SubtitleEdit-Windows-ARM64.zip)\n- **macOS ARM64 (Apple Silicon - M1/M2/M3/M4/M5 architecture):** [SubtitleEdit-macOS-ARM64.dmg](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.6.0-beta9/SubtitleEdit-macOS-ARM64.dmg)\n- **macOS x64 (Intel 64-bit):** [SubtitleEdit-macOS-x64.dmg](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.6.0-beta9/SubtitleEdit-macOS-x64.dmg)\n- **Linux x64 (tarball):** [SubtitleEdit-Linux-x64.tar.gz](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.6.0-beta9/SubtitleEdit-Linux-x64.tar.gz)\n- **Linux ARM64 (tarball, aarch64):** [SubtitleEdit-Linux-ARM64.tar.gz](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.6.0-beta9/SubtitleEdit-Linux-ARM64.tar.gz)\n- **Linux x64 (Flatpak):** [SubtitleEdit-linux-x64.flatpak](https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.6.0-beta9/SubtitleEdit-linux-x64.flatpak)\n\n### Installation\n1. Read and fix requirements, please see [System Requirements](https://github.com/SubtitleEdit/subtitleedit#-system-requirements)\n2. Download the appropriate package for your platform\n3. Extract the archive (or use installer if available)\n4. Run the executable (on macOS, the app is signed and notarized by Apple - just drag it to Applications and open it).\n\n### Change Log\nSee the full [Change Log](https://raw.githubusercontent.com/SubtitleEdit/subtitleedit/refs/heads/main/change-log.txt) for details.\n\n*This is an automated build from the GitHub Actions workflow.*\n"
-    },
-    {
-      "name": "dsh-tauri/deepseek-harness-desktop",
-      "cn_name": "",
-      "tag": "nightly-20261231",
-      "published_at": "2026-12-31T23:29:03Z",
-      "prerelease": true,
-      "url": "https://github.com/dsh-tauri/deepseek-harness-desktop/releases/tag/nightly-20261231",
-      "repo_url": "https://github.com/dsh-tauri/deepseek-harness-desktop",
-      "body": "### ⚠️重要通知\n这是专为测试目的创建的**开发构建版本**。请注意:\n\n- 此版本**不适用于**生产环境\n- 功能可能不完整或不稳定\n- 仅用于在桌面环境中验证 PR 更改\n- 可能包含尚未经过全面审查的实验性代码\n- 不提供任何稳定性或可靠性方面的保证\n\n### 预期用途\n- 针对 PR 变更进行重点测试\n- 验证桌面特定行为\n- 桌面平台上的 UI/UX 验证\n- 在目标设备上进行性能测试\n\n---\n\n\n### &nbsp;&nbsp;&nbsp;🐞 Bug Fixes\n\n- **1868**:\n  - Improve startup failure diagnostics and fallback recovery &nbsp;-&nbsp; by @edwinhuish [<samp>(53328)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/53328cd2)\n- **1869**:\n  - Deduplicate local core in list and skip redundant download &nbsp;-&nbsp; by @edwinhuish [<samp>(d5b82)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/d5b826c6)\n  - 按审查意见调整同版本去重与版本判定 &nbsp;-&nbsp; by @edwinhuish [<samp>(7a79f)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/7a79f9f9)\n- **build**:\n  - Verify bundled plugin resolution and versions &nbsp;-&nbsp; by @hairyfbot [<samp>(a9c7c)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/a9c7c370)\n- **core**:\n  - Resolve pnpm local core native bindings &nbsp;-&nbsp; by @hairyfbot [<samp>(dba81)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/dba818a4)\n  - Fall back to runnable local core when managed choice is unusable &nbsp;-&nbsp; by @hairyfbot [<samp>(c51e1)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/c51e1b6a)\n  - Reject unusable pnpm local cores safely &nbsp;-&nbsp; by @hairyfbot [<samp>(8dc81)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/8dc81c39)\n  - Harden pnpm native binding preflight &nbsp;-&nbsp; by @hairyfbot [<samp>(39745)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/39745bf9)\n  - Preserve managed core root across local fallback &nbsp;-&nbsp; by @hairyfbot [<samp>(c4092)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/c40928ff)\n  - Align pnpm binding preflight with core runtime &nbsp;-&nbsp; by @hairyfbot [<samp>(0188a)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/0188a845)\n  - Validate preserved root and mark offline active slot &nbsp;-&nbsp; by @hairyfbot [<samp>(3092c)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/3092ce36)\n  - Point active slot rows at the real directory &nbsp;-&nbsp; by @hairyfbot [<samp>(66514)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/66514e04)\n- **desktop**:\n  - Raise soft RLIMIT_NOFILE before spawning Electron &nbsp;-&nbsp; by @xchrix [<samp>(2ff8d)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/2ff8dc63)\n  - Terminate hung renderer on Linux manual reload &nbsp;-&nbsp; by @xchrix [<samp>(ff19f)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/ff19feb0)\n  - Use checked renderer termination RPC &nbsp;-&nbsp; by @xchrix [<samp>(88f95)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/88f95425)\n  - Cancel stale renderer termination requests &nbsp;-&nbsp; by @xchrix [<samp>(36462)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/3646276c)\n  - Bind termination to the live renderer context &nbsp;-&nbsp; by @xchrix [<samp>(ccd70)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/ccd70aab)\n  - Spend termination budget across RPC calls &nbsp;-&nbsp; by @xchrix [<samp>(a6c3a)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/a6c3acfe)\n  - Recover main window with duplicate URLs &nbsp;-&nbsp; by @xchrix [<samp>(6250d)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/6250d437)\n  - Clean stale nested plugins on upgrade &nbsp;-&nbsp; by @taiyishengshui [<samp>(1fef1)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/1fef19e6)\n  - Include boot page in theme canvas sampling &nbsp;-&nbsp; by @hairyfbot [<samp>(dac21)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/dac21070)\n  - Merge same-version core rows and warn unavailable local &nbsp;-&nbsp; by @hairyfbot [<samp>(d7c7f)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/d7c7f664)\n  - Surface Harness startup diagnostics and fallback recovery &nbsp;-&nbsp; by @hairyfbot [<samp>(22e9c)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/22e9c755)\n  - Align startup diagnostics paths and launch ownership &nbsp;-&nbsp; by @hairyfbot [<samp>(1eac8)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/1eac8e12)\n- **release**:\n  - Propagate macOS packaging failures and retry transients &nbsp;-&nbsp; by @hairyfbot [<samp>(e0021)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/e002122a)\n  - Classify signing retries by final outcome &nbsp;-&nbsp; by @hairyfbot [<samp>(10acf)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/10acf946)\n  - Scope retry classification to final failure boundary &nbsp;-&nbsp; by @hairyfbot [<samp>(319c9)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/319c9ada)\n  - Avoid tail SIGPIPE masking retryable failures &nbsp;-&nbsp; by @hairyfbot [<samp>(57892)</samp>](https://github.com/dsh-tauri/deepseek-harness-desktop/commit/578928c0)\n\n##### &nbsp;&nbsp;&nbsp;&nbsp;[View changes on GitHub](https://github.com/dsh-tauri/deepseek-harness-desktop/compare/nightly-20261230...nightly-20261231)\n### 📦 Artifacts\n- **macOS (Apple Silicon)**: 下载 `aarch64.dmg`\n- **macOS (Intel)**: 下载 `x64.dmg`\n- **Windows (x64)**: 下载 `_x64-setup.exe`\n- **Windows (ARM64)**: 下载 `_arm64-setup.exe`\n- **Linux (x64)**: 下载 `.AppImage` 或 `.deb`（基于 Ubuntu 22.04 构建）\n- **Linux (ARM64)**: 下载 `aarch64.AppImage` 或 `arm64.deb`（基于 Ubuntu 22.04 构建，GLIBC 符号上限 2.35）\n\n> 文件名带 `_Bundle` 后缀的是**离线捆绑包**：安装包里已内置 npm、pnpm\n> 与打包好的 dsh 内核，首次启动无需联网即可直接运行。不带该后缀的是常规安装包，\n> 首次启动时按需下载运行时依赖。\n\n提交 `139b385ab4a28065acd39034d1c7a4ae7825a94c` · 构建时间 2026-12-31 23:29 UTC\n\n<!-- nightly-sha:139b385ab4a28065acd39034d1c7a4ae7825a94c -->\n"
     },
     {
       "name": "xinggaoya/sing-box-windows",
@@ -93,6 +93,14 @@
     }
   ],
   "push_log": [
+    {
+      "at": "2027-01-02T00:01:11.264737+00:00",
+      "kind": "版本",
+      "source": "自动",
+      "detail": "dsh-tauri/deepseek-harness-desktop nightly-20261231→nightly-20270101",
+      "wechat": "success",
+      "qq": "success"
+    },
     {
       "at": "2027-01-01T17:01:07.312723+00:00",
       "kind": "版本",
@@ -660,17 +668,27 @@
       "detail": "channel=qq",
       "wechat": "off",
       "qq": "success"
-    },
-    {
-      "at": "2026-12-02T10:29:47.704431+00:00",
-      "kind": "自检",
-      "source": "自动",
-      "detail": "channel=qq",
-      "wechat": "off",
-      "qq": "success"
     }
   ],
   "run_log": [
+    {
+      "at": "2027-01-02T00:01:11.264772+00:00",
+      "source": "自动",
+      "kind": "检查",
+      "result": "检查 9 个仓库，1 个新版本",
+      "ok": true,
+      "repos": [
+        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
+        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
+        "xinggaoya/sing-box-windows 无新版本（v2.7.0）",
+        "Huanshere/VideoLingo 无新版本（v3.3.0）",
+        "SubtitleEdit/subtitleedit 无新版本（v5.6.0-beta9）",
+        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
+        "index-tts/index-tts 无新版本（v2.5.0）",
+        "CrazyFigure/NoteBoard 无新版本（v0.9.19）",
+        "dsh-tauri/deepseek-harness-desktop nightly-20261231 → nightly-20270101"
+      ]
+    },
     {
       "at": "2027-01-01T23:01:03.217341+00:00",
       "source": "自动",
@@ -1933,24 +1951,6 @@
     },
     {
       "at": "2026-12-30T01:01:06.700068+00:00",
-      "source": "自动",
-      "kind": "检查",
-      "result": "检查 9 个仓库，0 个新版本",
-      "ok": true,
-      "repos": [
-        "EEEEhex/RevokeHook 无新版本（v5.2.1）",
-        "liuchuancong/pure_live_TV 无新版本（v3.0.7）",
-        "xinggaoya/sing-box-windows 无新版本（v2.6.3）",
-        "Huanshere/VideoLingo 无新版本（v3.3.0）",
-        "SubtitleEdit/subtitleedit 无新版本（v5.6.0-beta5）",
-        "ggml-org/whisper.cpp 无新版本（v1.9.6）",
-        "index-tts/index-tts 无新版本（v2.5.0）",
-        "CrazyFigure/NoteBoard 无新版本（v0.9.19）",
-        "dsh-tauri/deepseek-harness-desktop 无新版本（v0.40.0）"
-      ]
-    },
-    {
-      "at": "2026-12-30T00:01:21.494456+00:00",
       "source": "自动",
       "kind": "检查",
       "result": "检查 9 个仓库，0 个新版本",
